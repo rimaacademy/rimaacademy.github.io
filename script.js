@@ -156,15 +156,32 @@ registrationForm?.addEventListener('submit', async (event) => {
       formMessage.textContent = 'Müraciətiniz göndərilir...';
     }
 
-    const response = await fetch(registrationForm.action, {
-      method: 'POST',
-      body: formData,
-      headers: {
-        Accept: 'application/json'
-      }
-    });
+    formData.append('page', window.location.href.split('#')[0]);
 
-    if (!response.ok) {
+    // 1) Google Sheets (Apps Script) — əsas kanal
+    let sent = false;
+    try {
+      const response = await fetch(registrationForm.action, {
+        method: 'POST',
+        body: new URLSearchParams(formData)
+      });
+      const result = await response.json();
+      sent = response.ok && result.ok === true;
+    } catch (sheetError) {
+      console.warn('Sheets göndərilmədi, ehtiyat kanala keçilir', sheetError);
+    }
+
+    // 2) Formspree — ehtiyat kanal
+    if (!sent && registrationForm.dataset.fallback) {
+      const fallback = await fetch(registrationForm.dataset.fallback, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+      sent = fallback.ok;
+    }
+
+    if (!sent) {
       throw new Error('Form göndərilmədi');
     }
 

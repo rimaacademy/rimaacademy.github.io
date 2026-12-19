@@ -2826,3 +2826,6 @@ a.register-note:hover { filter: brightness(1.05); }
   .process-steps strong { margin-top: 18px; }
   #packages .price strong { font-size: 56px; }
 }
+
+/* Bot tələsi (honeypot) */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
