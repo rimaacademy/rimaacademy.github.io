@@ -47,25 +47,76 @@ faqItems.forEach((item) => {
   });
 });
 
-// Pricing selection -> registration form
-const courseButtons = document.querySelectorAll('.choose-course');
-const selectedCourseInput = document.querySelector('#selected-course');
-const selectedCourseName = document.querySelector('#selected-program-name');
-
-courseButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const course = button.dataset.course || 'RİMA Full Academy';
-    if (selectedCourseInput) selectedCourseInput.value = course;
-    if (selectedCourseName) selectedCourseName.textContent = course;
-  });
-});
-
-// Registration form. Default mode opens the visitor's e-mail application.
-// config.js daxilində contactEmail sahəsini dəyişməklə müraciətlər real ünvana yönləndirilir.
-// Registration form -> Formspree
+// Lead form: two directions (marketing service / academy)
 const registrationForm = document.querySelector('#registration-form');
 const formMessage = document.querySelector('#form-message');
 const submitButton = registrationForm?.querySelector('.submit-btn');
+const leadRadios = document.querySelectorAll('input[name="lead_type"]');
+const formGroups = document.querySelectorAll('.form-group[data-group]');
+const serviceSelect = document.querySelector('#service-select');
+const courseSelect = document.querySelector('#course-select');
+const selectedLabel = document.querySelector('#selected-label');
+const selectedName = document.querySelector('#selected-program-name');
+
+window.dataLayer = window.dataLayer || [];
+
+function currentLeadType() {
+  return document.querySelector('input[name="lead_type"]:checked')?.value || 'service';
+}
+
+function updateSelectedBox() {
+  const type = currentLeadType();
+  if (selectedLabel) selectedLabel.textContent = type === 'academy' ? 'Seçilmiş proqram' : 'Seçilmiş xidmət';
+  if (selectedName) selectedName.textContent = type === 'academy' ? courseSelect?.value : serviceSelect?.value;
+}
+
+function setLeadType(type) {
+  leadRadios.forEach((radio) => { radio.checked = radio.value === type; });
+  formGroups.forEach((group) => {
+    const active = group.dataset.group === type;
+    group.hidden = !active;
+    group.disabled = !active;
+  });
+  updateSelectedBox();
+}
+
+function selectOption(select, value) {
+  if (!select || !value) return;
+  const match = Array.from(select.options).find((option) => option.value === value || option.text === value);
+  if (match) select.value = match.value;
+}
+
+leadRadios.forEach((radio) => radio.addEventListener('change', () => setLeadType(radio.value)));
+serviceSelect?.addEventListener('change', updateSelectedBox);
+courseSelect?.addEventListener('change', updateSelectedBox);
+
+document.querySelectorAll('.choose-course').forEach((button) => {
+  button.addEventListener('click', () => {
+    setLeadType('academy');
+    selectOption(courseSelect, button.dataset.course);
+    updateSelectedBox();
+    window.dataLayer.push({ event: 'select_program', lead_type: 'academy', interest: courseSelect?.value });
+  });
+});
+
+document.querySelectorAll('.choose-service').forEach((button) => {
+  button.addEventListener('click', () => {
+    setLeadType('service');
+    selectOption(serviceSelect, button.dataset.service);
+    updateSelectedBox();
+    window.dataLayer.push({ event: 'select_program', lead_type: 'service', interest: serviceSelect?.value });
+  });
+});
+
+document.querySelectorAll('[data-lead]').forEach((link) => {
+  link.addEventListener('click', () => setLeadType(link.dataset.lead));
+});
+
+document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+  link.addEventListener('click', () => window.dataLayer.push({ event: 'whatsapp_click' }));
+});
+
+setLeadType(currentLeadType());
 
 registrationForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -86,8 +137,12 @@ registrationForm?.addEventListener('submit', async (event) => {
 
   const formData = new FormData(registrationForm);
   const originalButtonContent = submitButton?.innerHTML;
+  const leadType = currentLeadType();
+  const interest = leadType === 'academy' ? courseSelect?.value : serviceSelect?.value;
 
-  formData.append('_subject', 'RİMA — Yeni kurs müraciəti');
+  formData.append('_subject', leadType === 'academy'
+    ? `RİMA Academy — Yeni qeydiyyat: ${interest}`
+    : `RİMA Agency — Yeni xidmət müraciəti: ${interest}`);
   formData.append('_replyto', formData.get('email'));
 
   try {
@@ -119,15 +174,10 @@ registrationForm?.addEventListener('submit', async (event) => {
       formMessage.classList.add('is-success');
     }
 
+    window.dataLayer.push({ event: 'generate_lead', lead_type: leadType, interest });
+
     registrationForm.reset();
-
-    if (selectedCourseInput) {
-      selectedCourseInput.value = 'RİMA Full Academy';
-    }
-
-    if (selectedCourseName) {
-      selectedCourseName.textContent = 'RİMA Full Academy';
-    }
+    setLeadType(leadType);
   } catch (error) {
     console.error(error);
 
