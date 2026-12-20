@@ -25,6 +25,30 @@
   <title>RİMA — 360° Marketinq Xidmətləri və Akademiya</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
+<style>
+.rima-platform-nav{color:#c7ef1e!important;font-weight:800}
+.rima-platform-hero{display:inline-flex;align-items:center;gap:8px;color:#c7ef1e!important;font-weight:750;font-size:.9rem;text-decoration:none;margin-top:18px}
+.rima-platform-hero:hover{text-decoration:underline}
+#rima-platform{background:#f3f0e7;padding:clamp(32px,5vw,72px) 0;scroll-margin-top:100px}
+#rima-platform .rp-card{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(24px,5vw,64px);border-radius:28px;background:radial-gradient(ellipse at 88% 5%,#4e39a0 0,transparent 55%),#161616;color:#fffdf7}
+#rima-platform .rp-kicker{display:inline-flex;align-items:center;gap:9px;color:#c7ef1e;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#rima-platform .rp-kicker::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#c7ef1e}
+#rima-platform h2{font-size:clamp(2rem,4.5vw,4.25rem);line-height:1.02;letter-spacing:-.055em;color:#fffdf7;margin:20px 0}
+#rima-platform h2 em{color:#c7ef1e;font-family:Georgia,serif;font-weight:400}
+#rima-platform p{color:#e5e1e9;line-height:1.65;max-width:530px;margin:0 0 25px}
+#rima-platform .rp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#rima-platform .rp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:99px;background:#c7ef1e;color:#151515;font-weight:800;font-size:.9rem;text-decoration:none}
+#rima-platform .rp-btn-secondary{background:transparent;border:1px solid #ffffff55;color:#fffdf7}
+#rima-platform .rp-btn:hover{transform:translateY(-2px)}
+#rima-platform .rp-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+#rima-platform .rp-list li{display:grid;grid-template-columns:12px minmax(0,1fr);align-items:start;gap:12px;padding:16px 18px;border:1px solid #ffffff29;border-radius:15px;background:#ffffff0d}
+#rima-platform .rp-list li::before{content:"";width:8px;height:8px;margin-top:7px;background:#ff6500;border-radius:50%}
+#rima-platform .rp-list strong{display:block;font-size:.95rem;color:#fffdf7;margin-bottom:3px}
+#rima-platform .rp-list span{color:#ddd6ec;font-size:.83rem;line-height:1.45;display:block}
+#rima-platform .rp-partner{color:#c7ef1e;font-weight:750;text-decoration:none;display:inline-block;margin-top:14px}
+#rima-platform a:focus-visible,.rima-platform-hero:focus-visible{outline:2px solid #ff6500;outline-offset:4px}
+@media(max-width:760px){#rima-platform .rp-card{grid-template-columns:1fr;border-radius:20px}#rima-platform .rp-btn{width:100%;text-align:center}#rima-platform .rp-list li{padding:14px}}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -49,6 +73,7 @@
 
       <nav class="main-menu" id="main-menu" aria-label="Əsas menyu">
         <a href="#services">Xidmətlər</a>
+        <a class="rima-platform-nav" href="#rima-platform">Platforma</a>
         <a href="#packages">Paketlər</a>
         <a href="#academy">Akademiya</a>
         <a href="#mentor">Təsisçi</a>
@@ -95,6 +120,7 @@
             <a class="text-btn" href="#academy">Akademiyaya bax</a>
           </div>
 
+          <a class="rima-platform-hero" href="https://rima-platform.pages.dev/">RİMA platformasını kəşf et <span aria-hidden="true">↗</span></a>
           <div class="hero-proof" aria-label="RİMA göstəriciləri">
             <article>
               <strong>360°</strong>
@@ -197,6 +223,30 @@
     </section>
 
     <!-- 01 BUSINESS MODEL -->
+    <!-- RİMA MARKETİNQ PLATFORMASI -->
+    <section id="rima-platform" aria-labelledby="rima-platform-title">
+      <div class="content-shell">
+        <div class="rp-card">
+          <div>
+            <span class="rp-kicker">RİMA Marketinq Platforması</span>
+            <h2 id="rima-platform-title">Marketinqiniz üçün <em>vahid platforma.</em></h2>
+            <p>Xidməti seçin, biznesiniz üçün fərdi təklif alın, sifarişlərinizi və komanda ilə ünsiyyəti şəxsi kabinetdən idarə edin.</p>
+            <div class="rp-actions">
+              <a class="rp-btn" href="https://rima-platform.pages.dev/">Platformaya keç <span aria-hidden="true">↗</span></a>
+              <a class="rp-btn rp-btn-secondary" href="https://rima-platform.pages.dev/login">Müştəri kabineti</a>
+            </div>
+            <a class="rp-partner" href="https://rima-platform.pages.dev/partner-apply">RİMA ilə partnyor ol <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="rp-list" aria-label="Platformanın imkanları">
+            <li><div><strong>Xidmət kataloqu</strong><span>Biznesinizə uyğun marketinq xidmətlərini kəşf edin.</span></div></li>
+            <li><div><strong>Sifariş və təkliflər</strong><span>Onlayn sorğu göndərin, fərdi təklifinizi və statusu izləyin.</span></div></li>
+            <li><div><strong>Müştəri kabineti</strong><span>Biznes məlumatlarınızı yeniləyin və RİMA ilə yazışın.</span></div></li>
+            <li><div><strong>B2B əməkdaşlıq</strong><span>Partnyorluq imkanlarını öyrənin və müraciət edin.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="academy-section model-section content-section" id="model" aria-labelledby="model-title">
       <div class="section-grid-lines" aria-hidden="true"></div>
 
