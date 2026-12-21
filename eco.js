@@ -11,6 +11,25 @@
     onScroll();
   }
 
+  // 0b) RİMA Audit Lens extension-dan gələn müraciət: formanı əvvəlcədən doldur
+  try {
+    var qp = new URLSearchParams(location.search);
+    var auditUrl = qp.get('audit_url');
+    if (auditUrl && /^https?:\/\//i.test(auditUrl)) {
+      var score = (qp.get('audit_score') || '').replace(/\D/g, '').slice(0, 3);
+      var radio = document.querySelector('input[name="lead_type"][value="service"]');
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+      var sel = document.querySelector('#service-select');
+      if (sel) {
+        Array.prototype.forEach.call(sel.options, function (o) { if (o.text === 'Pulsuz ilkin audit') sel.value = o.value; });
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var msg = document.querySelector('textarea[name="message"]');
+      if (msg && !msg.value) msg.value = 'Sayt: ' + auditUrl.slice(0, 300) + (score ? '\nRİMA Audit Lens balı: ' + score + '/100' : '');
+      window.dataLayer.push({ event: 'audit_lens_visit', audit_score: score });
+    }
+  } catch (e) {}
+
   // 1) Growth naviqatoru
   var routes = {
     growth: {
@@ -48,6 +67,7 @@
     var ext = cfg[0].indexOf('http') === 0;
     var a = '<a class="eco-btn ' + cls + '" href="' + cfg[0] + '"' + (ext ? ' target="_blank" rel="noopener"' : '');
     if (cfg[2]) a += ' data-lead="' + cfg[2] + '" data-pick="' + (cfg[3] || '') + '"';
+    if (cfg[3] === 'Pulsuz ilkin audit') a += ' data-audit';
     return a + '>' + cfg[1] + '</a>';
   }
   function showRoute(key) {
