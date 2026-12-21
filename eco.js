@@ -3,6 +3,14 @@
   var P = 'https://rima-platform.pages.dev';
   window.dataLayer = window.dataLayer || [];
 
+  // 0) Sabit header: sürüşdürəndə fon əlavə olunur
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   // 1) Growth naviqatoru
   var routes = {
     growth: {
