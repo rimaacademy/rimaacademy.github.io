@@ -14,7 +14,7 @@ section[id],footer[id]{scroll-margin-top:72px}
 .eco-chip:nth-child(2) i{background:var(--purple)}
 .eco-chip:nth-child(3) i{background:var(--acid)}
 .eco-chip:nth-child(4) i{background:var(--pink)}
-.hero h1 .accent-line{color:var(--orange)}
+.hero h1 .accent-line{color:var(--white);text-shadow:0 2px 0 rgba(52,37,143,.35)}
 
 /* Section shells */
 .eco-section{position:relative;padding:120px 0;overflow:hidden;scroll-margin-top:20px}
