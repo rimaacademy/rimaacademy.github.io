@@ -110,20 +110,43 @@
     var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
     fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?' + q, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || r.status); return j; }); })
-      .then(function (j) { clearInterval(tick); clearTimeout(to); showResult(analyse(j)); })
+      .then(function (j) { return gtmScan(j).then(function (g) { clearInterval(tick); clearTimeout(to); showResult(analyse(j, g)); }); })
       .catch(function (e) { clearInterval(tick); clearTimeout(to); showError(e); });
   }
 
-  function analyse(j) {
+  function reqUrls(j) {
+    var A = (j.lighthouseResult || {}).audits || {};
+    return ((A['network-requests'] && A['network-requests'].details && A['network-requests'].details.items) || []).map(function (i) { return i.url || ''; });
+  }
+
+  // GTM konteynerini oxu: cookie razılığından sonra işə düşən teqləri (Meta Pixel, TikTok) Lighthouse görmür
+  function gtmScan(j) {
+    var ids = [];
+    reqUrls(j).forEach(function (u) { var m = u.match(/googletagmanager\.com\/gtm\.js\?(?:[^#]*&)?id=(GTM-[A-Z0-9]+)/); if (m && ids.indexOf(m[1]) < 0) ids.push(m[1]); });
+    if (!ids.length) return Promise.resolve({});
+    return Promise.all(ids.slice(0, 2).map(function (id) {
+      return fetch('https://www.googletagmanager.com/gtm.js?id=' + id).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
+    })).then(function (texts) {
+      var t = texts.join('\n');
+      return {
+        meta: /connect\.facebook\.net[^"']*fbevents|fbq\(/.test(t),
+        tiktok: /analytics\.tiktok\.com|ttq\.load/.test(t),
+        ga4: /["']G-[A-Z0-9]{6,}["']/.test(t)
+      };
+    }).catch(function () { return {}; });
+  }
+
+  function analyse(j, g) {
+    g = g || {};
     var lh = j.lighthouseResult || {}, A = lh.audits || {}, C = lh.categories || {};
     var cat = function (k) { return C[k] && C[k].score != null ? Math.round(C[k].score * 100) : null; };
-    var reqs = ((A['network-requests'] && A['network-requests'].details && A['network-requests'].details.items) || []).map(function (i) { return i.url || ''; });
+    var reqs = reqUrls(j);
     var has = function (re) { return reqs.some(function (u) { return re.test(u); }); };
     var tools = {
-      ga4: has(/google-analytics\.com\/g\/collect|googletagmanager\.com\/gtag\/js\?id=G-|[?&]tid=G-/),
+      ga4: has(/google-analytics\.com\/g\/collect|googletagmanager\.com\/gtag\/js\?id=G-|[?&]tid=G-/) || !!g.ga4,
       gtm: has(/googletagmanager\.com\/gtm\.js/),
-      meta: has(/connect\.facebook\.net\/.*fbevents|facebook\.com\/tr/),
-      tiktok: has(/analytics\.tiktok\.com/),
+      meta: has(/connect\.facebook\.net\/.*fbevents|facebook\.com\/tr/) || !!g.meta,
+      tiktok: has(/analytics\.tiktok\.com/) || !!g.tiktok,
       yandex: has(/mc\.yandex\./),
       clarity: has(/clarity\.ms|hotjar\.com/)
     };
