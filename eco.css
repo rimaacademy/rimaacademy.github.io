@@ -144,6 +144,16 @@ section[id],footer[id]{scroll-margin-top:72px}
 /* Footer extras */
 .footer-legal{display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
 .footer-legal a{opacity:.7}.footer-legal a:hover{opacity:1}
+.footer-main{grid-template-columns:1.5fr .75fr .65fr 1.25fr;gap:44px}
+.footer-about{display:grid;align-content:start;justify-items:start;gap:20px}
+.footer-about p{margin:0;max-width:320px;color:rgba(255,253,247,.65);font-size:14px;line-height:1.6}
+.footer-book{padding:11px 18px;border:1px solid rgba(255,253,247,.22);border-radius:99px;font-size:13px;font-weight:800;transition:border-color .2s,color .2s}
+.footer-book:hover{border-color:var(--orange);color:var(--orange)}
+.footer-title{margin-bottom:5px;color:#a9a59d;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.footer-contact a{overflow-wrap:anywhere}
+.footer-contact span{color:rgba(255,253,247,.65);font-weight:500;line-height:1.5}
+@media(max-width:1000px){.footer-main{grid-template-columns:1fr 1fr 1.4fr}.footer-about{grid-column:1/-1}}
+@media(max-width:620px){.footer-main{grid-template-columns:1fr 1fr;gap:38px 20px}.footer-contact{grid-column:1/-1}}
 
 /* Pulsuz audit pəncərəsi */
 body.audit-open{overflow:hidden}
