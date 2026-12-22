@@ -50,6 +50,10 @@
 .mq-sual { margin: 0; padding-left: 22px; }
 .mq-sual li { padding: 5px 0; font-size: 17px; line-height: 1.5; }
 
+.xs-acig .content-shell[id] { scroll-margin-top: 100px; }
+.xs-acig .xs-daxil a { color: var(--purple); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.xs-metn .mq-sual + p { margin-top: 18px; }
+
 @media (max-width: 900px) {
   .mq-giris, .mq-ay { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .mq-ay { margin-top: 44px; }
