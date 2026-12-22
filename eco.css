@@ -263,3 +263,27 @@ aside[aria-label="Reklam ölçümü"] button:focus-visible { outline: 3px solid 
   aside[aria-label="Reklam ölçümü"][style*="display: block"] { grid-template-columns: 1fr; row-gap: 4px; }
   aside[aria-label="Reklam ölçümü"] > div:last-child { grid-column: 1; grid-row: auto; margin-top: 6px !important; }
 }
+
+/* Qısa variant. Tag Manager zolağa "rima-consent" sinfi verəndə işləyir. */
+aside.rima-consent > .rima-more { display: none; }
+@media (max-width: 860px) {
+  aside.rima-consent[aria-label="Reklam ölçümü"] { padding: 10px 18px !important; }
+  aside.rima-consent[aria-label="Reklam ölçümü"][style*="display: block"] { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; }
+  aside.rima-consent[aria-label="Reklam ölçümü"] > strong { font-size: 13px !important; line-height: 20px; }
+  aside.rima-consent[aria-label="Reklam ölçümü"] > .rima-more {
+    display: block;
+    min-width: 0;
+    min-height: 0 !important;
+    margin: -10px -8px !important;
+    padding: 10px 8px !important;
+    border: 0 !important;
+    color: #fffdf7 !important;
+    background: transparent !important;
+    font: 500 13px/20px Inter, system-ui, sans-serif !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  aside.rima-consent[aria-label="Reklam ölçümü"] > div { grid-column: 1 / -1; }
+  aside.rima-consent[aria-label="Reklam ölçümü"] > div:last-child { grid-column: 1 / -1; margin: 0 !important; }
+  aside.rima-consent:not(.is-open) > .rima-details { display: none; }
+}
