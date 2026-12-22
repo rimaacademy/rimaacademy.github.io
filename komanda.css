@@ -1,0 +1,112 @@
+/* RİMAlılar, komanda səhnəsi */
+.km-bas { display: grid; grid-template-columns: 1fr 340px; align-items: end; gap: 50px; }
+.km-bas > p { margin: 0 0 8px; color: rgba(21,21,21,.7); font-size: 17px; line-height: 1.6; }
+
+.km-bas #mentor-title { letter-spacing: -.05em; }
+.km-bas #mentor-title em { letter-spacing: -.04em; }
+
+.km-sehne {
+  position: relative; margin-top: 56px; padding: 0 22px 34px; border-radius: 28px; overflow: hidden; color: var(--white, #FFFDF7);
+  background:
+    linear-gradient(rgba(255,253,247,.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255,253,247,.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(60% 70% at 0% 0%, rgba(255,101,0,.42), transparent 70%),
+    radial-gradient(60% 80% at 100% 10%, rgba(241,154,176,.3), transparent 70%),
+    linear-gradient(180deg, #5845C7 0%, #5845C7 58%, #34258F 58.2%, #34258F 100%);
+  box-shadow: 0 35px 70px rgba(52,37,143,.28);
+}
+.km-siyahi { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; }
+.km-uzv { position: relative; min-width: 0; padding-top: 104px; text-align: center; }
+
+/* işıq */
+.km-uzv::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 150%; height: 602px; transform: translateX(-50%); opacity: 0; transition: opacity .35s; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,253,247,.34), rgba(255,253,247,.1)); clip-path: polygon(42% 0, 58% 0, 92% 100%, 8% 100%);
+}
+.km-uzv.danisir { z-index: 3; }
+.km-uzv.danisir::before { opacity: 1; }
+
+/* personaj */
+.km-fiqur { position: relative; height: 493px; pointer-events: none; }
+.km-fiqur::before { content: ""; position: absolute; left: 50%; bottom: 5px; width: 112px; height: 16px; border-radius: 50%; background: rgba(21,21,21,.34); transform: translateX(-50%); }
+.km-fiqur i {
+  position: absolute; left: 50%; bottom: 0; width: 320px; height: 493.33px; margin-left: -160px; display: block;
+  background-repeat: no-repeat; background-size: 600% 100%; background-position: calc(var(--k, 0) * 20%) 0; transform-origin: 50% 96%;
+}
+/* .km-canli hero-dakı hərəkət düyməsi ilə idarə olunur. style.css "azaldılmış hərəkət" rejimində hər şeyi !important ilə dayandırır, istifadəçi düyməni özü yandırıbsa bu üstün gəlir */
+.km-canli .km-fiqur i { animation: km-nefes 3.2s ease-in-out infinite; animation-duration: 3.2s !important; animation-iteration-count: infinite !important; animation-delay: calc(var(--n) * -.55s); }
+.km-canli .km-uzv.danisir .km-fiqur i { animation: km-hop .62s cubic-bezier(.3,1.5,.5,1), km-nefes 1.1s .62s ease-in-out infinite; animation-duration: .62s, 1.1s !important; animation-iteration-count: 1, infinite !important; }
+.km-canli .km-soz { transition-duration: .18s, .34s !important; }
+.km-canli .km-duyun { transition-duration: .25s, .25s, .3s !important; }
+.km-canli .km-uzv::before { transition-duration: .35s !important; }
+.km-sehne:not(.isleyir) .km-fiqur i { animation-play-state: paused; }
+.km-motion.hx-motion { top: 20px; right: 20px; bottom: auto; }
+@keyframes km-nefes { 50% { transform: scale(1.006, 1.014); } }
+@keyframes km-hop { 0% { transform: scale(1.05, .93); } 40% { transform: translateY(-30px) scale(.97, 1.04); } 78% { transform: scale(1.04, .96); } 100% { transform: none; } }
+
+/* danışıq balonu */
+.km-soz {
+  position: absolute; z-index: 5; left: 50%; bottom: calc(100% - 62px); width: 216px; margin: 0; padding: 14px 16px 15px; border-radius: 20px; color: #151515; background: #FFFDF7;
+  font: italic 400 18px/1.25 Georgia, "Times New Roman", serif; box-shadow: 0 14px 30px rgba(21,21,21,.25); pointer-events: none;
+  opacity: 0; transform: translateX(-50%) translateY(14px) scale(.8) rotate(-3deg); transform-origin: 50% 110%; transition: opacity .18s, transform .34s cubic-bezier(.3,1.6,.5,1);
+}
+.km-soz::after { content: ""; position: absolute; left: 50%; top: 99%; width: 20px; height: 14px; margin-left: -10px; background: inherit; clip-path: polygon(0 0, 100% 0, 40% 100%); }
+.km-uzv.danisir .km-soz { opacity: 1; transform: translateX(-50%) rotate(-1.5deg); }
+.km-uzv:first-child .km-soz { left: calc(50% + 8px); }
+.km-uzv:last-child .km-soz { left: calc(50% - 8px); }
+
+/* ip və düyünlər */
+.km-ip { position: absolute; left: 0; top: 14px; width: 100%; height: 34px; pointer-events: none; }
+.km-alt { position: relative; z-index: 2; margin-top: 14px; padding: 0 5px; }
+.km-ip path { fill: none; stroke: #FF6500; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.km-ipyer { position: absolute; left: 0; right: 0; top: 597px; height: 62px; }
+.km-duyun {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto; border: 4px solid #FF6500; border-radius: 50%; color: #FFFDF7; background: #151515;
+  font: italic 400 20px/1 Georgia, "Times New Roman", serif; transition: background .25s, color .25s, transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.km-uzv.danisir .km-duyun { color: #151515; background: #C7EF1E; transform: scale(1.18); }
+.km-ad-d { display: block; margin-top: 14px; color: #F19AB0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.km-uzv h3 { margin: 7px 0 0; font-size: 18px; font-weight: 850; line-height: 1.12; letter-spacing: -.03em; }
+.km-uzv h3 span { display: block; }
+.km-rol { margin: 8px auto 0; max-width: 170px; color: rgba(255,253,247,.86); font-size: 13px; font-weight: 500; line-height: 1.35; }
+.km-duyme { position: absolute; z-index: 4; inset: 0; width: 100%; border: 0; border-radius: 20px; background: none; cursor: pointer; }
+.km-duyme:focus-visible { outline: 3px solid #C7EF1E; outline-offset: -4px; }
+.km-isare { display: none; }
+
+/* təsisçi zolağı */
+.km-tesisci { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-top: 22px; }
+.km-tesisci blockquote { margin: 0; padding: 30px 34px; border-radius: 28px; background: #FFFDF7; border: 1px solid rgba(21,21,21,.1); }
+.km-tesisci blockquote p { margin: 0; font: italic 400 22px/1.42 Georgia, "Times New Roman", serif; color: #151515; }
+.km-tesisci footer { margin-top: 18px; padding: 0; background: none; color: #5845C7; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.km-sag { display: grid; gap: 22px; }
+.km-sag .mentor-facts { margin: 0; }
+.km-sag .mentor-facts span { color: rgba(21,21,21,.68); font-size: 12px; }
+.km-yeddi { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px; border-radius: 28px; color: #151515; background: #FF6500; text-decoration: none; transition: transform .25s; }
+.km-yeddi:hover { transform: rotate(-1deg) scale(1.01); }
+.km-yeddi strong { display: block; font-size: 20px; font-weight: 850; letter-spacing: -.03em; line-height: 1.15; }
+.km-yeddi em { font: italic 400 21px/1.2 Georgia, "Times New Roman", serif; }
+.km-yeddi b { flex: none; padding: 13px 18px; border-radius: 99px; color: #FFFDF7; background: #151515; font-size: 14px; font-weight: 750; white-space: nowrap; }
+
+@media (max-width: 1180px) {
+  .km-sehne { padding: 0 0 26px; }
+  .km-siyahi { display: flex; padding: 0 calc(50% - 125px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .km-siyahi::-webkit-scrollbar { display: none; }
+  .km-uzv { flex: 0 0 250px; scroll-snap-align: center; }
+  .km-uzv::before { width: 118%; }
+  .km-ipyer { left: 0; right: auto; width: 1500px; margin-left: calc(50% - 125px); }
+  .km-isare { display: block; position: relative; margin: 20px 0 0; text-align: center; color: rgba(255,253,247,.86); font-size: 13px; font-weight: 600; }
+  .km-uzv h3 { font-size: 21px; }
+  .km-rol { max-width: 210px; font-size: 14px; }
+}
+@media (max-width: 900px) {
+  .km-bas, .km-tesisci { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 560px) {
+  .km-sehne { margin-top: 34px; }
+  .km-tesisci blockquote { padding: 24px 22px; }
+  .km-tesisci blockquote p { font-size: 19px; }
+  .km-yeddi { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .km-yeddi { transition: none; }
+}
