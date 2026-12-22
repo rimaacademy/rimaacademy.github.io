@@ -1,0 +1,20 @@
+/* reklam-kalkulyatoru səhifəsi, əsas görünüş eco.css (.calc) */
+.kk .xs-hero { padding-bottom: 36px; }
+.kk .xs-hero-in { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px 64px; align-items: end; }
+.kk .xs-hero-in > div { display: contents; }
+.kk .xs-yol, .kk .xs-cta { grid-column: 1 / -1; margin: 0; }
+.kk .xs-cta { display: none; }
+.kk .xs-hero h1, .kk .xs-lead { margin: 0; }
+.kk-ust { padding: 0 0 96px; background: var(--ink); }
+.kk .calc-form { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.kk .calc-form label { margin: 0; gap: 12px; font-size: 17px; }
+.kk .calc-form input[type=range] { height: 28px; cursor: pointer; }
+.kk .calc-form small, .kk .calc-note { color: #5b5750; font-size: 15px; }
+.kk .calc-note { margin: 0; color: rgba(255, 253, 247, .74); }
+.kk .calc-out { background: #202020; }
+.kk .calc-kpis small { color: rgba(255, 253, 247, .78); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.kk .calc-kpis .hl small { color: #fffdf7; }
+.kk .calc-bars { height: auto; min-height: 90px; }
+@media (max-width: 960px) { .kk .xs-hero-in { grid-template-columns: minmax(0, 1fr); } .kk-ust { padding-bottom: 60px; } }
+@media (max-width: 640px) { .kk .calc-form, .kk .calc-out { padding: 24px 18px; } .kk .calc-kpis div { padding: 14px; } }
+.kk .calc-out .eco-btn { position: relative; justify-content: center; }

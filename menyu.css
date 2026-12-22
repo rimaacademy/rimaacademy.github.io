@@ -72,6 +72,7 @@
 @media (min-width: 1181px) and (max-width: 1400px) { .site-header .brand-copy small { display: none; } .mn-d { padding: 0 14px; } }
 
 /* ---------- telefon və planşet ---------- */
+@media (min-width: 1181px) and (max-width: 1290px) { .site-header .nav-shell { gap: 16px; } .site-header .brand { min-width: 0; } .mn { gap: 10px; } .mn-d { padding: 0 10px; } }
 @media (max-width: 1180px) {
   .mn-ac { display: inline-flex; position: relative; z-index: 3; }
   .brand { position: relative; z-index: 3; }
