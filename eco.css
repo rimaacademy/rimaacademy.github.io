@@ -297,3 +297,4 @@ aside.rima-consent > .rima-more { display: none; }
 .footer-xidmet{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,253,247,.14);font-size:14px;font-weight:700}
 .footer-xidmet a{padding:8px 0;color:rgba(255,253,247,.8)}
 .footer-xidmet a:hover{color:var(--orange)}
+.footer-huquqi .footer-title{flex:1 0 100%}

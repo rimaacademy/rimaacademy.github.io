@@ -1,0 +1,46 @@
+/* RİMA hüquqi səhifələr (huquqi-baza/src/qur.mjs) */
+.hb-hero h1 { max-width: 18ch; font-size: clamp(34px, 4.6vw, 68px); }
+.hb-versiya { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
+.hb-acig { padding: 80px 0 96px; color: var(--ink); background: var(--paper); }
+.hb-iki-sutun { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 72px; align-items: start; }
+.hb-mundericat { position: sticky; top: 104px; font-size: 15px; line-height: 1.4; }
+.hb-mundericat ol { margin: 12px 0 0; padding-left: 20px; }
+.hb-mundericat li { padding: 5px 0; }
+.hb-mundericat a:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 4px; }
+.hb-metn { max-width: 800px; }
+.hb-metn section { scroll-margin-top: 100px; }
+.hb-metn section + section { margin-top: 52px; }
+.xs .hb-metn h2 { margin-bottom: 18px; font-size: clamp(23px, 2.2vw, 30px); letter-spacing: -.035em; line-height: 1.15; }
+.hb-metn p { margin: 0 0 14px; font-size: 17px; line-height: 1.62; }
+.hb-bend { position: relative; padding-left: 52px; }
+.hb-bend span { position: absolute; left: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hb-metn a { color: var(--purple); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.hb-metn ul { margin: 0 0 18px; padding-left: 20px; font-size: 17px; line-height: 1.55; }
+.hb-metn li { padding: 5px 0; }
+.hb-metn mark { color: var(--ink); background: var(--pink); }
+.hb-cedvel { margin: 4px 0 22px; }
+.hb-cedvel table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; text-align: left; }
+.hb-cedvel th, .hb-cedvel td { padding: 14px 18px 14px 0; border-bottom: 1px solid rgba(21, 21, 21, .18); vertical-align: top; overflow-wrap: anywhere; }
+.hb-cedvel thead th { color: #5b5750; font-size: 14px; font-weight: 600; }
+.hb-iki th { width: 36%; }
+
+@media (max-width: 900px) {
+  .hb-acig { padding: 52px 0 68px; }
+  .hb-iki-sutun { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hb-mundericat { position: static; padding-bottom: 24px; border-bottom: 1px solid rgba(21, 21, 21, .2); }
+  .hb-mundericat a { display: inline-block; padding: 5px 0; }
+}
+@media (max-width: 640px) {
+  .hb-cedvel table, .hb-cedvel tbody, .hb-cedvel tr, .hb-cedvel th, .hb-cedvel td { display: block; width: auto; }
+  .hb-cedvel thead { display: none; }
+  .hb-cedvel tr { padding: 14px 0; border-bottom: 1px solid rgba(21, 21, 21, .18); }
+  .hb-cedvel th, .hb-cedvel td { padding: 3px 0; border: 0; }
+  .hb-cedvel td[data-ad]::before { content: attr(data-ad); display: block; color: #5b5750; font-size: 14px; }
+  .hb-bend { padding-left: 42px; }
+}
+@media print {
+  .site-header, .site-footer, .hb-mundericat { display: none !important; }
+  .hb-acig, .hb-hero { padding: 0 0 20px; background: none; }
+  .hb-hero * { color: #151515 !important; }
+  .hb-iki-sutun { display: block; }
+}
