@@ -1,25 +1,4 @@
-const menuButton = document.querySelector('.menu-toggle');
-const menu = document.querySelector('.main-menu');
-const menuLinks = document.querySelectorAll('.main-menu a');
-
-function setMenu(open) {
-  menuButton.setAttribute('aria-expanded', String(open));
-  menu.classList.toggle('is-open', open);
-  document.body.classList.toggle('menu-open', open);
-}
-
-menuButton?.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  setMenu(open);
-});
-
-menuLinks.forEach((link) => {
-  link.addEventListener('click', () => setMenu(false));
-});
-
-window.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') setMenu(false);
-});
+// Menyu menyu.js faylındadır
 
 // FAQ accordion
 const faqItems = document.querySelectorAll('.faq-item');

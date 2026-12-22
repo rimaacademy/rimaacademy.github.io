@@ -41,8 +41,8 @@
     if (!a) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    var menu = document.querySelector('.main-menu.is-open');
-    if (menu) { var t = document.querySelector('.menu-toggle'); if (t) t.click(); }
+    var menu = document.querySelector('.mn-ac[aria-expanded="true"]');
+    if (menu) menu.click();
     open();
   }, true);
 

@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="eco.css?v=10" />
   <link rel="stylesheet" href="xidmet.css?v=1" />
+  <link rel="stylesheet" href="menyu.css?v=1" />
 </head>
 <body class="xs">
   <!-- Google Tag Manager (noscript) -->
@@ -44,13 +45,87 @@
         <img class="brand-mark" src="assets/rima-mark.svg" alt="" width="48" height="48" />
         <span class="brand-copy"><strong>RİMA</strong><small>Marketinq Agentliyi<br />və Akademiyası</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Menyunu aç" aria-expanded="false" aria-controls="main-menu"><span></span><span></span></button>
-      <nav class="main-menu" id="main-menu" aria-label="Əsas menyu">
-        <a href="./#services">Xidmətlər</a>
-        <a href="./#packages">Paketlər</a>
-        <a href="marketinq-kursu">Marketinq kursu</a>
-        <a href="./#faq">FAQ</a>
-        <a class="menu-cta menu-cta-audit" href="./#contact">Pulsuz audit <span aria-hidden="true">↗</span></a>
+      <button class="mn-ac" type="button" aria-expanded="false" aria-controls="main-menu"><span class="mn-ac-s">Menyu</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i></button>
+      <nav class="mn" id="main-menu" aria-label="Əsas menyu">
+        <ul class="mn-ust">
+          <li class="mn-b mn-burada" data-id="xidmet">
+            <button class="mn-d" type="button" aria-expanded="false" aria-controls="mn-xidmet">Xidmətlər<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+            <div class="mn-p" id="mn-xidmet"><div class="mn-pi">
+              <p class="mn-bas">Nəyi <em>böyüdək?</em></p>
+              <ul class="mn-l cox">
+                <li><a href="marketinq-strategiyasi" data-kim="mehemmedeli" data-soz="Sualı düzgün qoyaq, sonra büdcəyə baxarıq."><strong>Strategiya və audit</strong><span>Əvvəl diaqnoz, sonra plan</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="smm-xidmeti" data-kim="tural" data-soz="Hər postun bir işi olmalıdır."><strong>SMM xidməti</strong><span>Kontent, dizayn, hesab idarəsi</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="instagram-reklam" data-kim="celal" data-soz="Bir vizual, bir fikir. Vəssalam."><strong>Instagram reklamı</strong><span>Meta reklamlarının qurulması</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="google-reklam" data-kim="turqay" data-soz="Axtaran adam artıq yarı yoldadır."><strong>Google reklamı</strong><span>Səni axtaran adamın qarşısına çıx</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="ga4-qurulmasi" data-kim="turqay" data-soz="Rəqəm görməsəm, danışmıram." aria-current="page"><strong>GA4 və ölçmə</strong><span>Müraciətin haradan gəldiyini gör</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="crm-sistemi" data-kim="rita" data-soz="Heç kim cavabsız qalmasın."><strong>CRM sistemi</strong><span>Müraciət itmir, satışa qədər izlənir</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="ai-avtomatlasdirma" data-kim="ismayil" data-soz="Təkrar işi sistemə ver, fikri özünə saxla."><strong>AI və avtomatlaşdırma</strong><span>Təkrar işi sistem görür</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="marketinq-agentliyi" data-kim="mehemmedeli" data-soz="Əvvəl tanış olaq, sonra işə keçək."><strong>Agentlik haqqında</strong><span>Necə işləyirik, kimə uyğunuq</span><i aria-hidden="true">→</i></a></li>
+              </ul>
+              <div class="mn-alt"><a href="./#navigator">Haradan başlayım?</a><a href="./#faq">Suallar</a><a href="https://wa.me/994552338404" data-config-link="whatsappUrl" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+            </div></div>
+          </li>
+          <li class="mn-b" data-id="qiymet">
+            <button class="mn-d" type="button" aria-expanded="false" aria-controls="mn-qiymet">Qiymətlər<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+            <div class="mn-p" id="mn-qiymet"><div class="mn-pi">
+              <p class="mn-bas">Qiyməti <em>gizlətmirik.</em></p>
+              <ul class="mn-l">
+                <li><a href="qiymetler" data-kim="turqay" data-soz="Cədvələ bax, sual qalsa yaz."><strong>Qiymət cədvəli</strong><span>Bütün xidmətlər bir yerdə, AZN ilə</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="smm-qiymetleri" data-kim="tural" data-soz="Nə alırsan, orada yazılıb."><strong>SMM qiymətləri</strong><span>Aylıq SMM neçəyədir</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="./#packages" data-kim="mehemmedeli" data-soz="Hər biznesə eyni paket olmaz."><strong>Paketlər</strong><span>Audit, 360° Growth, korporativ</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="./#calculator" data-kim="turqay" data-soz="Rəqəmləri özün dəyiş, nəticəyə bax."><strong>Growth kalkulyatoru</strong><span>Büdcənin nə gətirəcəyini hesabla</span><i aria-hidden="true">→</i></a></li>
+              </ul>
+              <div class="mn-alt"><a href="./#navigator">Haradan başlayım?</a><a href="./#faq">Suallar</a><a href="https://wa.me/994552338404" data-config-link="whatsappUrl" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+            </div></div>
+          </li>
+          <li class="mn-b" data-id="akademiya">
+            <button class="mn-d" type="button" aria-expanded="false" aria-controls="mn-akademiya">Akademiya<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+            <div class="mn-p" id="mn-akademiya"><div class="mn-pi">
+              <p class="mn-bas">Öyrən. Tətbiq et. <em>İnkişaf et.</em></p>
+              <ul class="mn-l">
+                <li><a href="./#academy" data-kim="mehemmedeli" data-soz="Sertifikat yox, portfolio ilə çıxırsan."><strong>Proqramlar</strong><span>Real layihə üzərində təlim</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="./#pricing" data-kim="turqay" data-soz="Formatı seç, sonra qərar ver."><strong>Təlim qiymətləri</strong><span>Starter, Digital, Full Academy</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="marketinq-kursu" data-kim="rita" data-soz="Suallarını yığ, canlı danışaq."><strong>Marketinq kursu</strong><span>Kimə uyğundur, nə öyrənirsən</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="smm-teqvimi" data-kim="tural" data-soz="Nə paylaşım sualının cavabı buradadır."><strong>SMM təqvimi 2027</strong><span>Əlamətdar günlər və post ideyaları</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="marketinq-nedir" data-kim="celal" data-soz="Sıfırdan başlayırsansa, bura gəl."><strong>Marketinq nədir</strong><span>Növləri, 4P və sadə nümunələr</span><i aria-hidden="true">→</i></a></li>
+              </ul>
+              <div class="mn-alt"><a href="./#navigator">Haradan başlayım?</a><a href="./#faq">Suallar</a><a href="https://wa.me/994552338404" data-config-link="whatsappUrl" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+            </div></div>
+          </li>
+          <li class="mn-b" data-id="platforma">
+            <button class="mn-d" type="button" aria-expanded="false" aria-controls="mn-platforma">Platforma<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+            <div class="mn-p" id="mn-platforma"><div class="mn-pi">
+              <p class="mn-bas">Bütün kanallar <em>bir yerdə.</em></p>
+              <ul class="mn-l">
+                <li><a href="./#rima-platform" data-kim="ismayil" data-soz="Səliqəli düzmüşük, rahat taparsan."><strong>Platforma nədir</strong><span>Necə işləyir, kim üçündür</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="https://rima-platform.pages.dev/reklam-yerlesdir" data-kim="rita" data-soz="Yer çoxdur, düzgününü seçək." target="_blank" rel="noopener"><strong>Reklam yerləşdir</strong><span>Bilbord, radio, TV, rəqəmsal</span><i aria-hidden="true">↗</i></a></li>
+                <li><a href="https://rima-platform.pages.dev/influencers" data-kim="rita" data-soz="Doğru adamı doğru brendlə tanış edək." target="_blank" rel="noopener"><strong>İnfluenser tap</strong><span>Mövzu və büdcəyə görə seç</span><i aria-hidden="true">↗</i></a></li>
+                <li><a href="https://rima-platform.pages.dev/announcements" data-kim="tural" data-soz="Təzə xəbər buradadır." target="_blank" rel="noopener"><strong>Elanlar</strong><span>Yeniliklər və tədbirlər</span><i aria-hidden="true">↗</i></a></li>
+              </ul>
+              <div class="mn-alt"><a href="./#navigator">Haradan başlayım?</a><a href="./#faq">Suallar</a><a href="https://wa.me/994552338404" data-config-link="whatsappUrl" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+            </div></div>
+          </li>
+          <li class="mn-b" data-id="sened">
+            <button class="mn-d" type="button" aria-expanded="false" aria-controls="mn-sened">Sənədlər<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+            <div class="mn-p" id="mn-sened"><div class="mn-pi">
+              <p class="mn-bas">Yüklə, oxu, <em>sonra imzala.</em></p>
+              <ul class="mn-l cox">
+                <li><a href="senedler" data-kim="rita" data-soz="Yüklə, evdə rahat oxu, sualını yaz."><strong>Yüklənən hüquqi sənədlər</strong><span>Anket və razılıq formaları, PDF və Word</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="xidmet-sertleri" data-kim="mehemmedeli" data-soz="Kim nəyə cavabdehdir, burada yazılıb."><strong>Xidmət şərtləri</strong><span>Bizneslər üçün iş qaydaları</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="akademiya-ofertasi" data-kim="mehemmedeli" data-soz="Yazılmazdan əvvəl bunu oxu."><strong>Akademiya şərtləri</strong><span>Kurs, ödəniş və imtina qaydası</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="odenis-ve-qaytarma" data-kim="turqay" data-soz="Pul məsələsi açıq yazılmalıdır."><strong>Ödəniş və geri qaytarma</strong><span>Avans, ləğv və müddətlər</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="qebul-etmediyimiz-isler" data-kim="celal" data-soz="Bəzi işlərə yox deyirik."><strong>Qəbul etmədiyimiz işlər</strong><span>Hansı reklamı etmirik və niyə</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="mexfilik-siyaseti" data-kim="ismayil" data-soz="Məlumatın sənindir."><strong>Məxfilik və kuki</strong><span>Hansı məlumatı, niyə toplayırıq</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="ferdi-melumat-raziligi" data-kim="rita" data-soz="Formadan əvvəl iki dəqiqə ayır."><strong>Fərdi məlumat razılığı</strong><span>Formanı dolduranda nəyə razı olursan</span><i aria-hidden="true">→</i></a></li>
+                <li><a href="huquqi-melumat" data-kim="tural" data-soz="Bizi harada tapmağı bil."><strong>Hüquqi məlumat</strong><span>Rekvizitlər və şikayət ünvanı</span><i aria-hidden="true">→</i></a></li>
+              </ul>
+              <div class="mn-alt"><a href="./#navigator">Haradan başlayım?</a><a href="./#faq">Suallar</a><a href="https://wa.me/994552338404" data-config-link="whatsappUrl" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+            </div></div>
+          </li>
+          <li class="mn-b mn-tek"><a class="mn-d" href="./#mentor" data-kim="celal" data-soz="Altı nəfərik. Gəl tanış olaq.">Komanda</a></li>
+        </ul>
+        <div class="mn-sehne" aria-hidden="true"><p class="mn-soz"></p><i class="mn-fiqur"></i></div>
+        <a class="menu-cta menu-cta-audit mn-cta" href="./#contact" data-lead="service">Pulsuz audit <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -155,6 +230,7 @@
       </nav>
       <nav class="content-shell footer-xidmet footer-huquqi" aria-label="Hüquqi məlumat">
         <b class="footer-title">Hüquqi məlumat</b>
+        <a href="senedler">Yüklənən sənədlər</a>
         <a href="huquqi-melumat">Hüquqi məlumat</a>
         <a href="xidmet-sertleri">Xidmət şərtləri</a>
         <a href="akademiya-ofertasi">Akademiya şərtləri</a>
@@ -171,6 +247,7 @@
       </div>
     </footer>
   <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script src="menyu.js?v=1"></script>
 </body>
 </html>
