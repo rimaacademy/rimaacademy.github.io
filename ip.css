@@ -1,0 +1,81 @@
+/* RİMA hero. Üç ip bir düyündə birləşir, hər ip öz hub-ının qapısına gedir (ip.js). */
+.ip { --ease: cubic-bezier(.16, 1, .3, 1); position: relative; min-height: max(100svh, 680px); display: grid; grid-template: 1fr auto / minmax(0, 1fr); overflow: hidden; isolation: isolate; padding-top: 100px; background: #151515; color: #fffdf7; }
+.ip-c { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; }
+.ip-bas { align-self: center; width: min(1240px, 100% - 48px); margin: 0 auto; padding: 8px 0 34px; pointer-events: none; }
+.ip h1 { margin: 0; font-size: min(8.6vw, 17.2svh, 148px); font-weight: 900; line-height: .93; letter-spacing: -.055em; text-transform: uppercase; }
+.ip h1 span { display: block; width: fit-content; }
+.ip h1 i { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.035em; text-transform: none; }
+.ip-bas p { max-width: 24em; margin: 22px 0 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; }
+.ip-dg { position: absolute; border-radius: 50%; touch-action: pan-y; cursor: grab; }
+.ip-dg:active { cursor: grabbing; }
+
+/* Qapılar */
+.ip-q { position: relative; display: flex; height: 266px; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 253, 247, .3); }
+.ip-k { position: relative; flex: 1 1 0; min-width: 0; padding: 30px 28px 22px; overflow-x: clip; border-left: 1px solid rgba(255, 253, 247, .3); background: #151515; transition: flex-grow .7s var(--ease), background .3s, color .3s; }
+.ip-k:first-child { border-left: 0; padding-left: max(24px, (100vw - 1240px) / 2); }
+.ip-k.acik { flex-grow: 1.75; background: var(--h); color: var(--hy); }
+.ip-k > button { width: 100%; min-height: 48px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 0; border: 0; background: none; color: inherit; font: 800 clamp(22px, 2.1vw, 31px)/1.1 Inter, sans-serif; letter-spacing: -.03em; text-align: left; cursor: pointer; }
+.ip-k > button::after { content: ""; position: absolute; inset: 0; }
+.ip-k.acik > button::after { display: none; }
+/* qapının halqası, ip bura girir */
+.ip-k > button i { position: absolute; z-index: 1; top: -23px; right: 40px; width: 46px; height: 46px; border: 9px solid var(--h); border-radius: 50%; background: #151515; transition: scale .4s var(--ease); }
+[data-hub="edu"].ip-k > button i { border-color: #7767e0; }
+.ip-k:hover > button i { scale: 1.18; }
+.ip :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 8px; }
+.ip-k > img { position: absolute; left: 22px; bottom: 82px; width: auto; height: 42px; transition: opacity .25s; }
+.ip-k:first-child > img { left: calc(max(24px, (100vw - 1240px) / 2) - 6px); }
+.ip-k.acik > img { opacity: 0; }
+.ip-ic { position: relative; opacity: 0; transition: opacity .2s; }
+.ip-k:not(.acik) .ip-ic { visibility: hidden; }
+.ip-k.acik .ip-ic { opacity: 1; transition: opacity .4s .22s; }
+.ip-ic > div { width: min(520px, 40vw); }
+.ip-ic p { margin: 10px 0 0; font-size: 17px; line-height: 1.5; }
+.ip-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.ip-ic .ip-a { margin-top: 20px; }
+.ip-cta { min-height: 54px; display: inline-flex; align-items: center; gap: 14px; padding: 0 22px; border-radius: 15px; background: #151515; color: #fffdf7; font-weight: 700; transition: scale .2s var(--ease); }
+.ip-cta i { font-style: normal; transition: translate .3s var(--ease); }
+.ip-cta:hover i { translate: 4px 0; }
+.ip-cta:active { scale: .97; }
+.ip-l { min-height: 48px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ip-l:hover { text-decoration-thickness: 4px; }
+
+.ip-dur { position: absolute; right: max(24px, (100vw - 1240px) / 2); top: 104px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255, 253, 247, .3); border-radius: 50%; background: #151515; color: #fffdf7; cursor: pointer; }
+.ip-dur:hover { background: #fffdf7; color: #151515; }
+.ip-dur svg { width: 14px; height: 14px; fill: currentColor; }
+.ip-dur span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ip-dur[aria-pressed="false"] .get, .ip-dur[aria-pressed="true"] .dur { display: none; }
+
+@media (max-width: 900px) {
+  .ip { min-height: calc(100svh - 72px); padding-top: 76px; }
+  .ip-bas { align-self: start; width: auto; margin: 0; padding: 6px 16px 0; min-height: clamp(330px, 100svh - 480px, 460px); }
+  .ip h1 { font-size: 15.6vw; }
+  .ip-bas p { max-width: 11.5em; margin-top: 14px; font-size: 16.5px; }
+  .ip-dur { right: 16px; top: 82px; }
+  .ip-q { flex-direction: column; height: auto; }
+  .ip-k, .ip-k:first-child { flex: none; padding: 0 16px; border-left: 0; }
+  .ip-k + .ip-k { border-top: 1px solid rgba(255, 253, 247, .3); }
+  .ip-k > button { min-height: 62px; align-items: center; font-size: 21px; }
+  .ip-k > button i { position: static; flex: none; width: 24px; height: 24px; border-width: 6px; }
+  .ip-k.acik > button i { border-color: currentColor; background: var(--h); }
+  .ip-k > img { display: none; }
+  .ip-ic { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease), opacity .2s, visibility 0s .4s; }
+  .ip-k.acik .ip-ic { grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease), opacity .3s .1s; }
+  .ip-ic > div { width: auto; min-height: 0; overflow: hidden; }
+  .ip-ic p { margin-top: 0; font-size: 16.5px; }
+  .ip-ic .ip-a { margin: 14px 0 18px; gap: 6px 14px; }
+  .ip-cta { min-height: 52px; gap: 10px; padding: 0 16px; }
+}
+@media (min-width: 600px) and (max-width: 900px) { .ip-bas p { max-width: 20em; font-size: 20px; } }
+@media (min-width: 901px) and (max-height: 760px) {
+  .ip { min-height: max(100svh, 600px); padding-top: 96px; }
+  .ip-bas { padding: 4px 0 26px; }
+  .ip h1 { font-size: min(8.6vw, 14svh); }
+  .ip-bas p { margin-top: 12px; }
+  .ip-q { height: 222px; }
+  .ip-k { padding-top: 26px; }
+  .ip-ic p { margin-top: 0; }
+  .ip-ic .ip-a { margin-top: 14px; }
+  .ip-k > img { bottom: 72px; }
+}
+/* hero görünəndə Mentor düyməsi yığcamdır, qapıların mətnini örtmür */
+@media (min-width: 901px) { .ip-gor .rm-ac { padding-right: 4px; } .ip-gor .rm-ac span:not(.rm-az) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
