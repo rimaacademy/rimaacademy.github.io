@@ -43,7 +43,7 @@
 
   // ---------- göndərmə ----------
   async function gonder(emel, elave = {}) {
-    const d = { lead_type: 'mentor', action: emel, sid: h.id, ad: h.ad, soyad: h.soyad, phone: h.tel, page: location.href.split(/[?#]/)[0], website: '', ...elave };
+    const d = { lead_type: 'mentor', action: emel, chat: h.id, ad: h.ad, soyad: h.soyad, phone: h.tel, page: location.href.split(/[?#]/)[0], website: '', ...elave };
     if (SINAQ) { (window.__mentorSinaq = window.__mentorSinaq || []).push(d); return true; }
     try {
       const r = await fetch(API, { method: 'POST', body: new URLSearchParams(d), keepalive: true });
