@@ -100,3 +100,5 @@
 @media (min-width: 700px) and (max-width: 1180px) { .mn-l { display: grid; grid-template-columns: 1fr 1fr; } .mn-soz { font-size: 21px; } }
 body.mn-acildi { overflow: hidden; }
 .mn-acildi .site-header::before { opacity: 0; }
+@media (min-width: 1181px) { .mn-ust > li > .mn-d { white-space: nowrap; } }
+@media (min-width: 1181px) and (max-width: 1440px) { .mn-ust > li > .mn-d { padding-left: 9px; padding-right: 9px; } }
