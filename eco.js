@@ -5,7 +5,7 @@
 
   // 0) Sabit header: sürüşdürəndə fon əlavə olunur
   var header = document.querySelector('.site-header');
-  if (header) {
+  if (header && !document.body.classList.contains('xs')) {
     var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -37,7 +37,7 @@
       title: 'Əvvəl diaqnoz. <em>Sonra büdcə.</em>',
       text: 'Reklama pul xərcləməzdən əvvəl harada itirdiyini tapırıq: kanal, mesaj, sayt, yoxsa satış prosesi. Sonra bir komanda ilə icra edib hər ay rəqəmlə ölçürük.',
       steps: [['Pulsuz ilkin audit', 'Kanallar, reklam və tracking yoxlanılır', 'GROWTH'], ['90 günlük strategiya', 'KPI, büdcə və kanal planı', 'GROWTH'], ['360° icra və dashboard', 'Kontent, reklam, CRM, aylıq hesabat', 'GROWTH']],
-      a: ['#contact', 'Pulsuz ilkin audit al', 'service', 'Pulsuz ilkin audit'], b: ['#packages', 'Paketlərə bax']
+      a: ['#contact', 'Pulsuz ilkin audit al', 'service', 'Pulsuz ilkin audit'], b: ['paketler', 'Paketlərə bax']
     },
     ads: {
       kicker: 'MƏQSƏD: REKLAM YERLƏŞDİRMƏK',
@@ -58,7 +58,7 @@
       title: 'Marketinqi <em>içəridə qur.</em>',
       text: 'Sahibkar öz biznesi üzərində 90 günlük plan qurur, komanda şirkət keysləri ilə öyrənir, yeni marketoloqlar real layihə ilə portfolio toplayır.',
       steps: [['Business Growth', 'Sahibkarlar üçün · 6 həftə · 12 dərs', 'AKADEMİYA'], ['Korporativ təlim', 'Komandanız üçün fərdi proqram', 'AKADEMİYA'], ['Full Academy', '34 dərs · 8+ portfolio işi', 'AKADEMİYA']],
-      a: ['#academy', 'Proqramlara bax'], b: ['#contact', 'Korporativ təlim istə', 'service', 'Korporativ təlim və konsultasiya']
+      a: ['akademiya-proqramlari', 'Proqramlara bax'], b: ['#contact', 'Korporativ təlim istə', 'service', 'Korporativ təlim və konsultasiya']
     }
   };
   var tabs = document.querySelectorAll('.nav-tab');

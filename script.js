@@ -74,7 +74,7 @@ document.querySelectorAll('.choose-course').forEach((button) => {
     setLeadType('academy');
     selectOption(courseSelect, button.dataset.course);
     updateSelectedBox();
-    window.dataLayer.push({ event: 'select_program', lead_type: 'academy', interest: courseSelect?.value });
+    window.dataLayer.push({ event: 'select_program', lead_type: 'academy', interest: courseSelect?.value || button.dataset.course });
   });
 });
 
@@ -83,7 +83,7 @@ document.querySelectorAll('.choose-service').forEach((button) => {
     setLeadType('service');
     selectOption(serviceSelect, button.dataset.service);
     updateSelectedBox();
-    window.dataLayer.push({ event: 'select_program', lead_type: 'service', interest: serviceSelect?.value });
+    window.dataLayer.push({ event: 'select_program', lead_type: 'service', interest: serviceSelect?.value || button.dataset.service });
   });
 });
 
@@ -96,6 +96,15 @@ document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
 });
 
 setLeadType(currentLeadType());
+
+// Daxili səhifədən seçimlə gələndə (./?sec=...#contact) formanı əvvəlcədən doldur
+const secim = registrationForm && new URLSearchParams(location.search).get('sec');
+if (secim) {
+  const kurs = Array.from(courseSelect?.options || []).some((o) => o.text === secim);
+  setLeadType(kurs ? 'academy' : 'service');
+  selectOption(kurs ? courseSelect : serviceSelect, secim);
+  updateSelectedBox();
+}
 
 registrationForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
