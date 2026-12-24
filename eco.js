@@ -1,6 +1,6 @@
 // RİMA Ekosistem: growth naviqatoru, platformadan canlı elanlar, animasiya
 (function () {
-  var P = 'https://rima-platform.pages.dev';
+  var P = 'https://partner.rima.az';
   window.dataLayer = window.dataLayer || [];
 
   // 0) Sabit header: sürüşdürəndə fon əlavə olunur
