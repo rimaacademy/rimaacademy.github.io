@@ -28,10 +28,10 @@ Forma `mailto:` üsulu ilə işləyir: ziyarətçinin e-mail tətbiqini açır. 
 `index.html` faylında `390`, `690` və `990` mətnlərini axtarın. `data-course` atributundakı qiyməti də eyni qaydada dəyişin.
 
 ## GitHub Pages launch
-1. GitHub-da repository yaradın: `rimaacademy.github.io`
+1. GitHub-da repository yaradın: `rima.az`
 2. Bu qovluqdakı **bütün faylları qovluğun özü olmadan** repository kökünə yükləyin.
 3. `Settings → Pages → Deploy from a branch → main → /(root) → Save`
-4. Bir neçə dəqiqə sonra sayt `https://rimaacademy.github.io` ünvanında açılacaq.
+4. Bir neçə dəqiqə sonra sayt `https://rima.az` ünvanında açılacaq.
 
 ## Qeyd
 Saytda xarici font, kitabxana, video və ya CDN istifadə edilmir. İstifadə olunan bütün vizual assetlər paketə daxildir.
