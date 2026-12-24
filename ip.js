@@ -3,7 +3,7 @@
   const ip = document.querySelector('.ip'); if (!ip) return;
   const cv = ip.querySelector('.ip-c'), k = [...ip.querySelectorAll('.ip-k')], dg = ip.querySelector('.ip-dg'), dur = ip.querySelector('.ip-dur');
   let yad = null; try { yad = localStorage.getItem('rima-motion'); } catch { /* yaddaş bağlıdır */ }
-  let get = yad ? yad === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let get = yad !== 'off';
   let secim = 0;
 
   // ---------- qapı seçimi, WebGL olmasa da işləyir ----------

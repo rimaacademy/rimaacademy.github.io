@@ -1,7 +1,7 @@
-// Hərəkət rejimi bütün səhifələr üçün birdir. html.hr varsa, hərəkət açıqdır.
+// Hərəkət rejimi bütün səhifələr üçün birdir. html.hr varsa, hərəkət açıqdır. Standart halda açıqdır, ziyarətçi düymə ilə dayandırır.
 (() => {
   let y = null; try { y = localStorage.getItem('rima-motion'); } catch { /* yaddaş bağlıdır */ }
-  document.documentElement.classList.toggle('hr', y ? y === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  document.documentElement.classList.toggle('hr', y !== 'off');
 })();
 
 // RIMA_IP: hörülmüş ip çəkir. l = [{ yol: [[x, y, z]], r, reng: [r, g, b], oran }], fon kəsişmə boşluğunun rəngidir

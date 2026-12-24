@@ -157,7 +157,7 @@
 
     // 2) fənər və RİMAlılar
     var s = null; try { s = localStorage.getItem('rima-motion'); } catch (e) {}
-    var canli = s ? s === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canli = s !== 'off';
     var x = 0, y = 0, hx = 0, hy = 0, el = 0, aktiv = -1, kadr = 0, sayac = 0;
     function merkez(i) { var r = li[i].getBoundingClientRect(), o = otaq.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + (r.height * .45)]; }
     function bax() { li.forEach(function (u, i) { var f = x - merkez(i)[0], k = i === aktiv ? 4 + kadr : Math.abs(f) < u.offsetWidth * .45 ? 0 : f < 0 ? 1 : 2; u.querySelector('i').style.setProperty('--k', k); }); }

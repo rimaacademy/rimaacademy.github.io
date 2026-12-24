@@ -7,7 +7,7 @@
   const KOK = document.currentScript.src;
   const SINAQ = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname); // kompüterdə heç nə göndərilmir
   const YADDAS = 'rima-mentor';
-  const sakit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sakit = !document.documentElement.classList.contains('hr');
   const unvan = (h) => new URL(h, KOK).href;
   const olcme = (o) => (window.dataLayer = window.dataLayer || []).push(o);
 

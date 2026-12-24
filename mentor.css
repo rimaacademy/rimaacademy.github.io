@@ -101,5 +101,5 @@ body.menu-open .rm { visibility: hidden; }
   .rm-p { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .rm-ac { min-height: 52px; padding: 3px 18px 3px 5px; }
 }
-@media (prefers-reduced-motion: reduce) { .rm, .rm * { animation: none !important; transition: none !important; } }
+html:not(.hr) .rm, html:not(.hr) .rm * { animation: none !important; transition: none !important; }
 @media print { .rm { display: none; } }
