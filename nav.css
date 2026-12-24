@@ -27,6 +27,9 @@ html { scroll-padding-top: 104px; }
 .nv-b.acik .nv-i, .nv-b.acik .nv-i .on { fill: currentColor; stroke: none; }
 .nv-b.acik .nv-i path { stroke: currentColor; }
 .nv-mentor { display: none; }
+.nv-gir { min-height: 52px; display: flex; align-items: center; margin-left: auto; padding: 0 16px; border-radius: 14px; white-space: nowrap; transition: background .2s; }
+.nv-gir:hover, .nv-gir[aria-current] { background: rgba(255, 253, 247, .1); }
+.nv-gir + .nv-cta { margin-left: -12px; }
 .nv-cta { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 15px; background: #fffdf7; color: #151515; font-weight: 700; white-space: nowrap; transition: background .2s; }
 .nv-cta i { font-style: normal; transition: translate .3s var(--ease); }
 .nv-cta:hover { background: #c7ef1e; }
@@ -58,7 +61,10 @@ html { scroll-padding-top: 104px; }
   html { scroll-padding-top: 20px; }
   body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .nv { position: absolute; top: 0; left: 0; width: 100%; height: 72px; margin: 0; padding: 0 16px; border: 0; border-radius: 0; background: none; }
-  .nv-cta { min-height: 46px; padding: 0 16px; font-size: 15px; }
+  .nv { gap: 8px; }
+  .nv-cta { min-height: 46px; padding: 0 14px; font-size: 15px; }
+  .nv-gir { min-height: 46px; padding: 0 12px; font-size: 15px; }
+  .nv-gir + .nv-cta { margin-left: 0; }
   .nv-m { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 253, 247, .2); background: #151515; }
   .nv-m > ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
   .nv .nv-d { width: 100%; min-height: 58px; flex-direction: column; justify-content: center; gap: 4px; padding: 0 2px; font-size: 13px; }
@@ -79,3 +85,5 @@ html { scroll-padding-top: 104px; }
   aside[aria-label="Reklam ölçümü"] { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 }
 @media (min-width: 901px) { .nv-perde { display: none; } }
+@media (max-width: 430px) { .nv { padding: 0 14px; } .nv-cta i { display: none; } .nv-loqo img { height: 34px; } }
+@media (max-width: 350px) { .nv-loqo { width: 34px; overflow: hidden; } .nv-loqo img { max-width: none; } }
