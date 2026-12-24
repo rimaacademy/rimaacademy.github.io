@@ -45,7 +45,7 @@
   async function gonder(emel, elave = {}) {
     const d = { lead_type: 'mentor', action: emel, chat: h.id, ad: h.ad, soyad: h.soyad, phone: h.tel, page: location.href.split(/[?#]/)[0], website: '', ...elave };
     window.rimaCrm?.({
-      menbe: 'mentor', website: d.website, ad: (h.ad + ' ' + h.soyad).trim(), telefon: h.tel, xarici_id: h.id,
+      menbe: 'mentor', website: d.website, ad: (h.ad + ' ' + h.soyad).trim(), telefon: h.tel, xarici_id: h.id, reklam: elave.reklam || '',
       metn: emel === 'sual' ? elave.question + (elave.answered === '1' ? '' : ' (Mentor cavab tapmadı)') : emel === 'whatsapp' ? 'Mentordan WhatsApp-a keçdi' : ''
     });
     if (SINAQ) { (window.__mentorSinaq = window.__mentorSinaq || []).push(d); return true; }
@@ -211,7 +211,9 @@
     rs.append('Sualıma cavab vermək üçün ', ra, ' razıyam.'); r.append(ri, rs, rx);
     ri.addEventListener('change', () => { rx.textContent = ''; ri.removeAttribute('aria-invalid'); });
     const d = el('button', 'rm-g', 'Söhbətə başla ↗'); d.type = 'submit';
-    f.append(tele, r, d);
+    const k = el('label', 'rm-r'), ki = el('input'), ks = el('span', '', 'Yeni təkliflər barədə mənə yaza bilərsiniz (məcburi deyil).');
+    ki.type = 'checkbox'; ki.name = 'reklam'; k.append(ki, ks);
+    f.append(tele, r, k, d);
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const yoxla = (s) => /^[\p{L}][\p{L} '’-]+$/u.test(s.trim());
@@ -227,7 +229,7 @@
       d.disabled = true; d.textContent = 'Göndərilir…';
       h.ad = ad[0].value.trim(); h.soyad = soyad[0].value.trim(); h.tel = t;
       h.id = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-      const oldu = await gonder('basla', { website: tele.value });
+      const oldu = await gonder('basla', { website: tele.value, reklam: ki.checked ? 'true' : '' });
       if (oldu) olcme({ event: 'generate_lead', lead_type: 'mentor', interest: 'RİMA Mentor' });
       saxla(); f.remove(); acilis();
       elave({ k: 't', t: oldu ? `Tanış olduq, ${h.ad}! Nə maraqlandırır? Mövzu seç və ya sualını yaz.` : `${h.ad}, nömrəni qeyd edə bilmədim. Suallarına cavab verə bilərəm, zəng gözləyirsənsə, WhatsApp-da da yaz.`, n: window.RIMA_MENTOR.menyu });

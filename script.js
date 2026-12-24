@@ -160,7 +160,7 @@ registrationForm?.addEventListener('submit', async (event) => {
     const partnyor = document.querySelector('.el-h [data-hub="partner"][aria-pressed="true"]');
     const crm = window.rimaCrm({
       menbe: 'sayt', website: formData.get('website') || '', ad: formData.get('name'), telefon: formData.get('phone'), email: formData.get('email'),
-      sirket: formData.get('company') || '', budce: formData.get('budget') || '', maraq: interest || '', metn: formData.get('message') || '',
+      sirket: formData.get('company') || '', budce: formData.get('budget') || '', maraq: interest || '', metn: formData.get('message') || '', reklam: formData.get('reklam') ? 'true' : '',
       istiqamet: leadType === 'academy' ? 'akademiya' : partnyor ? 'partner' : 'biznes'
     });
 
