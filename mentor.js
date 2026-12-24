@@ -144,7 +144,7 @@
     if (x.k === 'y') {
       q.classList.add('rm-yox'); q.append(maskot('komek', 420, 480, 'rm-komek'));
       q.append(el('p', '', 'Bu sualı komandamız cavablandırsın. WhatsApp-da davam edək, sualını mesaja yazdım, yalnız göndərmək qalır.'));
-      q.append(el('p', 'rm-kicik', 'İş vaxtı bazar ertəsi – şənbə, 10.00–19.00.'));
+      q.append(el('p', 'rm-kicik', 'İş vaxtı bazar ertəsi – şənbə, 09.00–20.00.'));
       const l = el('div', 'rm-l'); l.append(waDuyme('rm-wa', 'WhatsApp-da göndər ↗', x.s)); q.append(l);
     }
     if (x.k === 't' && x.n) cips = x.n;
