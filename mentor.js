@@ -44,6 +44,10 @@
   // ---------- göndərmə ----------
   async function gonder(emel, elave = {}) {
     const d = { lead_type: 'mentor', action: emel, chat: h.id, ad: h.ad, soyad: h.soyad, phone: h.tel, page: location.href.split(/[?#]/)[0], website: '', ...elave };
+    window.rimaCrm?.({
+      menbe: 'mentor', website: d.website, ad: (h.ad + ' ' + h.soyad).trim(), telefon: h.tel, xarici_id: h.id,
+      metn: emel === 'sual' ? elave.question + (elave.answered === '1' ? '' : ' (Mentor cavab tapmadı)') : emel === 'whatsapp' ? 'Mentordan WhatsApp-a keçdi' : ''
+    });
     if (SINAQ) { (window.__mentorSinaq = window.__mentorSinaq || []).push(d); return true; }
     try {
       const r = await fetch(API, { method: 'POST', body: new URLSearchParams(d), keepalive: true });

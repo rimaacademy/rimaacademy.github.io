@@ -1,3 +1,14 @@
+// Müraciətin surəti RİMA panelinə (Supabase) yazılır. Açar açıqdır, yalnız crm_giris funksiyasını çağıra bilir.
+window.rimaCrm = async (d) => {
+  const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k)));
+  const govde = { sehife: location.href.split(/[?#]/)[0], utm, ...d };
+  if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) { (window.__crmSinaq = window.__crmSinaq || []).push(govde); return true; }
+  try {
+    const r = await fetch('https://awmbxktektjeaqlmfhzh.supabase.co/rest/v1/rpc/crm_giris', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_o7Jwp5awZztFXMF0EbkH4A_c7yzgxEM', 'content-type': 'application/json' }, body: JSON.stringify({ d: govde }) });
+    return r.ok && (await r.json()) === true;
+  } catch { return false; }
+};
+
 // Menyu menyu.js faylındadır
 
 // FAQ accordion
@@ -146,6 +157,13 @@ registrationForm?.addEventListener('submit', async (event) => {
 
     formData.append('page', window.location.href.split('#')[0]);
 
+    const partnyor = document.querySelector('.el-h [data-hub="partner"][aria-pressed="true"]');
+    const crm = window.rimaCrm({
+      menbe: 'sayt', website: formData.get('website') || '', ad: formData.get('name'), telefon: formData.get('phone'), email: formData.get('email'),
+      sirket: formData.get('company') || '', budce: formData.get('budget') || '', maraq: interest || '', metn: formData.get('message') || '',
+      istiqamet: leadType === 'academy' ? 'akademiya' : partnyor ? 'partner' : 'biznes'
+    });
+
     // 1) Google Sheets (Apps Script) — əsas kanal
     let sent = false;
     try {
@@ -161,13 +179,20 @@ registrationForm?.addEventListener('submit', async (event) => {
 
     // 2) Formspree — ehtiyat kanal
     if (!sent && registrationForm.dataset.fallback) {
-      const fallback = await fetch(registrationForm.dataset.fallback, {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
-      });
-      sent = fallback.ok;
+      try {
+        const fallback = await fetch(registrationForm.dataset.fallback, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+        sent = fallback.ok;
+      } catch (fallbackError) {
+        console.warn('Ehtiyat kanal cavab vermədi', fallbackError);
+      }
     }
+
+    // 3) Hər iki kanal düşübsə, panelə yazılması kifayətdir
+    if (!sent) sent = await crm;
 
     if (!sent) {
       throw new Error('Form göndərilmədi');
