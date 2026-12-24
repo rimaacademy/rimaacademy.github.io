@@ -11,7 +11,7 @@
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Daxil ol və ya qeydiyyatdan keç | RİMA</title>
-  <meta name="description" content="RİMA-ya nə kimi qoşulursan? Öyrənən, biznes və ya kontent yaradıcısı kimi daxil ol və ya qeydiyyatdan keç." />
+  <meta name="description" content="RİMA-ya nə kimi qoşulursan? Biznes, öyrənən və ya partnyor kimi başla." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#151515" />
   <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96" />
@@ -28,29 +28,33 @@
     .dg h1 { margin: 0; font-size: clamp(34px, 5vw, 72px); font-weight: 900; line-height: .98; letter-spacing: -.055em; text-transform: uppercase; }
     .dg h1 em, .dg h2 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.04em; text-transform: none; }
     .dg-b p { max-width: 58ch; margin: 14px 0 0; color: rgba(255,253,247,.84); font-size: 17px; line-height: 1.5; }
-    .dg ul { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
-    .dg li { position: relative; display: flex; flex-direction: column; min-height: max(560px, 100svh - 300px); box-sizing: border-box; padding: 34px clamp(20px, 2.6vw, 40px) 0; overflow: hidden; background: var(--h); color: var(--hy); }
-    .dg li[data-hub="kontent"] { --h: #FFFDF7; --hy: #151515; }
+    .dg > ul { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+    .dg > ul > li { position: relative; display: flex; flex-direction: column; min-height: max(560px, 100svh - 300px); box-sizing: border-box; padding: 34px clamp(20px, 2.6vw, 40px) 0; overflow: hidden; background: var(--h); color: var(--hy); }
     .dg h2 { margin: 0; font-size: clamp(28px, 2.9vw, 44px); font-weight: 900; line-height: 1; letter-spacing: -.05em; }
     .dg h2 em { display: block; }
-    .dg li p { margin: 14px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.5; }
+    .dg > ul > li p { margin: 14px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.5; }
     .dg-d { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .dg-d a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 15px; background: #151515; color: #FFFDF7; font-weight: 700; transition: box-shadow .2s; }
     .dg-d a + a { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
     .dg-d a:hover { box-shadow: 0 0 0 5px color-mix(in srgb, var(--hy) 26%, transparent); }
     .dg-d a + a:hover { box-shadow: inset 0 0 0 2px currentColor, 0 0 0 5px color-mix(in srgb, var(--hy) 26%, transparent); }
     .dg a:focus-visible { outline: 3px solid var(--hy, #FFFDF7); outline-offset: 3px; }
-    .dg li small { display: block; margin-top: 12px; font-size: 15px; }
+    .dg-l { align-self: flex-start; width: 212px; height: auto; margin: 0 0 22px -4px; padding: 3px 8px; border-radius: 14px; background: #FFFDF7; }
+    .dg [data-hub="edu"] .dg-l { background: #151515; }
+    .dg li ul { margin: 16px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.4; }
+    .dg li li { position: relative; padding: 5px 0 5px 24px; }
+    .dg li li::before { content: ""; position: absolute; left: 1px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .dg > ul > li .dg-q { font-size: 15px; } .dg-q a { display: inline-block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
     .dg i { position: relative; flex: 1 0 250px; margin: 8px auto 0; width: 320px; max-width: 100%; }
     .dg i::before { content: ""; position: absolute; left: 50%; top: 0; width: 320px; height: 493.33px; margin-left: -160px; background: var(--s) 0 0 / 600% 100% no-repeat; }
-    .dg li:is(:hover, :focus-within) i::before { background-position: 80% 0; }
+    .dg > ul > li:is(:hover, :focus-within) i::before { background-position: 80% 0; }
     .hr .dg i::before { transition: translate .5s cubic-bezier(.16, 1, .3, 1); translate: 0 26px; }
-    .hr .dg li:is(:hover, :focus-within) i::before { translate: 0 0; }
+    .hr .dg > ul > li:is(:hover, :focus-within) i::before { translate: 0 0; }
     @media (max-width: 900px) {
       .dg { padding-top: 88px; } .dg-b { width: calc(100% - 40px); padding-bottom: 24px; }
-      .dg ul { grid-template-columns: 1fr; }
-      .dg li { min-height: 0; padding: 26px 20px; }
-      .dg li p { padding-right: 84px; max-width: 46ch; } .dg h2 { font-size: 30px; } .dg-d a { padding: 0 16px; }
+      .dg > ul { grid-template-columns: 1fr; }
+      .dg > ul > li { min-height: 0; padding: 26px 20px; }
+      .dg > ul > li p { padding-right: 84px; max-width: 46ch; } .dg h2 { font-size: 30px; } .dg-d a { padding: 0 16px; }
       .dg i { position: absolute; right: -8px; top: 14px; width: 104px; height: 160px; margin: 0; }
       .dg i::before { width: 104px; height: 160.3px; margin-left: -52px; } .hr .dg i::before { translate: none; }
     }
@@ -106,11 +110,11 @@
   </header>
 
   <main class="dg">
-    <div class="dg-b"><h1>Nə kimi <em>qoşulursan?</em></h1><p>Birini seç və başla. Seçim səni bağlamır, sonra o biri hub-a da qoşula bilərsən. Hələlik hər hub-ın öz girişi var.</p></div>
+    <div class="dg-b"><h1>Nə kimi <em>qoşulursan?</em></h1><p>Birini seç və başla. Seçim səni bağlamır, sonra o biri hub-lara da qoşula bilərsən. Hələlik EDU HUB və Partner Hub-ın girişi ayrıdır.</p></div>
     <ul>
-      <li data-hub="edu" style="--s:url(/assets/komanda/rita.webp?v=1)"><h2>Öyrənmək <em>istəyirəm.</em></h2><p>Tələbə, yeni başlayan və ya marketoloq. Dərslər, tapşırıqlar və portfolio bir yerdədir. Modul 01 pulsuzdur.</p><div class="dg-d"><a href="https://edu.rima.az/basla">Qeydiyyatdan keç</a><a href="https://edu.rima.az/basla?gir">Hesabım var</a></div><small>RİMA EDU HUB</small><i aria-hidden="true"></i></li>
-      <li data-hub="partner" style="--s:url(/assets/komanda/turqay.webp?v=1)"><h2>Biznesim <em>var.</em></h2><p>Reklam yeri və ya influenser axtaran biznes. Sifariş, ödəniş və yazışma bir kabinetdədir.</p><div class="dg-d"><a href="https://partner.rima.az/login?yeni">Qeydiyyatdan keç</a><a href="https://partner.rima.az/login">Hesabım var</a></div><small>RİMA Partner Hub</small><i aria-hidden="true"></i></li>
-      <li data-hub="kontent" style="--s:url(/assets/komanda/celal.webp?v=1)"><h2>Kontent <em>yaradıram.</em></h2><p>İnfluenser və kontent yaradıcısı. Paketini və qiymətini özün qoyursan, biznes səni kataloqda tapır.</p><div class="dg-d"><a href="https://partner.rima.az/influencer-ol">Qeydiyyatdan keç</a><a href="https://partner.rima.az/login?next=/connect">Hesabım var</a></div><small>RİMA Partner Hub</small><i aria-hidden="true"></i></li>
+      <li data-hub="biznes" style="--s:url(/assets/komanda/mehemmedeli.webp?v=1)"><img class="dg-l" src="/assets/hub/rima-biznes-hub-tund-yazi.svg" alt="RİMA Biznes Hub" width="290" height="60" /><h2>Biznesim <em>var.</em></h2><p>Müştəri və satış axtaran biznes üçün marketinq komandası.</p><ul><li>Audit və marketinq strategiyası</li><li>SMM, kontent və dizayn</li><li>Instagram və Google reklamı</li><li>GA4, CRM və AI avtomatlaşdırma</li><li>Bir komanda, bir plan, bir hesabat</li></ul><div class="dg-d"><a href="./?sec=Pulsuz%20ilkin%20audit#contact">Pulsuz ilkin audit</a><a href="paketler">Paketlərə bax</a></div><p class="dg-q">Qeydiyyat lazım deyil. Formanı doldur, biz əlaqə saxlayaq.</p><i aria-hidden="true"></i></li>
+      <li data-hub="edu" style="--s:url(/assets/komanda/rita.webp?v=1)"><img class="dg-l" src="/assets/hub/rima-edu-hub-aciq-yazi.svg" alt="RİMA EDU HUB" width="290" height="60" /><h2>Öyrənmək <em>istəyirəm.</em></h2><p>Tələbə, yeni başlayan və marketoloq üçün onlayn öyrənmə platforması.</p><ul><li>Strategiyadan AI-ya qədər 6 modul</li><li>Oyun kimi dərslər, öz sürətinlə</li><li>Canlı dərslər və suallarına cavab</li><li>Real tapşırıqlardan yığılan portfolio</li><li>Modul 01 pulsuzdur</li></ul><div class="dg-d"><a href="https://edu.rima.az/basla">Qeydiyyatdan keç</a><a href="https://edu.rima.az/basla?gir">Hesabım var</a></div><i aria-hidden="true"></i></li>
+      <li data-hub="partner" style="--s:url(/assets/komanda/celal.webp?v=1)"><img class="dg-l" src="/assets/hub/rima-partner-hub-tund-yazi.svg" alt="RİMA Partner Hub" width="290" height="60" /><h2>Kontent <em>yaradıram.</em></h2><p>İnfluenser və kontent yaradıcısını reklam verən bizneslə görüşdürən platforma.</p><ul><li>Paketini və qiymətini özün qoyursan</li><li>Biznes səni kataloqda tapır</li><li>Biznes əvvəl ödəyir, sonra işə başlayırsan</li><li>Aylıq abunə yoxdur, haqq yalnız sifarişdən tutulur</li><li>Bilbord, radio, TV və rəqəmsal reklam yerləri də buradadır</li></ul><div class="dg-d"><a href="https://partner.rima.az/login?yeni">Qeydiyyatdan keç</a><a href="https://partner.rima.az/login">Hesabım var</a></div><p class="dg-q">Reklam yerin var, ya da reklam sifariş edirsən? Kabinetin buradadır. <a href="https://partner.rima.az/influencer-ol">Necə işləyir</a></p><i aria-hidden="true"></i></li>
     </ul>
   </main>
   <script src="config.js"></script>
