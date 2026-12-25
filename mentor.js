@@ -1,7 +1,7 @@
 // RİMA Mentor, saytın sağ aşağısında avtomatik köməkçi. Cavablar mentor-baza.js faylındadır.
 (() => {
   'use strict';
-  const V = '1';
+  const V = '2';
   const API = 'https://script.google.com/macros/s/AKfycbx33n8GnSn9kqGj_q3UJgSkDjUEXT3VLeroWEzPTrhH2WUV4047LJ5mR2MgN0mvJME9/exec';
   const EHTIYAT = 'https://formspree.io/f/meeyeoog';
   const KOK = document.currentScript.src;
