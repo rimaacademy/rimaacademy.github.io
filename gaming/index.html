@@ -8,14 +8,15 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="az_AZ"><meta property="og:url" content="https://rima.az/gaming/"><meta property="og:title" content="RİMA Gaming Hub | Oyunçu icması və turnirlər"><meta property="og:description" content="Tək oynayan və komandası olan oyunçular üçün RİMA icması. Dörd oyunçu lobbidədir, beşinci sənsən. 5v5, 2v2 və 1v1 turnir siyahısına pulsuz yazıl."><meta property="og:image" content="https://rima.az/gaming/paylasim-2.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#151515">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>{let s;try{s=localStorage.getItem("hereket")}catch{}if(s==="0")document.documentElement.classList.add("sakit")}</script>
-<link rel="stylesheet" href="hub.css?v=2">
+<link rel="stylesheet" href="hub.css?v=3">
 </head>
 <body>
 <div id="yukle"><img src="rima-gaming-hub-tund-yazi.svg" alt="RİMA Gaming Hub"><div class="pip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b><span id="yn">0</span>/5</b><div class="giris"><p>Lobbi açıqdır. <em>Beşinci sənsən.</em></p><div><button class="dy" id="girs">Səslə gir ♪</button><button class="sade" id="girz">Səssiz gir</button></div><button id="hrk">Hərəkətsiz bax</button></div></div>
 
 <header id="nav">
+  <a class="ana" href="https://rima.az/" aria-label="RİMA ana səhifəsi"><span aria-hidden="true">←</span><b>RİMA</b></a>
   <a class="logo" href="#hero"><img class="aciq" src="rima-gaming-hub-aciq-yazi.svg" alt="RİMA Gaming Hub"><img class="tund" src="rima-gaming-hub-tund-yazi.svg" alt="RİMA Gaming Hub"></a>
-  <nav id="menu"><a href="#heyet">Heyət</a><a href="#turnir">Turnirlər</a><a href="#dunya">Dünya</a><a href="#ustunluk">Üstünlüklər</a><a href="#qaydalar">Qaydalar</a><a href="#biznes">Biznes üçün</a></nav>
+  <nav id="menu"><a href="#heyet">Heyət</a><a href="#turnir">Turnirlər</a><a href="#dunya">Dünya</a><a href="#ustunluk">Üstünlüklər</a><a href="#qaydalar">Qaydalar</a><a href="#biznes">Biznes üçün</a><a class="ana2" href="https://rima.az/">← RİMA ana səhifəsi</a></nav>
   <a class="dy kic" href="#yer">Lobbiyə gir ↗</a>
   <button class="ses" data-ses aria-pressed="false" aria-label="Səsi aç"><span aria-hidden="true"><i></i><i></i><i></i></span><b>Səs</b></button>
   <button id="mb" aria-expanded="false" aria-controls="menu">Menyu</button>
@@ -114,10 +115,10 @@
 
 <footer>
   <p class="relyef" aria-hidden="true">5/5</p>
-  <div><p>GG! <em>Növbəti matçda görüşərik.</em></p><p><a href="https://wa.me/994552338404" target="_blank" rel="noopener">WhatsApp +994 55 233 84 04 ↗</a><br><a href="https://rima.az" target="_blank" rel="noopener">rima.az ↗</a><br><button data-ac="qpen" class="fl">Turnir qaydaları</button><br><button id="hrk2">Hərəkəti dayandır</button></p><p>RİMA | Marketinq Agentliyi və Akademiyası<br>Öyrən. Tətbiq et. İnkişaf et.<br><a href="https://rima.az/mexfilik-siyaseti" target="_blank" rel="noopener">Məxfilik siyasəti</a></p></div>
+  <div><p>GG! <em>Növbəti matçda görüşərik.</em></p><p><a href="https://wa.me/994552338404" target="_blank" rel="noopener">WhatsApp +994 55 233 84 04 ↗</a><br><a href="https://rima.az/">RİMA ana səhifəsi →</a><br><button data-ac="qpen" class="fl">Turnir qaydaları</button><br><button id="hrk2">Hərəkəti dayandır</button></p><p>RİMA | Marketinq Agentliyi və Akademiyası<br>Öyrən. Tətbiq et. İnkişaf et.<br><a href="https://rima.az/mexfilik-siyaseti" target="_blank" rel="noopener">Məxfilik siyasəti</a></p></div>
 </footer>
 <dialog id="qpen" aria-labelledby="qpb"><div class="pic"><button class="bag" data-bag aria-label="Bağla">✕</button><h2 id="qpb">QAYDA <em>hamıya eynidir.</em></h2><p>Qaralama mətndir. Son variant ilk turnirdən əvvəl tarixi ilə burada yerləşdiriləcək.</p><div class="md" id="qtam"></div><h3>Tez-tez <em>soruşulur</em></h3><div id="faq"></div><p>Cavab tapmadın? <a href="https://wa.me/994552338404" target="_blank" rel="noopener">WhatsApp-da yaz ↗</a></p></div></dialog>
 <dialog id="pbiz" aria-labelledby="pbb"><div class="pic"><button class="bag" data-bag aria-label="Bağla">✕</button><h2 id="pbb">OYUNÇUNU <em>zalınıza gətirək.</em></h2><form id="pf" novalidate><fieldset><legend>Kimsiniz?</legend><div id="nov"></div></fieldset><div><label for="p-ad">Biznesin adı</label><input id="p-ad" name="biz" maxlength="40" autocomplete="organization"></div><div><label for="p-sx">Əlaqədar şəxs</label><input id="p-sx" name="sexs" maxlength="60" autocomplete="name"></div><div><label for="p-tel">Əlaqə nömrəsi</label><input id="p-tel" name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+994" autocomplete="tel"></div><div class="tam"><label for="p-tk">Nə təklif edirsiniz?</label><textarea id="p-tk" name="tek" rows="3" maxlength="200"></textarea></div><label class="raz tam"><input type="checkbox" id="p-raz"><span>Məlumatımın müraciətə cavab üçün işlənməsinə razıyam. <a href="https://rima.az/mexfilik-siyaseti" target="_blank" rel="noopener">Məxfilik siyasəti</a></span></label><p id="px" class="xeta tam" role="alert"></p><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="bot"><button class="dy" data-gon>Müraciəti göndər ↗</button></form><details><summary>Partnyor şərtləri</summary><div class="md" id="psert"></div></details></div></dialog>
-<script src="hub.js?v=2"></script>
+<script src="hub.js?v=3"></script>
 </body>
 </html>
