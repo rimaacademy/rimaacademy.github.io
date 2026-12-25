@@ -1,43 +1,123 @@
 <!DOCTYPE html>
-<html lang="az" class="bagli">
+<html lang="az">
 <head>
 <meta charset="utf-8">
 <title>RİMA Gaming Hub | Oyunçu icması və turnirlər</title>
-<meta name="description" content="Tək oynayan və komandası olan oyunçular üçün RİMA icması. 3D arenanı gəz, 5v5, 2v2 və 1v1 turnir siyahısına yazıl. Klub və mağazalar üçün partnyorluq.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="canonical" href="https://rima.az/gaming/"><link rel="icon" href="/favicon.ico"><meta property="og:type" content="website"><meta property="og:locale" content="az_AZ"><meta property="og:url" content="https://rima.az/gaming/"><meta property="og:title" content="RİMA Gaming Hub | Oyunçu icması və turnirlər"><meta property="og:description" content="Tək oynayan və komandası olan oyunçular üçün RİMA icması. 3D arenanı gəz, 5v5, 2v2 və 1v1 turnir siyahısına yazıl. Klub və mağazalar üçün partnyorluq."><meta property="og:image" content="https://rima.az/gaming/paylasim.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#07060d">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Serif:ital@1&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<meta name="description" content="Tək oynayan və komandası olan oyunçular üçün RİMA icması. Dörd oyunçu lobbidədir, beşinci sənsən. 5v5, 2v2 və 1v1 turnir siyahısına pulsuz yazıl.">
+<link rel="canonical" href="https://rima.az/gaming/"><link rel="icon" href="rima-mark.svg">
+<meta property="og:type" content="website"><meta property="og:locale" content="az_AZ"><meta property="og:url" content="https://rima.az/gaming/"><meta property="og:title" content="RİMA Gaming Hub | Oyunçu icması və turnirlər"><meta property="og:description" content="Tək oynayan və komandası olan oyunçular üçün RİMA icması. Dörd oyunçu lobbidədir, beşinci sənsən. 5v5, 2v2 və 1v1 turnir siyahısına pulsuz yazıl."><meta property="og:image" content="https://rima.az/gaming/paylasim-2.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#151515">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let s;try{s=localStorage.getItem("hereket")}catch{}if(s?s==="0":matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("sakit")}</script>
+<link rel="stylesheet" href="hub.css?v=1">
 </head>
 <body>
-<canvas id="sehne" aria-hidden="true"></canvas><div id="lbl"></div><div id="parilti" aria-hidden="true"></div>
-<header class="ust">
-  <a class="loqo" href="#giris-sehifesi"><img src="rima-gaming-hub-aciq-yazi.svg" width="751" height="140" alt="RİMA Gaming Hub"></a>
-  <nav id="nav" aria-label="Əsas menyu"><a href="#turnirler">Turnirlər</a><a href="#qaydalar">Qaydalar</a><a href="#ustunluk">Üstünlüklər</a><a href="#biznes">Biznes üçün</a><a href="https://rima.az/">rima.az ↗</a></nav>
-  <div class="sag"><a class="dy kic" href="#qeydiyyat">Turnirə qoşul</a><button id="ses" type="button" class="ik"></button><button id="dur" type="button" class="ik"></button><button id="men" type="button" class="ik" aria-expanded="false" aria-controls="nav" aria-label="Menyu"><i></i><i></i></button></div>
+<div id="yukle"><img src="rima-gaming-hub-tund-yazi.svg" alt="RİMA Gaming Hub"><div class="pip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b><span id="yn">0</span>/5</b><div class="giris"><p>Lobbi açıqdır. <em>Beşinci sənsən.</em></p><div><button class="dy" id="girs">Səslə gir ♪</button><button class="sade" id="girz">Səssiz gir</button></div><button id="hrk">Hərəkət bağlıdır. Canlandır ✦</button></div></div>
+
+<header id="nav">
+  <a class="logo" href="#hero"><img class="aciq" src="rima-gaming-hub-aciq-yazi.svg" alt="RİMA Gaming Hub"><img class="tund" src="rima-gaming-hub-tund-yazi.svg" alt="RİMA Gaming Hub"></a>
+  <nav id="menu"><a href="#heyet">Heyət</a><a href="#turnir">Turnirlər</a><a href="#dunya">Dünya</a><a href="#ustunluk">Üstünlüklər</a><a href="#qaydalar">Qaydalar</a><a href="#biznes">Biznes üçün</a></nav>
+  <a class="dy kic" href="#yer">Lobbiyə gir ↗</a>
+  <button class="ses" data-ses aria-pressed="false" aria-label="Səsi aç"><span aria-hidden="true"><i></i><i></i><i></i></span><b>Səs</b></button>
+  <button id="mb" aria-expanded="false" aria-controls="menu">Menyu</button>
 </header>
-<main id="yol">
-  <h1 class="gizli">4/5. Sən çatmırsan. RİMA Gaming Hub</h1>
-  <div id="giris"><p>Dörd nəfər hazırdır, beşinci yer boşdur. Komandanı yığ, klubda oyna, səhnəyə çıx.</p><div class="dyler"><a class="dy" href="#qeydiyyat">Turnirə qoşul →</a><button class="dy ag" id="gir" type="button">Arenanı gəz ▶</button></div></div>
-  <div id="zal" class="cap"><p>PC zalı. Yer seç, sorğunu mentora ver, partnyorlarla tanış ol.</p><div class="dyler"><button class="dy" type="button" data-get="1">Yer tut →</button></div></div>
-  <div id="psy" class="cap"><p>Monitordan girdin, televizordan çıxdın. PlayStation otağında uduzan revanş istəyir.</p><div class="dyler"><a class="dy" href="#qeydiyyat">Rəqib tap →</a></div></div>
-  <div id="shn" class="cap"><p>Səkkiz komanda, bir axşam, bir kubok. Ekrandakı cədvəl nümunədir.</p><div class="dyler"><a class="dy" href="#turnirler">Turnirlərə bax →</a></div></div>
-  <div id="kbk"><h2>Kubokun içi <em>boşdur.</em></h2><p>Bura qalib komandanın adı yazılır. Kartını yığ, adını yazmağa başla.</p><div class="dyler"><a class="dy" href="#qeydiyyat">Kartını yığ →</a><a class="dy ag" href="#biznes">Klubunuzu bura qoşun</a></div></div>
-  <div id="menyu"><button type="button">Arenalar</button><button type="button">Turnirlər</button><button type="button">Üstünlüklər</button><button type="button">Biznes üçün</button></div>
+
+<main>
+<section id="hero" class="uzun">
+  <div class="yapis">
+    <div class="sehne" data-sehne>
+      <h1><span>GƏL,</span> <span>OYNAYAQ!</span><small class="gizle"> RİMA Gaming Hub, oyunçu icması və turnirlər</small></h1>
+    </div>
+    <div class="alt">
+      <p>Dörd nəfər lobbidədir, çips də var. <em>Yaşıl kreslo sənindir.</em></p>
+      <div class="pip" role="img" aria-label="Beş yerdən dördü doludur"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="b"></i><b>4/5</b></div>
+      <a class="dy" href="#yer">Lobbiyə gir ↗</a>
+    </div>
+    <div class="dasqin" aria-hidden="true"><p>HAZIRSAN?<br><em>Onda otur!</em></p></div>
+  </div>
+</section>
+
+<div class="lent" aria-hidden="true"><div><span>Bir raund, sonra yatıram ✦</span><span><em>Lag var, bacarıq da var</em> ✦</span><span>Son oyun, söz ✦</span><span><em>Kim çips gətirir?</em> ✦</span><span>Bir raund, sonra yatıram ✦</span><span><em>Lag var, bacarıq da var</em> ✦</span><span>Son oyun, söz ✦</span><span><em>Kim çips gətirir?</em> ✦</span><span>Bir raund, sonra yatıram ✦</span><span><em>Lag var, bacarıq da var</em> ✦</span><span>Son oyun, söz ✦</span><span><em>Kim çips gətirir?</em> ✦</span><span>Bir raund, sonra yatıram ✦</span><span><em>Lag var, bacarıq da var</em> ✦</span><span>Son oyun, söz ✦</span><span><em>Kim çips gətirir?</em> ✦</span></div><div><span>Bu dəfə plan işləyəcək ✦</span><span><em>Klaviatura günahkardır</em> ✦</span><span>GG WP ✦</span><span><em>Çay gəldi, pauza</em> ✦</span><span>Bu dəfə plan işləyəcək ✦</span><span><em>Klaviatura günahkardır</em> ✦</span><span>GG WP ✦</span><span><em>Çay gəldi, pauza</em> ✦</span><span>Bu dəfə plan işləyəcək ✦</span><span><em>Klaviatura günahkardır</em> ✦</span><span>GG WP ✦</span><span><em>Çay gəldi, pauza</em> ✦</span><span>Bu dəfə plan işləyəcək ✦</span><span><em>Klaviatura günahkardır</em> ✦</span><span>GG WP ✦</span><span><em>Çay gəldi, pauza</em> ✦</span></div></div>
+
+<section id="heyet" class="kagiz">
+  <div class="bas"><i class="no">1</i><h2>KOMANDAN <em>artıq lobbidədir.</em></h2><p>Kartları tut, çək, at. İncimirlər, yoxlamışıq.</p></div>
+  <div class="masa" id="kartlar" tabindex="0" aria-label="Heyət kartları"></div>
+  <div class="oxlar"><button data-ox="-1" aria-label="Əvvəlki kart">←</button><button data-ox="1" aria-label="Növbəti kart">→</button></div>
+</section>
+
+<section id="turnir">
+  <div class="kadr">
+    <canvas class="dolu" data-canli="kubok" role="img" aria-label="Komanda kuboku qaldırır, zal sevinir"></canvas>
+    <canvas id="konfeti" aria-hidden="true"></canvas>
+    <div class="yazi"><i class="no">2</i><h2>KUBOK BİRDİR. <em>Bəhanə çoxdur.</em></h2><button class="dy" id="at">Konfeti at ✦</button></div>
+  </div>
+  <div class="biletler" id="biletler"></div>
+  <div class="komiks"><h3>Kubokdan əvvəl <em>altı kadr var.</em></h3><ol id="komiks"></ol></div>
+</section>
+
+<section id="dunya">
+  <div class="kadr">
+    <div class="yazi"><i class="no">3</i><h2>DÜNYA OYNAYIR. <em>Bakı da xəritədədir.</em></h2><div id="seher" role="group" aria-label="Şəhər seç"></div><div id="melumat" aria-live="polite"></div><p class="qlobal">Newzoo 2026-cı il üçün dünyada 3,7 milyard oyunçu hesablayıb. <a href="https://www.medianews4u.com/global-games-market-to-reach-213-9-billion-as-player-base-hits-3-7-billion-newzoo-report/" target="_blank" rel="noopener">Mənbə ↗</a><br>Adı çəkilən şirkətlər RİMA-nın partnyoru deyil. Biz onlardan öyrənirik.</p></div>
+    <div id="kure-sar"><canvas id="kure" role="img" aria-label="Fırlanan qlobus, üstündə Bakı, Seul, Tokio və Ər-Riyad"></canvas></div>
+  </div>
+  <div class="divar"><h3>GAMER RƏYLƏRİ. <em>Divar yeni açılıb.</em></h3><div id="vereqler"></div>
+    <form id="rey" autocomplete="off"><label for="reyt">Son oyunun necə keçdi?</label><input id="reyt" maxlength="70" placeholder="Məsələn, uddum, amma heç kim görmədi"><button class="dy">Divara yapışdır ✦</button><p>Yazdığın yalnız sənin ekranında görünür, heç yerə göndərilmir. Oyunçu rəyləri ilk turnirdən sonra, razılıqla buraya yazılacaq.</p></form></div>
+</section>
+
+<section id="ustunluk" class="uzun">
+  <div class="yapis">
+    <canvas class="qiz" data-canli="kart" role="img" aria-label="Oyunçu qız əlindəki üstünlük kartlarını göstərir"></canvas>
+    <div class="bas"><i class="no">4</i><h2>OYNA, <em>üstünlük qazan.</em></h2><p>Bu dörd kartı hazırlayırıq. Hələ aktiv deyil, partnyorları lobbiyə yığırıq.</p></div>
+    <div id="desta"></div>
+  </div>
+</section>
+
+<section id="qaydalar">
+  <div class="kadr">
+    <canvas class="dolu" data-canli="mentor" role="img" aria-label="Mentor lövhədə qaydaları izah edir"></canvas>
+    <div class="lovhe"><i class="no">5</i><h2>TƏMİZ OYNA, <em>rahat gül.</em></h2><ul id="qayda"></ul><button class="tamq" data-ac="qpen">Tam qaydalar və suallar ↗</button></div>
+    <p class="qabarcig" id="izah" aria-live="polite">Qaydaya toxun. Qısa danışacağam, söz.</p>
+  </div>
+</section>
+
+<section id="biznes">
+  <div class="kadr">
+    <canvas class="dolu" data-canli="biznes" role="img" aria-label="Klub sahibi zalda planşetlə gülümsəyir"></canvas>
+    <div class="yazi">
+      <i class="no">6</i>
+      <h2>BOŞ KRESLOLARI <em>oyunçu ilə doldurun.</em></h2>
+      <div class="hes">
+        <label for="ks">Zalda kreslo <b id="ksv">20</b></label><input id="ks" type="range" min="5" max="60" value="20">
+        <label for="bs">Gündə boş saat <b id="bsv">4</b></label><input id="bs" type="range" min="1" max="12" value="4">
+        <div id="kursuler" aria-hidden="true"></div>
+        <p><strong id="cem">2 400</strong> boş oyunçu saatı, hər ay. Səkkiz komandalıq bir 5v5 gecəsi zala 40 oyunçu gətirir.</p>
+      </div>
+      <div class="secim" role="tablist" aria-label="Kimsiniz"><button role="tab" aria-selected="true" data-b="0">Klub</button><button role="tab" aria-selected="false" data-b="1">Mağaza</button><button role="tab" aria-selected="false" data-b="2">Brend</button></div>
+      <p id="bz"></p>
+      <button class="dy" data-ac="pbiz">Fərdi təklif istəyin ↗</button>
+    </div>
+  </div>
+</section>
+
+<section id="yer">
+  <div class="sehne" data-sehne data-son></div>
+  <form id="forma" autocomplete="off" novalidate>
+    <div class="ust"><h2 id="fb" tabindex="-1">BEŞİNCİ YER <em>sənindir.</em></h2><div id="fp" role="img" aria-label="Üç addım"><i class="d"></i><i></i><i></i></div></div>
+    <div class="ad"><label for="ad">Oyunçu adın</label><input id="ad" name="ad" maxlength="14" placeholder="Məsələn, Turan"><fieldset><legend>Rolun</legend><div id="rol"></div></fieldset><div class="dl"><button class="dy">Davam et →</button><p class="qeyd">Yazılmaq pulsuzdur.</p></div></div>
+    <div class="ad" hidden><fieldset><legend>Turnir</legend><div id="ftur"></div></fieldset><fieldset><legend>Necə gəlirsən?</legend><div id="nec"></div></fieldset><div id="kom" hidden><div><label for="kad">Komandanın adı</label><input id="kad" name="kad" maxlength="18"></div><div><label for="hey">Heyət, bilirsənsə</label><input id="hey" name="hey" maxlength="80" placeholder="Oyunçu adları"></div></div><div class="dl"><button class="dy">Davam et →</button><button type="button" class="geri" data-geri>Geri</button></div></div>
+    <div class="ad" hidden><label for="tel">Əlaqə nömrən</label><input id="tel" name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+994" autocomplete="tel"><fieldset><legend>Yaşın</legend><div id="yas"></div></fieldset><label class="raz"><input type="checkbox" id="raz"><span>Nömrəmin turnir barədə əlaqə üçün işlənməsinə razıyam. <a href="https://rima.az/mexfilik-siyaseti" target="_blank" rel="noopener">Məxfilik siyasəti</a></span></label><div class="dl"><button class="dy" data-gon>Siyahıya yazıl ↗</button><button type="button" class="geri" data-geri>Geri</button><p class="qeyd">Nömrən yalnız RİMA komandasına gedir.</p></div></div>
+    <p id="fx" class="xeta" role="alert"></p><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="bot">
+    <div id="fsonra" hidden><p>Siyahıdasan. Tarix və klub təsdiqlənəndə yazdığın nömrəyə yazacağıq.</p><a class="dy kic" id="devet" target="_blank" rel="noopener">Dostunu çağır ↗</a></div>
+  </form>
+  <canvas id="konfeti2" aria-hidden="true"></canvas>
+</section>
 </main>
-<section id="ekran" data-ad="Yer xəritəsi" data-alt="Klub qoşulanda yerini burada seçəcəksən." aria-label="Monitorun içi, yer seçimi"><div class="ic">
-  <h2>Yer xəritəsi</h2><p>Yer seçimi belə olacaq. Komandan yanında otursun.</p>
-  <div id="yerler" role="group" aria-label="Yerlər"></div>
-  <div class="dyler"><button class="dy" id="tut" type="button"></button><button class="dy ag" type="button" data-get="1.22">Ekrandan keç ↓</button><p id="cavab" aria-live="polite"></p></div>
-  <p class="sonra">Nümunədir. İlk klub qoşulanda real yerlər burada görünəcək.</p>
-</div></section>
-<nav class="addim" aria-label="Otaqlar"><button type="button">Giriş</button><button type="button">Dəhliz</button><button type="button">PC zalı</button><button type="button">PlayStation</button><button type="button">Səhnə</button><button type="button">Kubok</button></nav>
-<div id="sehife" hidden tabindex="-1"></div>
-<button id="mbtn" type="button"><img alt="" id="mimg" width="60" height="60"><span>Mentora sual ver</span></button>
-<aside id="mentor" hidden aria-label="Mentor, avtomatik köməkçi"><div class="mbas"><img alt="" id="mimg2" width="72" height="72"><div><b>Mentor</b><span>Avtomatik köməkçi. Bilmədiyini komandaya ötürür.</span></div><button type="button" id="mbag" class="ik" aria-label="Bağla">✕</button></div><div id="mlog" aria-live="polite"></div><div id="mcip"></div><form id="mform"><label class="gizli" for="msual">Sualın</label><input id="msual" maxlength="200" placeholder="Sualını yaz" autocomplete="off"><button class="dy" type="submit">Soruş</button></form></aside>
-<div id="tost" role="status"></div>
-<div id="yukle"><img src="rima-gaming-hub-aciq-yazi.svg" alt="RİMA Gaming Hub"><div id="yuva"><i></i><i></i><i></i><i></i><i class="sen">SƏN</i></div><p class="yuk">Oyunçular yerini tutur</p><div class="qosul"><button class="dy" id="sesle" type="button">Səslə gir →</button><button class="dy ag" id="sessiz" type="button">Səssiz gir</button></div></div>
-<script src="app.js?v=3"></script>
+
+<footer>
+  <p class="relyef" aria-hidden="true">5/5</p>
+  <div><p>GG! <em>Növbəti matçda görüşərik.</em></p><p><a href="https://wa.me/994552338404" target="_blank" rel="noopener">WhatsApp +994 55 233 84 04 ↗</a><br><a href="https://rima.az" target="_blank" rel="noopener">rima.az ↗</a><br><button data-ac="qpen" class="fl">Turnir qaydaları</button><br><button id="hrk2">Hərəkəti dayandır</button></p><p>RİMA | Marketinq Agentliyi və Akademiyası<br>Öyrən. Tətbiq et. İnkişaf et.<br><a href="https://rima.az/mexfilik-siyaseti" target="_blank" rel="noopener">Məxfilik siyasəti</a></p></div>
+</footer>
+<dialog id="qpen" aria-labelledby="qpb"><div class="pic"><button class="bag" data-bag aria-label="Bağla">✕</button><h2 id="qpb">QAYDA <em>hamıya eynidir.</em></h2><p>Qaralama mətndir. Son variant ilk turnirdən əvvəl tarixi ilə burada yerləşdiriləcək.</p><div class="md" id="qtam"></div><h3>Tez-tez <em>soruşulur</em></h3><div id="faq"></div><p>Cavab tapmadın? <a href="https://wa.me/994552338404" target="_blank" rel="noopener">WhatsApp-da yaz ↗</a></p></div></dialog>
+<dialog id="pbiz" aria-labelledby="pbb"><div class="pic"><button class="bag" data-bag aria-label="Bağla">✕</button><h2 id="pbb">OYUNÇUNU <em>zalınıza gətirək.</em></h2><form id="pf" novalidate><fieldset><legend>Kimsiniz?</legend><div id="nov"></div></fieldset><div><label for="p-ad">Biznesin adı</label><input id="p-ad" name="biz" maxlength="40" autocomplete="organization"></div><div><label for="p-sx">Əlaqədar şəxs</label><input id="p-sx" name="sexs" maxlength="60" autocomplete="name"></div><div><label for="p-tel">Əlaqə nömrəsi</label><input id="p-tel" name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+994" autocomplete="tel"></div><div class="tam"><label for="p-tk">Nə təklif edirsiniz?</label><textarea id="p-tk" name="tek" rows="3" maxlength="200"></textarea></div><label class="raz tam"><input type="checkbox" id="p-raz"><span>Məlumatımın müraciətə cavab üçün işlənməsinə razıyam. <a href="https://rima.az/mexfilik-siyaseti" target="_blank" rel="noopener">Məxfilik siyasəti</a></span></label><p id="px" class="xeta tam" role="alert"></p><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="bot"><button class="dy" data-gon>Müraciəti göndər ↗</button></form><details><summary>Partnyor şərtləri</summary><div class="md" id="psert"></div></details></div></dialog>
+<script src="hub.js?v=1"></script>
 </body>
 </html>
