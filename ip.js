@@ -1,10 +1,10 @@
-// Üç ip. Ekranın kənarından gəlir, bir düyündə hörülür və qapılara gedir. Kənar kitabxana yoxdur.
+// Hər qapıya bir ip. Ekranın kənarından gəlir, bir düyündə hörülür və qapılara gedir. Kənar kitabxana yoxdur.
 (() => {
   const ip = document.querySelector('.ip'); if (!ip) return;
   const cv = ip.querySelector('.ip-c'), k = [...ip.querySelectorAll('.ip-k')], dg = ip.querySelector('.ip-dg'), dur = ip.querySelector('.ip-dur');
   let yad = null; try { yad = localStorage.getItem('rima-motion'); } catch { /* yaddaş bağlıdır */ }
   let get = yad !== 'off';
-  let secim = 0;
+  let secim = 0; const IPS = k.length;
 
   // ---------- qapı seçimi, WebGL olmasa da işləyir ----------
   function sec(i, istifadeci) {
@@ -16,7 +16,7 @@
   k.forEach((q, i) => { q.firstElementChild.addEventListener('click', () => sec(i, true)); q.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && i !== secim && get) { vur[i].v += 3; isiq[i] = Math.max(isiq[i], .6); } }); });
 
   // ---------- fizika ----------
-  const vur = [0, 1, 2].map((i) => ({ x: i ? 1 : 0, v: 0 })), aktiv = [1, 0, 0], isiq = [0, 0, 0];   // vur.x ipin boşluğu, 0 dartılıb
+  const vur = k.map((_, i) => ({ x: i ? 1 : 0, v: 0 })), aktiv = k.map((_, i) => (i ? 0 : 1)), isiq = k.map(() => 0);   // vur.x ipin boşluğu, 0 dartılıb
   const don = { x: 0, y: 0, vx: 0, vy: 0 }, sic = { x: 0, y: 0, tx: 0, ty: 0 };
   let tut = null;
   ip.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { sic.tx = e.clientX / W * 2 - 1; sic.ty = e.clientY / H * 2 - 1; } });
@@ -40,7 +40,7 @@ void main(){if(U.x>G)discard;
  float f=(U.x/G);c+=mix(C,vec3(1.),.6)*I*exp(-pow((f-(1.-I))*7.,2.));   // seçiləndə bir işıq keçir
  c*=mix(.42,1.,smoothstep(-190.,70.,Z))*mix(.82,1.1,A);
  gl_FragColor=vec4(c,1.);}`;
-  const RENG = [[1, .396, 0], [.42, .33, .93], [.945, .604, .69]];
+  const RENG = [[1, .396, 0], [.42, .33, .93], [.945, .604, .69], [.7, .86, .1]];
   let pr, L, buf, vb, ib, TEL = 0, YAN = 0, say = 0, hazir = false;
   function qur() {
     if (!gl) return false;
@@ -50,9 +50,9 @@ void main(){if(U.x>G)discard;
     vb = gl.createBuffer(); ib = gl.createBuffer(); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); TEL = 0; return true;
   }
   function tor(tel, yan) {
-    if (tel === TEL && yan === YAN) return; TEL = tel; YAN = yan; buf = new Float32Array(3 * tel * (yan + 1) * 8); const ix = [];
-    for (let i = 0; i < 3; i++) for (let a = 0; a < tel - 1; a++) for (let j = 0; j < yan; j++) { const p = (i * tel + a) * (yan + 1) + j, q = p + yan + 1; ix.push(p, q, p + 1, p + 1, q, q + 1); }
-    say = ix.length / 3; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+    if (tel === TEL && yan === YAN) return; TEL = tel; YAN = yan; buf = new Float32Array(IPS * tel * (yan + 1) * 8); const ix = [];
+    for (let i = 0; i < IPS; i++) for (let a = 0; a < tel - 1; a++) for (let j = 0; j < yan; j++) { const p = (i * tel + a) * (yan + 1) + j, q = p + yan + 1; ix.push(p, q, p + 1, p + 1, q, q + 1); }
+    say = ix.length / IPS; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
     [['p', 3, 0], ['n', 3, 12], ['u', 2, 24]].forEach(([n, s, o]) => { const l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 32, o); });
   }
@@ -86,14 +86,14 @@ void main(){if(U.x>G)discard;
     if (dar) { const ust = hb.bottom - b.top - 6; R = Math.min((q - ust) * .40, W * .24); cx = W - R * 1.32 - 8; cy = (ust + q) / 2 + 4; rad = 5.6; }
     else { mSag = hb.left - b.left + sozEn; const sol = mSag + 24, sag = W - 24; R = Math.min((sag - sol) * .5, (q - 96) * .43, 270); cx = Math.max(sol + R, Math.min((sol + sag) / 2, W - Math.max(24, (W - 1240) / 2) - R)); cy = 96 + (q - 96) * .47; rad = Math.max(8, Math.min(W * .0088, 13.500)); }
     dg.style.cssText = `left:${cx - R}px;top:${cy - R}px;width:${R * 2}px;height:${R * 2}px`;
-    yuva = k.map((x, i) => { const o = x.querySelector('button i').getBoundingClientRect(); return dar ? [W - 29 - (2 - i) * 24, q + 4] : [o.left + o.width / 2 - b.left, q + 4]; });
+    yuva = k.map((x, i) => { const o = x.querySelector('button i').getBoundingClientRect(); return dar ? [W - 29 - (IPS - 1 - i) * 24, q + 4] : [o.left + o.width / 2 - b.left, q + 4]; });
     oyat(0);
   }
 
   // ---------- ipin yolu ----------
   const X = [], bez = (a, b, c, d, u) => { const v = 1 - u; return [0, 1, 2].map((j) => v * v * v * a[j] + 3 * v * v * u * b[j] + 3 * v * u * u * c[j] + u * u * u * d[j]); };
   function duyun(t, i, sx, cxr, sy, cyr, ac) {
-    const r = (2 + Math.cos(3 * t) * 1.02) / 3, c2 = Math.cos(2 * t), s2 = Math.sin(2 * t), f = i * 2.0944 + t * 2.5, ro = rad / R * (1.32 + ac * 1.4);
+    const r = (2 + Math.cos(3 * t) * 1.02) / 3, c2 = Math.cos(2 * t), s2 = Math.sin(2 * t), f = i * 6.2832 / IPS + t * 2.5, ro = rad / R * ((IPS > 3 ? 1.58 : 1.32) + ac * 1.4);
     let x = r * c2 + Math.cos(f) * ro * c2, y = r * s2 + Math.cos(f) * ro * s2, z = Math.sin(3 * t) * .36 + Math.sin(f) * ro;
     let y1 = y * cxr - z * sx, z1 = y * sx + z * cxr; const x1 = x * cyr + z1 * sy; z1 = -x * sy + z1 * cyr;
     return [cx + x1 * R, cy + y1 * R, z1 * R];
@@ -104,7 +104,7 @@ void main(){if(U.x>G)discard;
     const T0 = .62, T1 = T0 + 6.2832 * .93, n0 = Math.round(TEL * .15), n2 = Math.round(TEL * .23), n1 = TEL - n0 - n2;
     const a = D(T0), a1 = D(T0 + .02), b = D(T1), b1 = D(T1 - .02), nor = (p, q) => { const v = [p[0] - q[0], p[1] - q[1], p[2] - q[2]], l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
     const ta = nor(a1, a), tb = nor(b, b1);
-    const E = dar ? [[W * 1.2, cy - R * .5, -120], [W * 1.2, cy + R * .5, -130], [W * 1.2, cy + R * .1, -150]][i] : [[W * 1.14 + 60, cy - R * .9, -170], [cx + R * .9, -140, -200], [W * 1.14 + 60, cy + R * .4, -120]][i];
+    const E = dar ? [[W * 1.2, cy - R * .5, -120], [W * 1.2, cy + R * .5, -130], [W * 1.2, cy + R * .1, -150], [W * 1.2, cy + R * .9, -140]][i] : [[W * 1.14 + 60, cy - R * .9, -170], [cx + R * .9, -140, -200], [W * 1.14 + 60, cy + R * .4, -120], [W * 1.14 + 60, cy - R * .25, -210]][i];
     const u1 = a.map((v, j) => v - ta[j] * R * 1.15), Y = [yuva[i][0], yuva[i][1], 20], bos = Math.max(-.4, vur[i].x), saga = Math.sin(t * .9 + i * 2) * (get ? .16 : 0);
     const b2 = b.map((v, j) => v + tb[j] * R * (.75 + bos * .35)), en = Y[1] - b[1], b3 = [Y[0] + (bos * 70 + saga * 40) * (dar ? .4 : 1), Y[1] - Math.max(60, en * (.62 + bos * .3)), 40 + bos * 60];
     if (!dar) {   // mətnin altındakı qapıya gedən ip yazının arxasından keçmir, qapıların üstü ilə gəlir
@@ -133,7 +133,7 @@ void main(){if(U.x>G)discard;
   function kadr(now) {
     raf = 0; const dt = Math.min((now - son) / 1000, .04) || .016; son = now; if (get) saat += dt;
     let sakit = !tut;
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < IPS; i++) {
       const h = i === secim ? 1 : 0; aktiv[i] = get ? aktiv[i] + (h - aktiv[i]) * Math.min(1, dt * 7) : h; isiq[i] = get ? Math.max(0, isiq[i] - dt * .9) : 0;
       const v = vur[i], he = i === secim ? 0 : 1; if (get) { v.v += (-(v.x - he) * 130 - v.v * 7) * dt; v.x += v.v * dt; } else { v.x = he; v.v = 0; }
     }
@@ -142,11 +142,11 @@ void main(){if(U.x>G)discard;
     if (hazir || x2) {
       if (dogum === null) dogum = now; const p = get ? Math.min(1, (now - dogum) / 1900) : 1, bo = 1 - (1 - p) ** 3, ac = Math.min(1, Math.max(0, scrollY / H)) * (get ? 1 : 0);
       if (x2) TEL = dar ? 150 : 240; else tor(dar ? 190 : 300, dar ? 8 : 12);
-      const uz = [], yollar = []; for (let i = 0; i < 3; i++) { yol(i, saat, ac); if (x2) { yollar[i] = X.slice(0, TEL); uz[i] = yollar[i].reduce((s, p, j, l) => (j ? s + Math.hypot(p[0] - l[j - 1][0], p[1] - l[j - 1][1]) : 0), 0); } else uz[i] = boru(i, rad * (.86 + aktiv[i] * .2)); }
+      const uz = [], yollar = []; for (let i = 0; i < IPS; i++) { yol(i, saat, ac); if (x2) { yollar[i] = X.slice(0, TEL); uz[i] = yollar[i].reduce((s, p, j, l) => (j ? s + Math.hypot(p[0] - l[j - 1][0], p[1] - l[j - 1][1]) : 0), 0); } else uz[i] = boru(i, rad * (.86 + aktiv[i] * .2)); }
       if (x2) { cek2(yollar, uz, bo); davam(sakit, now); return; }
       gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf);
       gl.uniform2f(L.V, W, H); gl.uniform1f(L.T, saat); gl.uniform1f(L.M, get ? 1 : 0);
-      for (let i = 0; i < 3; i++) { gl.uniform3fv(L.C, RENG[i]); gl.uniform1f(L.A, aktiv[i]); gl.uniform1f(L.I, isiq[i]); gl.uniform1f(L.G, uz[i] * bo + 1); gl.drawElements(gl.TRIANGLES, say, gl.UNSIGNED_SHORT, i * say * 2); }
+      for (let i = 0; i < IPS; i++) { gl.uniform3fv(L.C, RENG[i]); gl.uniform1f(L.A, aktiv[i]); gl.uniform1f(L.I, isiq[i]); gl.uniform1f(L.G, uz[i] * bo + 1); gl.drawElements(gl.TRIANGLES, say, gl.UNSIGNED_SHORT, i * say * 2); }
     }
     davam(sakit, now);
   }

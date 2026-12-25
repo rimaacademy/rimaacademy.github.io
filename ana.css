@@ -182,3 +182,11 @@
   .km-s { height: 440px; } .km-s .fq { width: 234px; height: 360px; margin-left: 0; left: -20px; } .km-ad { bottom: 34px; width: 47%; } .km-s blockquote { left: 14%; }
   .el-g { grid-template-columns: 1fr; } .el-sol { gap: 26px; padding: 64px 16px 40px; } .el-sol .fq { display: none; } .el-f { padding: 32px 16px 56px; } .form-row { grid-template-columns: 1fr; gap: 0; } .el-h button { font-size: 16px; }
 }
+
+/* ---------- Gaming Hub ---------- */
+.gm { position: relative; background: var(--ink); color: var(--white); }
+.gm-s { display: block; width: 100%; height: clamp(300px, 46vw, 700px); object-fit: cover; object-position: 50% 45%; }
+.gm-g { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; gap: 32px 60px; padding: 44px 0 84px; }
+.gm-g p { margin: 0; font-size: 19px; line-height: 1.5; }
+.gm-g .gm-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 24px; }
+@media (max-width: 900px) { .gm-s { height: 78vw; } .gm-g { grid-template-columns: 1fr; padding: 28px 0 64px; } .gm-g p { font-size: 17px; } }

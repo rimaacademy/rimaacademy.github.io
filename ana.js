@@ -109,6 +109,6 @@
     const oxu = () => goster(rd.find((r) => r.checked)?.value === 'academy' ? 'edu' : PR.includes(xs.value) ? 'partner' : 'biznes');
     const qoy = (h) => { const r = rd.find((q) => q.value === (h === 'edu' ? 'academy' : 'service')); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); if (h !== 'edu' && (h === 'partner') !== PR.includes(xs.value)) { xs.value = h === 'partner' ? PR[1] : '360° Growth paketi'; xs.dispatchEvent(new Event('change', { bubbles: true })); } goster(h); };
     b.forEach((k) => k.addEventListener('click', () => qoy(k.dataset.hub))); xs.addEventListener('change', oxu); rd.forEach((r) => r.addEventListener('change', oxu));
-    document.addEventListener('click', (e) => { if (e.target.closest('[data-lead],.choose-course,.choose-service')) setTimeout(oxu); }); addEventListener('rima-hub', (e) => qoy(e.detail)); oxu();
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-lead],.choose-course,.choose-service')) setTimeout(oxu); }); addEventListener('rima-hub', (e) => e.detail !== 'gaming' && qoy(e.detail)); oxu();
   }
 })();
