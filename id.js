@@ -55,7 +55,13 @@ async function istekCavab() {
   } catch (e) { if (e.cix) return giris(e.message); cerc(el('h2', {}, 'Keçid alınmadı'), el('p', {}, 'Bir azdan yenidən yoxla. Partner Hub-a eyni e-poçt və parolla birbaşa da daxil ola bilərsən.'), el('a.d.pu', { href: PARTNER + '/kecid?rid' }, 'Yenidən yoxla'), el('a.d', { href: PARTNER + '/login' }, 'Birbaşa daxil ol'), el('button.lk', { onclick: () => ciz() }, 'RİMA ID-mə qayıt')); }
 }
 // Hər kabinetin altında o biri xidmətlər
-const basqa = (h) => el('section.bl.bsq', {}, el('h2', {}, h === 'biznes' ? 'RİMA ID ilə daha nələr açıqdır' : 'RİMA ID-n daha nə açır?'), el('ul', {}, ...Object.entries(HUB).filter(([k]) => k !== h).map(([k, x]) => el('li', { style: `--h:${x.r};--y:${x.y}` }, el('h3', {}, x.ad), el('p', {}, x.i[h]), el('button.d.ki', { onclick: (e) => isle(e.currentTarget, () => hubAc(k)) }, MEN.hesab.xidmet.includes(k) ? 'Kabinetə keç →' : h === 'biznes' ? 'Açın, pulsuzdur →' : 'Aç, pulsuzdur →')))));
+const basqa = (h) => {
+  const siz = h === 'biznes', q = Object.entries(HUB).filter(([k]) => k !== h), aciq = q.filter(([k]) => MEN.hesab.xidmet.includes(k)), yeni = q.filter(([k]) => !MEN.hesab.xidmet.includes(k)), kec = (k) => ({ onclick: (e) => isle(e.currentTarget, () => hubAc(k)) });
+  return el('section.bl.bsq', {},
+    aciq.length ? el('div.acq', {}, el('h2', {}, siz ? 'Açıq kabinetləriniz' : 'Açıq kabinetlərin'), el('div.dl', {}, ...aciq.map(([k, x]) => el('button.d.ki', kec(k), el('i', { style: '--h:' + x.r }), x.ad + (k === 'biznes' && bizSon() ? '. ' + bizHal(bizSon()) : ''), ' →')))) : null,
+    yeni.length ? el('h2', {}, siz ? 'RİMA ID ilə daha nələr açıqdır' : 'RİMA ID-n daha nə açır?') : null,
+    yeni.length ? el('ul', {}, ...yeni.map(([k, x]) => el('li', { style: `--h:${x.r};--y:${x.y}` }, el('h3', {}, x.ad), el('p', {}, x.i[h]), el('button.d.ki', kec(k), siz ? 'Açın, pulsuzdur →' : 'Aç, pulsuzdur →')))) : null);
+};
 const LOQO = '/assets/brend/rima-loqo-aciq-yazi.svg', klubIsteyi = () => sessionStorage.getItem('rima-id-klub') === '1';
 const cerc = (...ic) => app.replaceChildren(el('div.gir', {}, el('section.gir-s', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('h1', {}, klubIsteyi() ? ['Klubun ', el('em', {}, 'dolsun.')] : secHub ? [HUB[secHub].ad, ' ', el('em', {}, secHub === 'biznes' ? 'sizi gözləyir.' : 'səni gözləyir.')] : ['Bir ID. ', el('em', {}, 'Bütün RİMA.')]), el('div', {}, el('p', {}, 'Bir giriş, dörd xidmət.'), el('ul', {}, ...Object.entries(HUB).map(([k, x]) => el('li' + (k === secHub ? '.sc' : ''), { style: '--r:' + x.r }, el('i'), el('div', {}, el('b', {}, x.ad), el('span', {}, x.m))))))), el('section.gir-f', {}, el('div', {}, ...ic))));
 function giris(xeta = '', hal = 'gir') {
@@ -92,18 +98,55 @@ function kadr(yer, ...ic) {
 const ust = (h, m, ...sag) => el('div.ust', {}, el('div', {}, el('h1', {}, ...[h].flat()), m ? el('p', {}, m) : null), sag.length ? el('div.dl', {}, ...sag) : null), bosdur = (m, ...k) => el('div.bos0', {}, el('p', {}, m), ...k), nis = ([a, s]) => el('span.ns' + s, {}, a);
 
 function ana() {
-  const h = MEN.hesab, son = yad.al(), x = Object.entries(HUB).sort(([a], [b]) => (b === son) - (a === son));
+  const h = MEN.hesab, son = yad.al(), ac = (k) => h.xidmet.includes(k), x = Object.entries(HUB).sort(([a], [b]) => (b === son) - (a === son) || ac(b) - ac(a)), bz = bizSon();
   kadr('', el('section.ana', {}, el('div.kim', {}, el('img', { src: LOQO, alt: '' }), el('div', {}, el('p', {}, h.ad), el('strong', {}, h.kod)), el('p', {}, 'Dörd xidmətdə bu sənsən. Klubda və turnirdə kodu de.')), el('div.son', {}, el('h2', {}, 'Son xəbərlər'), MEN.bildiris.length ? el('ul.bd', { style: 'display:grid;gap:14px;margin-top:8px' }, ...MEN.bildiris.slice(0, 3).map((b) => el('li' + (b.oxundu ? '' : '.yn'), {}, el('i'), el('div', {}, el('h3', {}, b.basliq), el('p.kic.boz', {}, b.metn))))) : el('p.boz', {}, 'Hələ xəbər yoxdur.'), MEN.bildiris.length ? el('a', { href: '#bildiris' }, 'Hamısına bax') : null)),
-    el('section.bl', {}, el('h2', {}, 'Hansı xidmətə keçirsən?'), el('div.xid', {}, ...x.map(([k, q]) => el('button', { style: `--h:${q.r};--y:${q.y}`, onclick: (e) => isle(e.currentTarget, () => hubAc(k)) }, el('div', {}, el('h3', {}, q.ad), el('p', {}, q.m)), el('span', {}, h.xidmet.includes(k) ? 'Kabinetə keç →' : 'Aç →'))))), MEN.klub ? null : el('section.bos0', {}, el('h2', {}, 'Oyun klubun var?'), el('p', {}, 'Boş saatlarını və qiymətini yaz, oyunçular görsün. Klub RİMA yoxlayandan sonra açılır.'), el('button.d', { onclick: () => { sessionStorage.setItem('rima-id-klub', '1'); location.hash = 'klub'; } }, 'Klub kabineti aç')));
+    el('section.bl', {}, el('h2', {}, 'Hansı xidmətə keçirsən?'), el('div.xid', {}, ...x.map(([k, q]) => el('button', { style: `--h:${q.r};--y:${q.y}`, onclick: (e) => isle(e.currentTarget, () => hubAc(k)) }, el('div', {}, el('h3', {}, q.ad), el('p', {}, k === 'biznes' && bz ? `${bz.maraq}, ${bz.sirket}` : q.m), k === 'biznes' && bz ? el('b.hl', {}, bizHal(bz)) : null), el('span', {}, k === 'biznes' && bz ? 'Gedişata bax →' : ac(k) ? 'Kabinetə keç →' : 'Aç, pulsuzdur →'))))), MEN.klub ? null : el('section.bos0', {}, el('h2', {}, 'Oyun klubun var?'), el('p', {}, 'Boş saatlarını və qiymətini yaz, oyunçular görsün. Klub RİMA yoxlayandan sonra açılır.'), el('button.d', { onclick: () => { sessionStorage.setItem('rima-id-klub', '1'); location.hash = 'klub'; } }, 'Klub kabineti aç')));
 }
 
 // ---------- biznes kabineti ----------
-let BIZ = null; const BZX = ['Pulsuz ilkin audit', 'Strategiya', 'SMM və kontent', 'Google və Meta reklamı', 'Analitika və CRM', 'AI və avtomatlaşdırma', 'Hələ bilmirəm'], BZA = ['Sorğu alındı', 'Danışırıq', 'Təklif göndərildi', 'İş başladı'];
+let BIZ = null; const BZA = ['Sorğu alındı', 'Danışırıq', 'Təklif göndərildi', 'İş başladı'];
+// Xidmət və söhbətə hazırlıq. Giriş icazəsi və parol bu mərhələdə istənmir
+const BZX = {
+  'Pulsuz ilkin audit': 'Saytınızın və Instagram səhifənizin linki, sizi ən çox narahat edən bir məsələ',
+  'Strategiya': 'Əsas məhsulunuz, müştəriniz kimdir və növbəti 6 ay üçün məqsədiniz',
+  'SMM və kontent': 'Səhifənizin linki, bəyəndiyiniz bir neçə səhifə, məhsul şəkilləriniz varmı',
+  'Google və Meta reklamı': 'Sayt və ya səhifə linki, nə satmaq istədiyiniz və aylıq təxmini reklam büdcəniz',
+  'Analitika və CRM': 'Sayt linki, müraciətləri indi harada qeyd etdiyiniz',
+  'AI və avtomatlaşdırma': 'Komandanızın ən çox vaxtını alan təkrar iş',
+  'Hələ bilmirəm': 'Nə satdığınız, müştərinin sizi indi haradan tapdığı və nəyin işləmədiyi',
+};
+// Hər mərhələdə üç sual. İndi nə baş verir, sonra nə olacaq, sizdən nə lazımdır
+const BZH = [
+  ['Sorğunuz komandadadır. Yazdıqlarınızı oxuyub söhbətə hazırlaşırıq.', 'Hesabınızdakı nömrəyə WhatsApp-dan yazırıq və ya zəng edirik, bir neçə qısa sual veririk.', (b) => 'Bunları hazır saxlayın. ' + (BZX[b.maraq] || BZX['Hələ bilmirəm']) + '.'],
+  ['Ehtiyacınızı dəqiqləşdiririk ki, təklif sizin biznesə uyğun olsun.', 'Sizə yazılı təklif göndəririk. Orada görüləcək işlər, müddət və fərdi qiymət olur.', () => 'Suallarımıza cavab verin. Sizə hələ yazmamışıqsa və ya əlavəniz varsa, aşağıdakı düymə ilə özünüz yazın.'],
+  ['Təklifimiz sizdədir. WhatsApp-a və ya e-poçtunuza baxın.', 'Razı olsanız, müqaviləni və başlama tarixini birlikdə təyin edirik.', () => 'Təklifi oxuyun, sualınızı və ya qərarınızı bizə yazın.'],
+  ['Razılaşdıq, iş başladı.', 'İlk addımları və görüş vaxtını komandamız sizə yazır.', () => 'Giriş icazəsi lazım olsa, hansı icazə və nə üçün, ayrıca yazacağıq. Parolunuzu heç kimə göndərməyin.'],
+];
+const bizAc = () => (BIZ || []).filter((b) => b.addim >= 0), bizSon = () => bizAc().find((b) => b.addim < 3) || bizAc()[0], bizHal = (b) => `Sorğu ${b.no}, ${BZA[b.addim].toLocaleLowerCase('az')}`;
+const bizWa = (b) => el('a.d', { href: 'https://wa.me/994552338404?text=' + encodeURIComponent(`Salam, RİMA ID-dən yazıram. Sorğu ${b.no}, ${b.maraq}.`), target: '_blank', rel: 'noopener' }, 'WhatsApp-da yazın ↗');
+const bizYenile = async () => { BIZ = await rpc('bz_kabinet'); biznes(); };
+// Yazışma yalnız baza onu verəndə görünür
+function bizSohbet(b) {
+  if (!b.mesaj) return bizWa(b);
+  const t = el('textarea', { required: true, minLength: 2, maxLength: 2000, rows: 2, 'aria-label': 'Komandaya mesaj', placeholder: 'Sualınızı və ya cavabınızı yazın' });
+  return el('div.soh', {}, b.mesaj.length ? el('ol', {}, ...b.mesaj.map((x) => el('li' + (x.rima ? '.ri' : ''), {}, el('b', {}, x.rima ? 'RİMA komandası' : 'Siz'), el('p', {}, x.metn), el('small', {}, `${gu(x.vaxt)}, ${sa(x.vaxt)}`)))) : null,
+    el('form', { onsubmit: (e) => { e.preventDefault(); isle(e.submitter, async () => { await rpc('bz_mesaj_yaz', { n: b.no, m: t.value.trim() }); await bizYenile(); bildir('Mesajınız komandaya getdi'); }); } }, t, el('div.dl', {}, el('button.d.pu', {}, 'Mesajı göndərin'), bizWa(b))));
+}
+function bizKart(b) {
+  const bas = el('div', {}, el('h3', {}, b.maraq), el('p', {}, `${b.sirket}. Sorğu ${b.no}, ${gu(b.yaradildi).toLocaleLowerCase('az')}`));
+  if (b.addim < 0) return el('li.bzk', {}, bas, nis(['Bağlanıb', '']), el('p', {}, 'Bu sorğu üzrə iş dayanıb. Fikriniz dəyişibsə, bizə yazın və ya yeni sorğu göndərin.'), el('div.dl', {}, bizWa(b)));
+  const [indi, sonra, siz] = BZH[b.addim];
+  return el('li.bzk', {}, bas, el('ol.adm', { 'aria-label': 'Mərhələlər' }, ...BZA.map((a, i) => el('li', { 'aria-current': i === b.addim ? 'step' : null, className: i <= b.addim ? 'ol' : '' }, a))),
+    el('dl.nvb', {}, el('div', {}, el('dt', {}, 'İndi nə baş verir'), el('dd', {}, indi)), el('div', {}, el('dt', {}, 'Növbəti addım'), el('dd', {}, sonra)), el('div.siz', {}, el('dt', {}, 'Sizdən nə lazımdır'), el('dd', {}, b.lazim || siz(b)))), bizSohbet(b));
+}
 function biznes() {
-  const x = el('select', {}, ...BZX.map((a) => el('option', {}, a))), s = el('input', { required: true, minLength: 2, maxLength: 160, autocomplete: 'organization', value: BIZ[0]?.sirket || '' }), m = el('textarea', { maxLength: 2000, placeholder: 'Nə satırsınız, indi nə işləmir, sayt və ya Instagram linki' });
-  const f = el('form.kt', { onsubmit: (e) => { e.preventDefault(); isle(e.submitter, async () => { await rpc('bz_sorgu', { d: { xidmet: x.value, sirket: s.value.trim(), metn: m.value.trim() } }); BIZ = await rpc('bz_kabinet'); if (!MEN.hesab.xidmet.includes('biznes')) MEN.hesab.xidmet.push('biznes'); biznes(); scrollTo(0, 0); bildir('Sorğu komandaya getdi. Sizinlə əlaqə saxlayacağıq'); }); } }, el('h2', {}, 'Yeni sorğu'), el('label', {}, 'Nə lazımdır?', x), el('label', {}, 'Şirkət və ya brend', s), el('label', {}, 'Qısa təsvir, istəyə bağlı', m), el('button.d.pu', {}, 'Sorğunu göndərin'));
-  kadr('biznes', ust(['Biznesiniz, ', el('em', {}, 'bir komanda.')], 'Sorğunun hansı mərhələdə olduğunu buradan izləyirsiniz.', el('a.d.ki', { href: '/paketler' }, 'Paketlərə baxın')),
-    el('div.ikl', {}, BIZ.length ? el('ul.st', {}, ...BIZ.map((b) => el('li.bzk', {}, el('div', {}, el('h3', {}, b.maraq), el('p', {}, `${b.sirket}. Sorğu ${b.no}, ${gu(b.yaradildi).toLocaleLowerCase('az')}`)), b.addim < 0 ? nis(['Bağlanıb', '']) : el('ol.adm', {}, ...BZA.map((a, i) => el('li', { 'aria-current': i === b.addim ? 'step' : null, className: i <= b.addim ? 'ol' : '' }, a)))))) : bosdur('Hələ sorğunuz yoxdur. Pulsuz ilkin auditlə başlaya bilərsiniz, saytınıza və reklamınıza baxıb nəyi düzəltməyi yazırıq.'), f), basqa('biznes'));
+  const aciq = bizAc(), gozl = aciq.filter((b) => b.addim < 3).map((b) => b.maraq), secim = Object.keys(BZX).filter((a) => !gozl.includes(a) && !(gozl.length && a === 'Hələ bilmirəm'));
+  const x = el('select', {}, ...secim.map((a) => el('option', {}, a))), s = el('input', { required: true, minLength: 2, maxLength: 160, autocomplete: 'organization', value: BIZ[0]?.sirket || '' }), m = el('textarea', { maxLength: 2000 }), ip = () => { m.placeholder = BZX[x.value]; }; x.onchange = ip; ip();
+  const f = el('form', { onsubmit: (e) => { e.preventDefault(); isle(e.submitter, async () => { await rpc('bz_sorgu', { d: { xidmet: x.value, sirket: s.value.trim(), metn: m.value.trim() } }); if (!MEN.hesab.xidmet.includes('biznes')) MEN.hesab.xidmet.push('biznes'); await bizYenile(); scrollTo(0, 0); bildir('Sorğu komandaya getdi. Növbəti addım kartda yazılıb'); }); } },
+    el('label', {}, 'Nə lazımdır?', x), el('label', {}, 'Şirkət və ya brend', s), el('label', {}, 'Qısa təsvir, istəyə bağlı', m), el('p.kic.boz', {}, `Sizinlə ${MEN.hesab.telefon || 'hesabdakı'} nömrəsi ilə əlaqə saxlayırıq. `, el('a', { href: '#hesab' }, 'Nömrəni dəyişin')), el('button.d.pu', {}, 'Sorğunu göndərin'));
+  kadr('biznes', ust(['Biznesiniz, ', el('em', {}, 'bir komanda.')], aciq.length ? 'Sorğunuzun harada olduğunu və növbəti addımı buradan izləyirsiniz.' : 'Sorğu göndərin, hər mərhələni və növbəti addımı burada görün.', el('a.d.ki', { href: '/paketler' }, 'Paketlərə baxın')),
+    el('div.ikl', {}, BIZ.length ? el('ul.st', {}, ...BIZ.map(bizKart)) : el('div.bos0', {}, el('p', {}, 'Hələ sorğunuz yoxdur. Pulsuz ilkin auditlə başlaya bilərsiniz, saytınıza və reklamınıza baxıb nəyi düzəltməyi yazırıq.'), el('h3', {}, 'Göndərəndən sonra nə olur'), el('ol.nec', {}, ...['Sorğunuz dərhal komandaya düşür və burada görünür.', 'Sizə yazırıq və ya zəng edirik, bir neçə qısa sual veririk.', 'Yazılı təklif göndəririk. Qiymət işin həcminə görə fərdidir.', 'Razı olsanız, işə başlayırıq.'].map((a) => el('li', {}, a)))),
+      !secim.length ? null : gozl.length ? el('details.kt', {}, el('summary', {}, 'Başqa xidmət də lazımdır?'), el('p.kic.boz', {}, 'Açıq sorğunuz üçün yenidən yazmağa ehtiyac yoxdur, o artıq komandadadır.'), f) : el('div.kt', {}, el('h2', {}, 'Yeni sorğu'), f)), basqa('biznes'));
 }
 
 // ---------- oyunçu ----------
@@ -159,6 +202,7 @@ function hesab() { kadr('hesab', ust(['Hesab ', el('em', {}, MEN.hesab.kod)], se
 // ---------- yönləndirmə ----------
 async function ciz() {
   if (!MEN?.hesab) return; const y = location.hash.slice(1).split('/')[0];
+  if (y !== 'biznes' && MEN.hesab.xidmet.includes('biznes')) BIZ ||= await rpc('bz_kabinet').catch((e) => { if (e.cix) throw e; return null; });
   try { if (['klublar', 'ustunluk', 'turnir'].includes(y)) { if (!KAB) await kabOxu(); ({ klublar, ustunluk, turnir })[y](); } else if (y === 'klub') { if (!KLB) KLB = await rpc('gh_klubum'); klubEkrani(); } else if (y === 'biznes') { BIZ ||= await rpc('bz_kabinet'); biznes(); } else if (y === 'bildiris') bildirisler(); else if (y === 'hesab') hesab(); else ana(); } catch (e) { if (e.cix) return giris(e.message); kadr(y, bosdur(e.message, el('button.d', { onclick: ciz }, 'Yenidən yoxla'))); }
 }
 // Girişdən sonra adam seçdiyi xidmətin kabinetinə düşür
