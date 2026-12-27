@@ -90,10 +90,10 @@ function profilForma(h, sonra) {
 }
 
 // ---------- çərçivə ----------
-const ANA = ['', 'Xidmətlər', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], BIZ_YOL = [['biznes', 'Sorğularım', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16']], YOL = [['klublar', 'Klublar', 'M5 8h14a3 3 0 0 1 3 4l-1 5a2 2 0 0 1-4 1l-2-3H9l-2 3a2 2 0 0 1-4-1l-1-5a3 3 0 0 1 3-4zM7 10v3M5.500 11.500h3M16 11h.01M18 13h.01'], ['ustunluk', 'Üstünlük', 'M4 7h16v4a2 2 0 0 0 0 3v4H4v-4a2 2 0 0 0 0-3zM14 8v9'], ['turnir', 'Turnir', 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8']], KLUBYOL = ['klub', 'Klubum', 'M4 20V9l8-5 8 5v11M9 20v-6h6v6'];
+const ANA = ['', 'Xidmətlər', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], BIZ_YOL = [['biznes', 'Sorğularım', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16']], YOL = [['klublar', 'Klublar', 'M5 8h14a3 3 0 0 1 3 4l-1 5a2 2 0 0 1-4 1l-2-3H9l-2 3a2 2 0 0 1-4-1l-1-5a3 3 0 0 1 3-4zM7 10v3M5.500 11.500h3M16 11h.01M18 13h.01'], ['ustunluk', 'Üstünlük', 'M4 7h16v4a2 2 0 0 0 0 3v4H4v-4a2 2 0 0 0 0-3zM14 8v9'], ['turnir', 'Turnir', 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'], ['profil', 'Oyunçu', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']], KLUBYOL = ['klub', 'Klubum', 'M4 20V9l8-5 8 5v11M9 20v-6h6v6'];
 function kadr(yer, ...ic) {
-  const n = MEN.bildiris.filter((b) => !b.oxundu).length, gm = ['klublar', 'ustunluk', 'turnir', 'klub'].includes(yer) || (yer !== 'biznes' && yad.al() !== 'biznes'), y = [ANA, ...(gm ? (MEN.klub || klubIsteyi() ? [...YOL, KLUBYOL] : YOL) : BIZ_YOL)]; document.title = (n ? `(${n}) ` : '') + 'RİMA ID';
-  app.replaceChildren(el('header.bas', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('nav', { 'aria-label': 'Kabinet' }, ...y.map(([h, a, d]) => el('a', { href: '#' + h, 'aria-current': yer === h ? 'page' : null }, ikon(d), a))), el('a.sxs', { href: '#hesab' }, MEN.hesab.ad), el('a.zng', { href: '#bildiris', 'aria-label': n ? `Bildirişlər, ${n} oxunmamış` : 'Bildirişlər' }, ikon('M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4'), n ? el('b', {}, n) : null)), el('main', {}, ...ic.flat().filter(Boolean)));
+  const n = MEN.bildiris.filter((b) => !b.oxundu).length, gm = ['klublar', 'ustunluk', 'turnir', 'klub', 'profil', 'komandam', 'mesqci'].includes(yer) || (yer !== 'biznes' && yad.al() !== 'biznes'), y = [ANA, ...(gm ? (MEN.klub || klubIsteyi() ? [...YOL, KLUBYOL] : YOL) : BIZ_YOL)]; document.title = (n ? `(${n}) ` : '') + 'RİMA ID';
+  app.replaceChildren(el('header.bas', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('nav', { 'aria-label': 'Kabinet' }, ...y.map(([h, a, d]) => el('a', { href: '#' + h, 'aria-current': yer === h || (h === 'profil' && GH_EKRAN.includes(yer)) ? 'page' : null }, ikon(d), a))), el('a.sxs', { href: '#hesab' }, MEN.hesab.ad), el('a.zng', { href: '#bildiris', 'aria-label': n ? `Bildirişlər, ${n} oxunmamış` : 'Bildirişlər' }, ikon('M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4'), n ? el('b', {}, n) : null)), el('main', {}, ...ic.flat().filter(Boolean)));
 }
 const ust = (h, m, ...sag) => el('div.ust', {}, el('div', {}, el('h1', {}, ...[h].flat()), m ? el('p', {}, m) : null), sag.length ? el('div.dl', {}, ...sag) : null), bosdur = (m, ...k) => el('div.bos0', {}, el('p', {}, m), ...k), nis = ([a, s]) => el('span.ns' + s, {}, a);
 
@@ -197,13 +197,101 @@ function bildirisler() {
   kadr('bildiris', ust(['Nə ', el('em', {}, 'yenilik?')], '', el('a.d.ki', { href: '#hesab' }, 'Bildirişləri seç')), MEN.bildiris.length ? el('ul.st.bd', {}, ...MEN.bildiris.map((b) => el('li' + (b.oxundu ? '' : '.yn'), {}, el('i'), el('div', {}, NOV[b.nov] ? el('span.kic.boz', {}, `${NOV[b.nov]}, ${b.sifarisci}`) : null, el('h3', {}, b.basliq), el('p', {}, b.metn), el('span.kic.boz', {}, `${gu(b.vaxt)}, ${sa(b.vaxt)}`)), el('div.dl', {}, b.link ? el('a.d.ki', { href: b.link, onclick: () => { rpc('rid_oxu', { i: b.id, kliklendi: true }).catch(() => {}); }, ...(b.link[0] === '#' ? {} : { target: '_blank', rel: 'noopener noreferrer' }) }, b.link[0] === '#' ? 'Aç' : 'Bax ↗') : null)))) : bosdur('Hələ bildiriş yoxdur.'));
   for (const b of MEN.bildiris.filter((x) => !x.oxundu)) { b.oxundu = true; rpc('rid_oxu', { i: b.id }).catch(() => {}); } // ekranda bir dəfə "yeni" kimi görünür
 }
-function hesab() { kadr('hesab', ust(['Hesab ', el('em', {}, MEN.hesab.kod)], ses?.e), el('div.kt', { style: 'max-width:720px' }, profilForma(MEN.hesab, async () => { ciz(); bildir('Hesab saxlandı'); })), el('div.dl', {}, el('button.d.ki', { onclick: () => giris('', 'deyis') }, 'Parolu dəyiş'), el('button.d.ki', { onclick: sertler }, 'Şərtlər'), el('a.d.ki', { href: 'https://wa.me/994552338404?text=' + encodeURIComponent(`Salam. RİMA ID hesabımın silinməsini istəyirəm. Kod ${MEN.hesab.kod}`), target: '_blank', rel: 'noopener' }, 'Hesabın silinməsini istə ↗'), el('button.d.ki', { onclick: async () => { auth('logout?scope=local', {}, { token: ses?.a }).catch(() => {}); saxlaS(null); MEN = KAB = KLB = null; history.replaceState(null, '', '/id'); giris(); } }, 'Çıxış'))); }
+function hesab() { kadr('hesab', ust(['Hesab ', el('em', {}, MEN.hesab.kod)], ses?.e), el('div.kt', { style: 'max-width:720px' }, profilForma(MEN.hesab, async () => { ciz(); bildir('Hesab saxlandı'); })), el('div.dl', {}, el('button.d.ki', { onclick: () => giris('', 'deyis') }, 'Parolu dəyiş'), el('button.d.ki', { onclick: sertler }, 'Şərtlər'), el('a.d.ki', { href: 'https://wa.me/994552338404?text=' + encodeURIComponent(`Salam. RİMA ID hesabımın silinməsini istəyirəm. Kod ${MEN.hesab.kod}`), target: '_blank', rel: 'noopener' }, 'Hesabın silinməsini istə ↗'), el('button.d.ki', { onclick: async () => { auth('logout?scope=local', {}, { token: ses?.a }).catch(() => {}); saxlaS(null); MEN = KAB = KLB = GHM = null; history.replaceState(null, '', '/id'); giris(); } }, 'Çıxış'))); }
+
+// ---------- oyunçu profili, komanda, məşqçi ---------- (baza rima-admin/supabase/008_gaming_platforma.sql)
+let GHM = null; const GHO = ['CS2', 'Valorant', 'Dota 2', 'PUBG Mobile', 'Mobile Legends', 'EA FC', 'Tekken', 'Digər'], GH_EKRAN = ['profil', 'komandam', 'mesqci', 'sikayet'], GH_GERI = 'rima-gh-geri';
+const etG = (d, f, m, p) => isle(d, async () => { const r = await f(); [MEN, GHM] = await Promise.all([rpc('rid_men'), rpc('gh_men')]); p?.close(); await ciz(); bildir(typeof m === 'function' ? m(r) : m); });
+const duyG = (ad, f, stil = '.ki') => el('button.d' + stil, { type: 'button', onclick: (e) => f(e.currentTarget) }, ad);
+const sorG = (basliq, metn, ad, f, m) => { const p = pencere(basliq, el('p', {}, metn), el('div.dl', {}, el('button.d.pu', { type: 'button', onclick: (e) => etG(e.currentTarget, f, m, p) }, ad), el('button.d.ki', { type: 'button', onclick: () => p.close() }, 'Ləğv et'))); };
+const sec = (ad, l, deyer) => el('select', { name: ad }, ...l.map((x) => el('option', { value: x, selected: x === deyer }, x)));
+const cek = (metn, on) => { const i = el('input', { type: 'checkbox', checked: !!on }); return [i, el('label.ck', {}, i, metn)]; };
+const altG = (yer) => el('nav.dl', { 'aria-label': 'Oyunçu bölmələri' }, ...[['profil', 'Profil'], ['komandam', 'Komandam'], ['mesqci', 'Məşq']].map(([h, a]) => el('a.d' + (yer === h ? '.pu' : '.ki'), { href: '#' + h, 'aria-current': yer === h ? 'page' : null }, a)));
+const sayt = (ad, yer) => el('a.d.ki', { href: yer }, ad);
+const profilIste = (yer, metn) => { sessionStorage.setItem(GH_GERI, location.hash); return kadr(yer, ust(['Əvvəl ', el('em', {}, 'profil.')], metn), altG(yer), el('div.dl', {}, el('a.d.es', { href: '#profil' }, 'Oyunçu profilini yarat'))); };
+
+function ghProfil() {
+  const p = GHM.profil, nick = el('input', { value: p?.nick || '', required: true, minLength: 3, maxLength: 20, pattern: '[A-Za-z0-9_]{3,20}', autocomplete: 'off', title: '3 ilə 20 arası latın hərfi, rəqəm və ya _' }), rol = el('input', { value: p?.rol || '', maxLength: 30, placeholder: 'Snayper, kapitan, hücumçu' }), hq = el('textarea', { maxLength: 300, rows: 3 }, p?.haqqinda || ''), oy = GHO.map((o) => cek(o, p?.oyunlar.includes(o))), [ac, acL] = cek('Profilim saytda görünsün. Ləqəb, oyunlar və turnir nəticəsi açıq olur, ad və telefon görünmür', p?.aciq), [ax, axL] = cek('Komanda axtarıram', p?.axtarir);
+  const s = GHM.stat;
+  kadr('profil', ust(['Oyunçu ', el('em', {}, 'profilin.')], 'Turnir nəticəsini RİMA ləqəbinə yazır. Turnirdə ləqəbini de.', p?.aciq && !p.gizli ? sayt('Açıq profilimə bax ↗', '/gaming/oyuncu?l=' + encodeURIComponent(p.nick)) : null, sayt('Reytinq ↗', '/gaming/reytinq')), altG('profil'),
+    p?.gizli ? el('p', {}, el('strong', {}, 'RİMA bu profili saytdan gizlədib. Səbəbi üçün bizə yaz.')) : null,
+    p && s ? el('dl.nvb', {}, ...[['Xal', s.xal], ['Turnir', s.turnir], ['Qələbə', `${s.qelebe} / ${s.mac} matç`], ['Çempionluq', s.cempion]].map(([a, v]) => el('div', {}, el('dt', {}, a), el('dd', {}, String(v))))) : null,
+    el('div.kt', { style: 'max-width:720px' }, el('form', { onsubmit: (e) => { e.preventDefault(); const d = { nick: nick.value.trim(), oyunlar: GHO.filter((o, i) => oy[i][0].checked), rol: rol.value.trim(), haqqinda: hq.value.trim(), aciq: ac.checked, axtarir: ax.checked }; etG(e.submitter, async () => { await rpc('gh_profil_saxla', { d }); const g = sessionStorage.getItem(GH_GERI); sessionStorage.removeItem(GH_GERI); if (g) history.replaceState(null, '', g); }, 'Profil saxlandı'); } },
+      el('label', {}, 'Ləqəb', nick), el('fieldset', { style: 'border:0;padding:0;margin:0' }, el('legend', {}, 'Oyunların'), el('div.iki', {}, ...oy.map((x) => x[1]))), el('label', {}, 'Rolun', rol), el('label', {}, 'Özün haqqında', hq), acL, axL, el('button.d.es', {}, p ? 'Saxla' : 'Profili yarat'))), basqa('gaming'));
+}
+
+function komandaForma(k) {
+  const ad = el('input', { value: k?.ad || '', required: true, minLength: 2, maxLength: 40 }), teq = el('input', { value: k?.teq || '', required: true, minLength: 2, maxLength: 5, pattern: '[A-Za-z0-9]{2,5}', title: '2 ilə 5 arası latın hərfi və ya rəqəm' }), oyun = sec('oyun', GHO, k?.oyun || GHM.profil.oyunlar[0]), hq = el('textarea', { maxLength: 400, rows: 3 }, k?.haqqinda || ''), [ac, acL] = cek('Komanda saytda görünsün', k ? k.aciq : true), [ax, axL] = cek('Oyunçu axtarırıq', k?.axtarir);
+  const p = pencere(k ? 'Komandanı dəyiş' : 'Yeni komanda', el('form', { onsubmit: (e) => { e.preventDefault(); const d = { ad: ad.value.trim(), teq: teq.value.trim(), oyun: oyun.value, haqqinda: hq.value.trim(), aciq: ac.checked, axtarir: ax.checked }; etG(e.submitter, async () => { await rpc('gh_komanda_saxla', { i: k?.id || null, d }); history.replaceState(null, '', '#komandam'); }, k ? 'Komanda saxlandı' : 'Komanda yaradıldı, kapitan sənsən', p); } },
+    el('label', {}, 'Komandanın adı', ad), el('label', {}, 'Teq', teq), el('label', {}, 'Oyun', oyun), el('label', {}, 'Haqqında', hq), acL, axL, el('button.d.es', {}, k ? 'Saxla' : 'Komandanı yarat')));
+}
+function komandaKarti(k) {
+  const men = GHM.profil.nick, uzv = k.status === 'uzv', cix = (n = '') => () => rpc('gh_komanda_cix', { i: k.id, n }), tek = k.kapitan && (k.uzvler || []).filter((u) => u.status === 'uzv').length === 1;
+  const sira = (u) => el('li', {}, el('div', {}, el('h3', {}, u.nick), el('p', {}, u.kapitan ? 'Kapitan' : { uzv: 'Üzv', sorgu: 'Qoşulmaq istəyir', devet: 'Dəvət göndərilib' }[u.status])), k.kapitan && u.nick !== men ? el('div.dl', {},
+    ...(u.status === 'sorgu' ? [duyG('Qəbul et', (b) => etG(b, () => rpc('gh_komanda_devet', { i: k.id, n: u.nick }), `${u.nick} komandadadır`), '.es'), duyG('İmtina et', (b) => etG(b, cix(u.nick), 'Sorğu rədd edildi'))]
+      : u.status === 'devet' ? [duyG('Dəvəti geri al', (b) => etG(b, cix(u.nick), 'Dəvət geri alındı'))]
+        : [duyG('Kapitan et', () => sorG('Kapitanlığı ötür', `${u.nick} kapitan olacaq, sən adi üzv qalacaqsan.`, 'Kapitan et', () => rpc('gh_komanda_kapitan', { i: k.id, n: u.nick }), 'Kapitan dəyişdi')), duyG('Çıxar', () => sorG('Üzvü çıxar', `${u.nick} komandadan çıxarılacaq.`, 'Çıxar', cix(u.nick), 'Üzv çıxarıldı'))])) : null);
+  const ln = el('input', { required: true, maxLength: 20, placeholder: 'Oyunçunun ləqəbi', 'aria-label': 'Oyunçunun ləqəbi' });
+  return el('section.bl', {}, el('h2', {}, `${k.ad} [${k.teq}]`), el('div.dl', {}, el('span', {}, k.oyun), nis(k.gizli ? ['RİMA gizlədib', '.is'] : k.status === 'devet' ? ['Dəvət olunmusan', '.gz'] : k.status === 'sorgu' ? ['Sorğun gözləyir', ''] : k.kapitan ? ['Kapitan', '.ya'] : ['Üzv', '.ya']), k.aciq && !k.gizli ? sayt('Komanda səhifəsi ↗', '/gaming/komanda?id=' + k.id) : null),
+    k.uzvler ? el('ul.st', {}, ...k.uzvler.map(sira)) : null,
+    k.kapitan ? el('form.dl', { onsubmit: (e) => { e.preventDefault(); etG(e.submitter, () => rpc('gh_komanda_devet', { i: k.id, n: ln.value.trim() }), (r) => (r === 'uzv' ? 'Oyunçu komandadadır' : 'Dəvət göndərildi')); } }, el('div', { style: 'flex:1;min-width:200px' }, ln), el('button.d.pu', {}, 'Dəvət et')) : null,
+    el('div.dl', {}, ...(k.status === 'devet' ? [duyG('Dəvəti qəbul et', (b) => etG(b, () => rpc('gh_komanda_qosul', { i: k.id }), 'Komandadasan'), '.es'), duyG('İmtina et', (b) => etG(b, cix(), 'Dəvət rədd edildi'))]
+      : k.status === 'sorgu' ? [duyG('Sorğunu geri al', (b) => etG(b, cix(), 'Sorğu geri alındı'))]
+        : [k.kapitan ? duyG('Komandanı dəyiş', () => komandaForma(k)) : null, uzv ? duyG(tek ? 'Komandanı sil' : 'Komandadan çıx', () => sorG(tek ? 'Komandanı sil' : 'Komandadan çıx', tek ? `${k.ad} silinəcək, bu geri qaytarılmır. Turnir nəticələri oyunçu profillərində qalır.` : k.kapitan ? 'Kapitan çıxmazdan əvvəl kapitanlığı başqa üzvə ötürməlidir.' : `${k.ad} komandasından çıxacaqsan.`, tek ? 'Sil' : 'Çıx', cix(), tek ? 'Komanda silindi' : 'Komandadan çıxdın')) : null]).filter(Boolean)));
+}
+async function ghKomandam(a, b) {
+  if (!GHM.profil) return profilIste('komandam', 'Komanda yaratmaq və ya qoşulmaq üçün ləqəbin lazımdır. Bir dəqiqəlik işdir.');
+  const l = GHM.komandalar, kap = l.filter((k) => k.kapitan && k.status === 'uzv'); let niyyet = null;
+  if (a === 'devet' && b) niyyet = el('div.kt', {}, el('h2', {}, `${b} oyunçusunu dəvət et`), kap.length ? el('div.dl', {}, ...kap.map((k) => duyG(`${k.ad} komandasına`, (d) => etG(d, async () => { const r = await rpc('gh_komanda_devet', { i: k.id, n: b }); history.replaceState(null, '', '#komandam'); return r; }, (r) => (r === 'uzv' ? 'Oyunçu komandadadır' : 'Dəvət göndərildi')), '.es'))) : el('p', {}, 'Dəvət göndərmək üçün kapitan olduğun komanda lazımdır. Aşağıdan yarat.'));
+  else if (a && !l.some((k) => k.id === a)) {
+    const k = /^[0-9a-f-]{36}$/i.test(a) ? await rpc('gh_komanda_bax', { i: a }) : null;
+    niyyet = el('div.kt', {}, ...(k ? [el('h2', {}, `${k.ad} [${k.teq}]`), el('p', {}, `${k.oyun}, ${k.say} oyunçu. Sorğunu kapitan görəcək.`), el('div.dl', {}, duyG('Qoşulmaq üçün sorğu göndər', (d) => etG(d, async () => { const r = await rpc('gh_komanda_qosul', { i: a }); history.replaceState(null, '', '#komandam'); return r; }, (r) => (r === 'uzv' ? 'Komandadasan' : 'Sorğu kapitana getdi')), '.es'))] : [el('p', {}, 'Bu komanda tapılmadı.')]));
+  }
+  kadr('komandam', ust(['Komandan ', el('em', {}, 'sənindir.')], 'Komanda yarat, ləqəblə dəvət et və ya açıq komandaya qoşul.', duyG('Yeni komanda', () => komandaForma(null), '.es'), sayt('Komanda tap ↗', '/gaming/komanda')), altG('komandam'), niyyet,
+    l.length ? l.map(komandaKarti) : bosdur('Hələ komandan yoxdur.', el('a.d', { href: '/gaming/komanda' }, 'Açıq komandalara bax')));
+}
+
+function mesqciForma(m) {
+  const ad = el('input', { value: m?.ad || GHM.profil.nick, required: true, minLength: 2, maxLength: 60 }), oyun = sec('oyun', GHO, m?.oyun || GHM.profil.oyunlar[0]), tc = el('textarea', { required: true, minLength: 20, maxLength: 500, rows: 4, placeholder: 'Neçə ildir oynayırsan, hansı nəticən var, nəyi öyrədə bilirsən' }, m?.tecrube || ''), fr = sec('format', ['Onlayn', 'Klubda', 'Onlayn və klubda'], m?.format);
+  const p = pencere('Məşqçi anketi', el('form', { onsubmit: (e) => { e.preventDefault(); etG(e.submitter, () => rpc('gh_mesqci_saxla', { d: { ad: ad.value.trim(), oyun: oyun.value, tecrube: tc.value.trim(), format: fr.value } }), 'Anket saxlandı', p); } },
+    el('label', {}, 'Saytda görünəcək ad', ad), el('label', {}, 'Oyun', oyun), el('label', {}, 'Təcrübən', tc), el('label', {}, 'Format', fr), el('p.kic', {}, 'Dəyişiklikdən sonra anket yenidən yoxlanır. Ödənişi və şərti şagirdlə özün razılaşırsan.'), el('button.d.es', {}, 'Yoxlamaya göndər')));
+}
+const MST = { yeni: ['Gözləyir', '.gz'], qebul: ['Qəbul edildi', '.ya'], redd: ['Rədd edildi', '.is'], legv: ['Geri alındı', ''] };
+function mesqKarti(s, gelen) {
+  const cavabla = (q) => { if (!q) return (b) => etG(b, () => rpc('gh_mesq_cavab', { i: s.id, q: false, m: '' }), 'Sorğu rədd edildi'); return () => { const i = el('input', { required: true, maxLength: 200, placeholder: 'Discord adı və ya WhatsApp nömrəsi' }), p = pencere('Sorğunu qəbul et', el('form', { onsubmit: (e) => { e.preventDefault(); etG(e.submitter, () => rpc('gh_mesq_cavab', { i: s.id, q: true, m: i.value.trim() }), 'Qəbul edildi, əlaqən şagirdə göstərildi', p); } }, el('label', {}, `${s.nick} sənə necə yazsın`, i), el('button.d.es', {}, 'Qəbul et və əlaqəni göndər'))); }; };
+  return el('li', {}, el('div', {}, el('h3', {}, gelen ? s.nick : s.ad), el('p', {}, s.metn), s.cavab ? el('p', {}, el('strong', {}, `${gelen ? 'Verdiyin əlaqə' : 'Məşqçinin əlaqəsi'} ${s.cavab}`)) : null), el('div.dl', {}, ...(s.status !== 'yeni' ? [nis(MST[s.status])] : gelen ? [duyG('Qəbul et', cavabla(true), '.es'), duyG('İmtina et', cavabla(false))] : [nis(MST.yeni), duyG('Geri al', (b) => etG(b, () => rpc('gh_mesq_legv', { i: s.id }), 'Sorğu geri alındı'))])));
+}
+async function ghMesqci(n) {
+  if (!GHM.profil) return profilIste('mesqci', 'Məşq istəmək və ya məşqçi olmaq üçün ləqəbin lazımdır.');
+  const m = GHM.mesqci; let niyyet = null;
+  if (n && n.toLowerCase() !== GHM.profil.nick.toLowerCase()) {
+    const c = (await rpc('gh_mesqciler')).find((x) => x.nick.toLowerCase() === n.toLowerCase()), t = el('textarea', { required: true, minLength: 5, maxLength: 300, rows: 3, placeholder: 'Nəyi öyrənmək istəyirsən, hansı vaxt boşsan' });
+    niyyet = el('div.kt', { style: 'max-width:720px' }, ...(c ? [el('h2', {}, `${c.ad}, ${c.oyun}`), el('form', { onsubmit: (e) => { e.preventDefault(); etG(e.submitter, async () => { await rpc('gh_mesq_iste', { n: c.nick, m: t.value.trim() }); history.replaceState(null, '', '#mesqci'); }, 'Sorğu məşqçiyə getdi'); } }, el('label', {}, 'Sorğun', t), el('button.d.es', {}, 'Sorğu göndər'))] : [el('p', {}, 'Bu məşqçi hazırda sorğu qəbul etmir.')]));
+  }
+  const acilmayib = !GHM.profil.aciq;
+  kadr('mesqci', ust(['Məşq ', el('em', {}, 'vaxtıdır.')], 'Sorğu göndər və ya özün məşqçi ol.', sayt('Məşqçilər ↗', '/gaming/mesqciler')), altG('mesqci'), niyyet,
+    GHM.giden.length ? el('section.bl', {}, el('h2', {}, 'Göndərdiyin sorğular'), el('ul.st', {}, ...GHM.giden.map((s) => mesqKarti(s, false)))) : null,
+    GHM.gelen.length ? el('section.bl', {}, el('h2', {}, 'Sənə gələn sorğular'), el('ul.st', {}, ...GHM.gelen.map((s) => mesqKarti(s, true)))) : null,
+    el('section.bl', {}, el('h2', {}, 'Məşqçi anketin'), m ? el('div.kt', {}, el('div.dl', {}, el('h3', {}, `${m.ad}, ${m.oyun}`), nis({ yeni: ['Yoxlanılır', '.gz'], aktiv: ['Saytdadır', '.ya'], redd: ['Təsdiqlənmədi', '.is'] }[m.status])), m.sebeb && m.status === 'redd' ? el('p', {}, m.sebeb) : null, el('p', {}, m.tecrube), el('p.kic', {}, m.format), acilmayib ? el('p', {}, el('strong', {}, 'Profilin bağlı olduğu üçün anket saytda görünmür.')) : null,
+      el('div.dl', {}, duyG('Anketi dəyiş', () => mesqciForma(m)), duyG('Anketi sil', () => sorG('Anketi sil', 'Məşqçilər siyahısından çıxacaqsan.', 'Sil', () => rpc('gh_mesqci_sil'), 'Anket silindi'))))
+      : el('div.kt', {}, el('p', {}, acilmayib ? 'Məşqçi olmaq üçün əvvəl profilini açıq et.' : 'Təcrübən varsa, anket göndər. RİMA yoxlayandan sonra saytda görünəcək.'), el('div.dl', {}, acilmayib ? el('a.d.es', { href: '#profil' }, 'Profili aç') : duyG('Məşqçi ol', () => mesqciForma(null), '.es')))));
+}
+
+function ghSikayet(v, h) {
+  if (!['oyuncu', 'komanda', 'mesqci'].includes(v) || !h) return ghProfil();
+  const t = el('textarea', { required: true, minLength: 5, maxLength: 400, rows: 4 }), geri = v === 'komanda' ? '/gaming/komanda?id=' + encodeURIComponent(h) : '/gaming/oyuncu?l=' + encodeURIComponent(h);
+  kadr('profil', ust(['Şikayət ', el('em', {}, 'et.')], 'Yalnız RİMA görür.', sayt('Geri qayıt', geri)), el('div.kt', { style: 'max-width:720px' }, el('form', { onsubmit: (e) => { e.preventDefault(); etG(e.submitter, async () => { await rpc('gh_sikayet_yaz', { v, h, m: t.value.trim() }); history.replaceState(null, '', '#profil'); }, 'Şikayət RİMA-ya getdi'); } }, el('label', {}, 'Nə baş verib', t), el('button.d.pu', {}, 'Göndər'))));
+}
+async function ghEkran(y) {
+  GHM ||= await rpc('gh_men'); const [, a, b] = location.hash.slice(1).split('/').map((x) => { try { return decodeURIComponent(x); } catch { return ''; } });
+  if (y === 'profil') ghProfil(); else if (y === 'komandam') await ghKomandam(a, b); else if (y === 'mesqci') await ghMesqci(a); else ghSikayet(a, b);
+}
 
 // ---------- yönləndirmə ----------
 async function ciz() {
   if (!MEN?.hesab) return; const y = location.hash.slice(1).split('/')[0];
   if (y !== 'biznes' && MEN.hesab.xidmet.includes('biznes')) BIZ ||= await rpc('bz_kabinet').catch((e) => { if (e.cix) throw e; return null; });
-  try { if (['klublar', 'ustunluk', 'turnir'].includes(y)) { if (!KAB) await kabOxu(); ({ klublar, ustunluk, turnir })[y](); } else if (y === 'klub') { if (!KLB) KLB = await rpc('gh_klubum'); klubEkrani(); } else if (y === 'biznes') { BIZ ||= await rpc('bz_kabinet'); biznes(); } else if (y === 'bildiris') bildirisler(); else if (y === 'hesab') hesab(); else ana(); } catch (e) { if (e.cix) return giris(e.message); kadr(y, bosdur(e.message, el('button.d', { onclick: ciz }, 'Yenidən yoxla'))); }
+  try { if (['klublar', 'ustunluk', 'turnir'].includes(y)) { if (!KAB) await kabOxu(); ({ klublar, ustunluk, turnir })[y](); } else if (y === 'klub') { if (!KLB) KLB = await rpc('gh_klubum'); klubEkrani(); } else if (y === 'biznes') { BIZ ||= await rpc('bz_kabinet'); biznes(); } else if (GH_EKRAN.includes(y)) await ghEkran(y); else if (y === 'bildiris') bildirisler(); else if (y === 'hesab') hesab(); else ana(); } catch (e) { if (e.cix) return giris(e.message); kadr(y, bosdur(e.message, el('button.d', { onclick: ciz }, 'Yenidən yoxla'))); }
 }
 // Girişdən sonra adam seçdiyi xidmətin kabinetinə düşür
 async function davam() {
@@ -218,8 +306,8 @@ async function basla() {
     await davam();
   } catch (e) { if (e.cix) return giris(e.message); cerc(el('h2', {}, 'Açılmadı'), el('p', {}, e.message), el('button.d.pu', { onclick: basla }, 'Yenidən yoxla'), el('button.lk', { onclick: () => { saxlaS(null); giris(); } }, 'Çıxış')); }
 }
-addEventListener('hashchange', () => { if (MEN?.hesab) { if (location.hash !== '#bildiris') KAB = KLB = BIZ = null; const r = location.hash.slice(1); if (r === 'biznes') yad.yaz('biznes'); else if (['klublar', 'ustunluk', 'turnir', 'klub'].includes(r)) yad.yaz('gaming'); ciz(); scrollTo(0, 0); } });
-setInterval(async () => { if (document.hidden || !ses || !MEN?.hesab || document.querySelector('dialog[open]')) return; try { const y = await rpc('rid_men'), k = new Set(MEN.bildiris.map((b) => b.id)), t = y.bildiris.filter((b) => !k.has(b.id)); if (!t.length) return; MEN = y; bildir(t[0].basliq); if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.querySelector('main form')) { KAB = KLB = BIZ = null; ciz(); } } catch { /* növbəti dəqiqədə yoxlanır */ } }, YERLI ? 3000 : 60000);
+addEventListener('hashchange', () => { if (MEN?.hesab) { if (location.hash !== '#bildiris') KAB = KLB = BIZ = GHM = null; const r = location.hash.slice(1).split('/')[0]; if (r === 'biznes') yad.yaz('biznes'); else if (['klublar', 'ustunluk', 'turnir', 'klub', ...GH_EKRAN].includes(r)) yad.yaz('gaming'); ciz(); scrollTo(0, 0); } });
+setInterval(async () => { if (document.hidden || !ses || !MEN?.hesab || document.querySelector('dialog[open]')) return; try { const y = await rpc('rid_men'), k = new Set(MEN.bildiris.map((b) => b.id)), t = y.bildiris.filter((b) => !k.has(b.id)); if (!t.length) return; MEN = y; bildir(t[0].basliq); if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.querySelector('main form')) { KAB = KLB = BIZ = GHM = null; ciz(); } } catch { /* növbəti dəqiqədə yoxlanır */ } }, YERLI ? 3000 : 60000);
 { // Məktubdakı linkdən gələn açar ünvanda və tarixçədə qalmır
   const h = new URLSearchParams(location.hash.slice(1)), a = h.get('access_token'), q = new URLSearchParams(location.search); if (q.has('klub')) { sessionStorage.setItem('rima-id-klub', '1'); secHub = 'gaming'; } else if (q.has('h')) sessionStorage.removeItem('rima-id-klub');
   if (HUB[q.get('h')]) { secHub = q.get('h'); yad.yaz(secHub); history.replaceState(null, '', location.pathname + (q.has('yeni') ? '?yeni' : '') + location.hash); }
