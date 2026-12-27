@@ -38,7 +38,7 @@
     }
 
     govde.append(el('h2', t.mac.length ? 's-ara' : '', 'İştirakçılar'), t.komandalar.length
-      ? el('ul', 't-siyahi', ...t.komandalar.map((k) => el('li', '', k.geldi && t.status !== 'bitib' ? `${k.ad} ✓ gəlib` : k.ad)))
+      ? el('ul', 't-siyahi', ...t.komandalar.map((k) => { const m = k.geldi && t.status !== 'bitib' ? `${k.ad} ✓ gəlib` : k.ad; if (!k.heyet) return el('li', '', m); const a = el('a', '', m); a.href = '/gaming/komanda?id=' + encodeURIComponent(k.heyet); return el('li', '', a); }))
       : el('p', 's-boyuk', 'Hələ təsdiqlənmiş iştirakçı yoxdur.'));
     return [bas, govde];
   }
