@@ -34,6 +34,25 @@
   <link rel="stylesheet" href="rima.css?v=2" />
   <link rel="stylesheet" href="nav.css?v=3" />
   <link rel="stylesheet" href="sehife.css?v=1" />
+  <style>
+    .tq-abune { background: var(--paper); color: var(--ink); padding: 64px 0; }
+    .tq-in { display: grid; gap: 32px; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .tq-abune h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; }
+    .tq-abune h2 em { font-style: normal; color: var(--orange); }
+    .tq-abune p { margin: 0; }
+    #tq-form > label { display: block; margin-bottom: 8px; font-weight: 700; }
+    .tq-sira { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tq-sira input { flex: 1 1 220px; min-width: 0; min-height: 54px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; }
+    .tq-sira input:focus { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .tq-abune .eco-btn.orange { background: var(--orange); color: var(--ink); cursor: pointer; }
+    .tq-raz { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; line-height: 1.45; }
+    .tq-raz input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--ink); }
+    .tq-raz a { color: inherit; text-decoration: underline; }
+    .tq-gizli { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .tq-mesaj { min-height: 1.5em; margin-top: 12px !important; font-weight: 700; }
+    .tq-mesaj.ok { color: #1d6b2f; } .tq-mesaj.xeta { color: #9b1c1c; }
+    @media (max-width: 760px) { .tq-in { grid-template-columns: 1fr; } .tq-abune { padding: 48px 0; } }
+  </style>
 </head>
 <body class="xs">
   <!-- Google Tag Manager (noscript) -->
@@ -213,6 +232,26 @@
       </div>
     </section>
 
+    <section class="tq-abune" id="abune" aria-labelledby="tq-abune-bas">
+      <div class="content-shell tq-in">
+        <div>
+          <h2 id="tq-abune-bas">Ayın tarixləri <em>emailinə gəlsin.</em></h2>
+          <p>Hər ayın 25-də növbəti ayın vacib tarixlərini və 3 hazır post ideyasını göndəririk. Ayda bir məktub, spam yox. Təqvim yuxarıda pulsuz qalır, abunə olmaq məcburi deyil.</p>
+        </div>
+        <form id="tq-form" action="https://bdfc348b.sibforms.com/serve/MUIFAHtlkBAs8wr4ItqxWaVsZ5epVBAanho5M5NUSTmFLg-ee2S5le0ovEpLwyQ6fbAi4-twyr07hgCsv0IStvaz2dp2bLrUooPnFLd1tsGR6o4ikF-c42ZtB9dtSHV93qRxLzSA2ViJb3Mt9oNr3hYMmJ0heaGkvCwQ8KJbXtsGsyhYvrRn6usCwjX8-CqXSUd9r90UP2qWXwVkSg==" method="post" novalidate>
+          <label for="tq-email">E-poçt ünvanın</label>
+          <div class="tq-sira">
+            <input id="tq-email" name="EMAIL" type="email" autocomplete="email" placeholder="ad@sirket.az" required />
+            <button class="eco-btn orange" type="submit">Abunə ol</button>
+          </div>
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="tq-gizli" />
+          <input type="hidden" name="locale" value="en" /><input type="hidden" name="html_type" value="simple" />
+          <label class="tq-raz"><input type="checkbox" id="tq-raz" required /> <span>Ayda bir məktub almağa razıyam. E-poçt ünvanım RİMA adından Brevo-da saxlanılır, hər məktubdakı linklə abunəlikdən çıxa bilərəm. <a href="mexfilik-siyaseti">Məxfilik siyasəti</a></span></label>
+          <p class="tq-mesaj" id="tq-mesaj" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="xs-faq">
       <div class="content-shell xs-iki">
         <h2>Tez-tez verilən suallar</h2>
@@ -261,6 +300,26 @@
     const li = document.createElement('li'), q = document.createElement('b'), n = document.createElement('span');
     q.textContent = x.g + ' ' + x.a; n.textContent = x.ad; li.append(q, n); return li;
   }));
+})();
+</script>
+<script>
+(() => {
+  const f = document.getElementById('tq-form'); if (!f) return;
+  const m = document.getElementById('tq-mesaj'), e = document.getElementById('tq-email'), r = document.getElementById('tq-raz'), b = f.querySelector('button');
+  const yaz = (t, k) => { m.textContent = t; m.className = 'tq-mesaj ' + k; };
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())) { yaz('E-poçt ünvanını düzgün yaz.', 'xeta'); e.focus(); return; }
+    if (!r.checked) { yaz('Davam etmək üçün razılıq qutusunu işarələ.', 'xeta'); r.focus(); return; }
+    b.disabled = true; yaz('Göndərilir...', '');
+    try {
+      await fetch(f.action, { method: 'POST', mode: 'no-cors', body: new FormData(f) });
+      yaz('Hazırdır. İlk məktub ayın 25-də gələcək. Spam qovluğunu da yoxla.', 'ok');
+      (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', lead_type: 'smm_teqvimi' });
+      f.reset();
+    } catch (x) { yaz('Göndərilmədi. Bir az sonra yenidən yoxla və ya WhatsApp-a yaz.', 'xeta'); }
+    b.disabled = false;
+  });
 })();
 </script>
 </body>
