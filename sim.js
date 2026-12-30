@@ -24,7 +24,6 @@
 
   // ---------- hərəkəti dayandır. Seçim bütün səhifələrdə yadda qalır ----------
   const hd = H('[data-hereket]'), hdg = () => { const a = kok.classList.contains('hr'); hd.forEach((b) => { b.setAttribute('aria-pressed', String(!a)); b.textContent = a ? 'Hərəkəti dayandır' : 'Hərəkəti aç'; }); };
-  if (yad('rima-motion') === null && matchMedia('(prefers-reduced-motion: reduce)').matches) kok.classList.remove('hr');
   hd.forEach((b) => b.addEventListener('click', () => { const a = !kok.classList.contains('hr'); kok.classList.toggle('hr', a); yad('rima-motion', a ? 'on' : 'off'); dispatchEvent(new Event('rima-hereket')); hdg(); })); hdg();
 
   // ---------- nav.js və sehife.js-in 2D ipləri açıq fonda çəkilsin ----------
@@ -38,5 +37,5 @@
 
   // ---------- 3D ip səhifə açılandan sonra yüklənir ----------
   window.RIMA_SIM = { ses, surt, sehife: location.pathname.split('/').pop().replace(/\.html$/, '') };
-  if (S('.sm-giris') || S('main[data-hub] > .xs-hero, main[data-hub] > .bas')) { const s = D.createElement('script'); s.src = baza + 'sim3d.js?v=1'; s.async = true; s.onerror = () => kok.classList.add('sm-2d'); D.body.append(s); }
+  if (S('.sm-giris') || S('main[data-hub] > .xs-hero, main[data-hub] > .bas')) { const s = D.createElement('script'); s.src = baza + 'sim3d.js?v=2'; s.async = true; s.onerror = () => kok.classList.add('sm-2d'); D.body.append(s); }
 })();
