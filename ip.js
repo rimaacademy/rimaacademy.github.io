@@ -142,7 +142,8 @@ void main(){if(U.x>G)discard;
     if (hazir || x2) {
       if (dogum === null) dogum = now; const p = get ? Math.min(1, (now - dogum) / 1900) : 1, bo = 1 - (1 - p) ** 3, ac = Math.min(1, Math.max(0, scrollY / H)) * (get ? 1 : 0);
       if (x2) TEL = dar ? 150 : 240; else tor(dar ? 190 : 300, dar ? 8 : 12);
-      const uz = [], yollar = []; for (let i = 0; i < IPS; i++) { yol(i, saat, ac); if (x2) { yollar[i] = X.slice(0, TEL); uz[i] = yollar[i].reduce((s, p, j, l) => (j ? s + Math.hypot(p[0] - l[j - 1][0], p[1] - l[j - 1][1]) : 0), 0); } else uz[i] = boru(i, rad * (.86 + aktiv[i] * .2)); }
+      const uz = [], yollar = []; for (let i = 0; i < IPS; i++) { yol(i, saat, ac); window.RIMA_QIS?.ip(i, X, TEL, W, H); if (x2) { yollar[i] = X.slice(0, TEL); uz[i] = yollar[i].reduce((s, p, j, l) => (j ? s + Math.hypot(p[0] - l[j - 1][0], p[1] - l[j - 1][1]) : 0), 0); } else uz[i] = boru(i, rad * (.86 + aktiv[i] * .2)); }
+      window.RIMA_QIS?.kadr(W, H, rad, bo, saat, get, isiq);   // yeni-il.js, mövsüm bitəndə yoxdur
       if (x2) { cek2(yollar, uz, bo); davam(sakit, now); return; }
       gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf);
       gl.uniform2f(L.V, W, H); gl.uniform1f(L.T, saat); gl.uniform1f(L.M, get ? 1 : 0);
