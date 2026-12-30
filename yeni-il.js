@@ -4,8 +4,8 @@
   const ILK = Date.parse('2026-12-20T00:00:00+04:00'), YENI = Date.parse('2027-01-01T00:00:00+04:00'), SON = Date.parse('2027-01-11T00:00:00+04:00');
   if (Date.now() < ILK || Date.now() >= SON) return;
   const D = document, kok = D.documentElement, ip = D.querySelector('.ip'), nv = D.querySelector('.nv'), h1 = D.querySelector('main h1, h1');
-  const az = matchMedia('(prefers-reduced-motion: reduce)'), dar = matchMedia('(max-width: 900px)');
-  const canli = () => kok.classList.contains('hr') && !az.matches;
+  const dar = matchMedia('(max-width: 900px)');
+  const canli = () => kok.classList.contains('hr');   // saytın ümumi qaydası (nav.js), ziyarətçi düymə ilə dayandırır
   const REN = ['#ff6500', '#8f80ee', '#f19ab0', '#c7ef1e'], AG = '#fffdf7', T = Math.PI * 2, A = 3;   // A qar sütununun eni
   const yad = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
 
@@ -107,7 +107,7 @@
     indeks();
     let e = h1, f = [21, 21, 21]; while (e) { const v = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); if (v && v[3] !== '0') { f = v; break; } e = e.parentElement; }
     reng = f[0] * .3 + f[1] * .6 + f[2] * .1 > 205 ? '#b3a8ea' : AG;   // açıq fonda ağ qar görünmür
-    hazir = true; oyat();
+    hazir = true; oyat(); if (!canli()) [400, 2000].forEach((t) => setTimeout(oyat, t));   // tək kadr bəzi brauzerlərdə itir
   }
 
   // ---------- qar dənələri. İriləri RİMA düyünüdür: altı ilgək, bir xətt ----------
