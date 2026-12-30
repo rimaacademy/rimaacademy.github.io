@@ -1,7 +1,7 @@
 // RİMA Mentor, saytın sağ aşağısında avtomatik köməkçi. Cavablar mentor-baza.js faylındadır.
 (() => {
   'use strict';
-  const V = '3';
+  const V = '4';
   const API = 'https://script.google.com/macros/s/AKfycbx33n8GnSn9kqGj_q3UJgSkDjUEXT3VLeroWEzPTrhH2WUV4047LJ5mR2MgN0mvJME9/exec';
   const EHTIYAT = 'https://formspree.io/f/meeyeoog';
   const KOK = document.currentScript.src;
@@ -284,13 +284,17 @@
   // ---------- avtomatik salam, vərəqdə bir dəfə ----------
   let teaser;
   const teaserSil = () => { if (teaser) { teaser.remove(); teaser = null; } };
-  if (!h.bax) setTimeout(function goster() {
+  // Telefonda menyuda onsuz da Mentor var. Orada salam bir dəfə, ilk ekran keçiləndən sonra çıxır və özü bağlanır ki, hub seçiminin üstünü örtməsin.
+  const telefon = matchMedia('(max-width: 900px)').matches, GORDU = 'rima-mentor-salam';
+  let gordu = false; try { gordu = localStorage.getItem(GORDU) === '1'; } catch { /* boş */ }
+  if (!h.bax && !(telefon && gordu)) setTimeout(function goster() {
     if (h.bax || kok.classList.contains('rm-aciq')) return;
-    if (yer() || document.hidden || document.body.classList.contains('menu-open') || document.querySelector('.audit-modal:not([hidden])')) { setTimeout(goster, 4000); return; }
+    if (yer() || document.hidden || (telefon && scrollY < innerHeight) || document.querySelector('.nv-b.acik') || document.body.classList.contains('menu-open') || document.querySelector('.audit-modal:not([hidden])')) { setTimeout(goster, 4000); return; }
     h.bax = 1; saxla();
     teaser = el('div', 'rm-t'); const a = el('button', '', 'Salam! Sualın var? Mentor buradadır.'), x = el('button', 'rm-tx', '×');
     a.type = x.type = 'button'; x.setAttribute('aria-label', 'Salamı bağla');
     a.addEventListener('click', () => ac(true)); x.addEventListener('click', teaserSil);
     teaser.append(a, x); kok.append(teaser);
-  }, 9000);
+    if (telefon) { setTimeout(teaserSil, 7000); try { localStorage.setItem(GORDU, '1'); } catch { /* boş */ } }
+  }, telefon ? 25000 : 9000);
 })();

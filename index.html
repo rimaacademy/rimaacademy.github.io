@@ -2,7 +2,9 @@
 <html lang="az">
 <head>
   <meta charset="utf-8" />
-  <script>(function(){var k={packages:'paketler','rima-platform':'platforma',media:'platforma',academy:'akademiya-proqramlari',pricing:'akademiya-proqramlari#pricing','full-academy-syllabus':'akademiya-proqramlari#full-academy-syllabus','business-growth-syllabus':'akademiya-proqramlari#business-growth-syllabus',faq:'suallar'},f=function(){var y=k[location.hash.slice(1)];if(y){var p=y.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}};f();addEventListener('hashchange',f)})();</script>
+  <script>(function(){var k={packages:'paketler','rima-platform':'platforma',media:'platforma',academy:'akademiya-proqramlari',pricing:'akademiya-proqramlari#pricing','full-academy-syllabus':'akademiya-proqramlari#full-academy-syllabus','business-growth-syllabus':'akademiya-proqramlari#business-growth-syllabus',faq:'suallar'},f=function(){var y=k[location.hash.slice(1)];if(y){var p=y.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}};f();addEventListener('hashchange',f)})();
+  // Linklə birbaşa bölməyə gələndə (#contact) səhifə baş hissədən sürüşmür, dərhal həmin yerdə açılır
+  (function(){var r=document.documentElement,t=0,q=function(){t=1};if(location.hash.length<2)return;r.style.scrollBehavior='auto';['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,q,{once:true,passive:true})});addEventListener('load',function(){var e=document.getElementById(location.hash.slice(1));if(e&&!t)e.scrollIntoView();setTimeout(function(){r.style.scrollBehavior=''},100)})})();</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -407,11 +409,11 @@
   </footer>
 
   <script src="config.js"></script>
-  <script src="script.js?v=5"></script>
-  <script src="nav.js?v=2" defer></script><script src="mentor.js?v=3" defer></script>
+  <script src="script.js?v=6"></script>
+  <script src="nav.js?v=2" defer></script><script src="mentor.js?v=4" defer></script>
   <script src="ip.js?v=2" defer></script>
   <script src="eco.js?v=7"></script>
   <script src="ana.js?v=2" defer></script>
-  <script src="audit.js?v=3"></script>
+  <script src="audit.js?v=4"></script>
 </body>
 </html>
