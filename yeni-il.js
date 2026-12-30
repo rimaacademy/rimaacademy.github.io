@@ -53,11 +53,14 @@
     }
     return l;
   }
-  function cekQar(c, l) {
+  function cekQar(c, l) {   // sütunlarla çəkilir, bəzi videokartlar mürəkkəb canvas yolunu göstərmir
+    const A3 = A / 3;
     for (const q of l) {
-      const n = q.H.length, f = (j) => (q.P[j] ? Math.min(1, q.H[j] / q.P[j]) : 0), X = (j) => q.x + j * A;
-      const yol = (qat) => { c.beginPath(); c.moveTo(X(0), q.y[0]); for (let j = 0; j < n; j++) c.lineTo(X(j), q.y[j] - q.H[j]); for (let j = n - 1; j >= 0; j--) c.lineTo(X(j), q.y[j] + q.S[j] * f(j) * qat - (1 - qat) * q.H[j] * .55); c.closePath(); c.fill(); };
-      c.fillStyle = '#b3a8ea'; yol(1); c.fillStyle = AG; yol(.42);
+      const n = q.H.length, alt = (j) => q.y[j] + q.S[j] * (q.P[j] ? Math.min(1, q.H[j] / q.P[j]) : 0), ag = (j) => q.y[j] + (alt(j) - q.y[j]) * .42 - q.H[j] * .32;
+      for (const kolge of [1, 0]) {
+        c.fillStyle = kolge ? '#b3a8ea' : AG;
+        for (let j = 0; j < n - 1; j++) { const u = q.y[j] - q.H[j], u1 = q.y[j + 1] - q.H[j + 1], b = kolge ? alt(j) : ag(j), b1 = kolge ? alt(j + 1) : ag(j + 1); if (b - u < .3 && b1 - u1 < .3) continue; for (let k = 0; k < 3; k++) { const f = (k + .5) / 3, y = u + (u1 - u) * f; c.fillRect(q.x + j * A + k * A3, y, A3 + .5, Math.max(0, b + (b1 - b) * f - y)); } }
+      }
     }
   }
   const kovl = (l, dt) => { let ferq = 0; for (const q of l) for (let j = 0; j < q.H.length; j++) { const d = q.P[j] - q.H[j]; q.H[j] += d * Math.min(1, dt * (d > 0 ? .16 : .5)); if (Math.abs(d) > .25) ferq = 1; } return ferq; };
@@ -113,6 +116,7 @@
   // ---------- qar dənələri. İriləri RİMA düyünüdür: altı ilgək, bir xətt ----------
   const den = [], toz = [], ates = []; let kulek = 0, oynayir = 0;
   const DUY = new Path2D(); for (let i = 0; i <= 120; i++) { const t = i / 120 * T, x = .6 * Math.cos(t) + .4 * Math.cos(5 * t), y = .6 * Math.sin(t) - .4 * Math.sin(5 * t); if (i) DUY.lineTo(x, y); else DUY.moveTo(x, y); }
+  const duyun = {}; function duyunSek(g) { if (duyun[g]) return duyun[g]; const k = D.createElement('canvas'), x = k.getContext('2d', { willReadFrequently: true }); k.width = k.height = 72; x.translate(36, 36); x.scale(30, 30); x.lineWidth = .17; x.strokeStyle = g; x.stroke(DUY); return (duyun[g] = k); }
   const yeni = (ilk) => { const z = Math.random(), d = Math.random() < .13; return { x: Math.random() * W * 1.1 - W * .05, y: ilk ? -Math.random() * H * .9 : -20, r: d ? 7 + z * 8 : 1.1 + z * 2.6, v: 30 + z * 48, f: Math.random() * T, d, a: Math.random() * T, w: (Math.random() - .5) * 1.4, qon: Math.random() < .55 }; };
   const tozla = (x, y) => { if (toz.length < 160) toz.push({ x, y, vx: (Math.random() - .5) * 90 + kulek * 30, vy: -Math.random() * 70, r: 1 + Math.random() * 2.2, o: 1 }); };
   function bayram() {   // gecə 00:00
@@ -129,7 +133,7 @@
       if (!oynayir) { oynayir = 1; for (let i = 0; i < N; i++) den.push(yeni(true)); }
       const artir = ip || kecen < 24; if (artir && den.length < N) den.push(yeni());
       const nb = nv && !dar.matches ? nv.getBoundingClientRect() : null, cb = cv.getBoundingClientRect();
-      c.fillStyle = c.strokeStyle = reng;
+      c.fillStyle = reng;
       for (let i = den.length - 1; i >= 0; i--) {
         const s = den[i], y = s.y; s.f += dt * 1.3; s.a += s.w * dt; s.y += s.v * dt; s.x += (Math.sin(s.f) * 14 + kulek * (20 + s.r * 9)) * dt; let bit = s.y > H + 20;
         if (s.qon && !bit) {
@@ -138,7 +142,7 @@
         }
         if (bit) { if (artir) den[i] = yeni(); else den.splice(i, 1); continue; }
         if (s.x < -40) s.x = W + 30; else if (s.x > W + 40) s.x = -30;
-        if (s.d) { c.save(); c.globalAlpha = .9; c.translate(s.x, s.y); c.rotate(s.a); c.scale(s.r, s.r); c.lineWidth = .17; c.stroke(DUY); c.restore(); }
+        if (s.d) { c.save(); c.globalAlpha = .9; c.translate(s.x, s.y); c.rotate(s.a); c.drawImage(duyunSek(reng), -s.r * 1.2, -s.r * 1.2, s.r * 2.4, s.r * 2.4); c.restore(); }
         else { c.globalAlpha = .45 + s.r * .14; c.beginPath(); c.arc(s.x, s.y, s.r, 0, T); c.fill(); }
       }
       c.globalAlpha = 1;
@@ -146,7 +150,7 @@
     const d1 = can && kovl(sehne, dt), d2 = can && kovl(menyu, dt); cekQar(c, sehne);
     if (d2 || menyuDeyis || !can) { m.clearRect(0, 0, 4000, 60); cekQar(m, menyu); menyuDeyis = !!d2; }
     c.fillStyle = reng; for (let i = toz.length - 1; i >= 0; i--) { const t = toz[i]; t.vy += 260 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.o -= dt * 1.3; if (t.o <= 0) { toz.splice(i, 1); continue; } c.globalAlpha = t.o; c.beginPath(); c.arc(t.x, t.y, t.r, 0, T); c.fill(); }
-    c.lineCap = 'round'; c.lineWidth = 3.4; for (let i = ates.length - 1; i >= 0; i--) { const t = ates[i]; t.iz.unshift([t.x, t.y]); if (t.iz.length > 9) t.iz.pop(); t.vx *= 1 - dt * 1.5; t.vy = t.vy * (1 - dt * 1.5) + 110 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.o -= dt * .62; if (t.o <= 0) { ates.splice(i, 1); continue; } c.globalAlpha = Math.min(1, t.o * 1.6); c.strokeStyle = t.g; c.beginPath(); c.moveTo(t.x, t.y); for (const p of t.iz) c.lineTo(p[0], p[1]); c.stroke(); }
+    c.lineCap = 'round'; c.lineWidth = 3.4; for (let i = ates.length - 1; i >= 0; i--) { const t = ates[i]; t.iz.unshift([t.x, t.y]); if (t.iz.length > 9) t.iz.pop(); t.vx *= 1 - dt * 1.5; t.vy = t.vy * (1 - dt * 1.5) + 110 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.o -= dt * .62; if (t.o <= 0) { ates.splice(i, 1); continue; } c.globalAlpha = Math.min(1, t.o * 1.6); c.strokeStyle = t.g; c.beginPath(); c.moveTo(t.x, t.y); c.lineTo(...t.iz[t.iz.length - 1]); c.stroke(); }
     c.globalAlpha = 1;
     if (can && !D.hidden && ((gor && (den.length || d1 || toz.length || ates.length)) || d2)) oyat();
     else if (now < surus) oyat();
