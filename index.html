@@ -2,6 +2,7 @@
 <html lang="az">
 <head>
   <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("sm-js")</script>
   <script>(function(){var k={packages:'paketler','rima-platform':'platforma',media:'platforma',academy:'akademiya-proqramlari',pricing:'akademiya-proqramlari#pricing','full-academy-syllabus':'akademiya-proqramlari#full-academy-syllabus','business-growth-syllabus':'akademiya-proqramlari#business-growth-syllabus',faq:'suallar'},f=function(){var y=k[location.hash.slice(1)];if(y){var p=y.split('#');location.replace(p[0]+location.search+(p[1]?'#'+p[1]:''))}};f();addEventListener('hashchange',f)})();</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -12,7 +13,7 @@
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Bakıda marketinq agentliyi və akademiyası. SMM, Google və Instagram reklamı, strategiya, CRM və AI. Portfolio ilə bitən marketinq kursu. İlkin audit pulsuzdur." />
-  <meta name="theme-color" content="#161616" />
+  <meta name="theme-color" content="#f3f0e7" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://rima.az/" />
   <meta property="og:type" content="website" />
@@ -56,9 +57,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" />
   <link rel="stylesheet" href="rima.css?v=2" />
-<link rel="stylesheet" href="ip.css?v=2" />
 <link rel="stylesheet" href="nav.css?v=3" />
 <link rel="stylesheet" href="ana.css?v=2" />
+  <link rel="stylesheet" href="sim.css?v=1" />
 </head>
 <body id="top">
   <!-- Google Tag Manager (noscript) -->
@@ -68,7 +69,7 @@
   <div class="page-noise" aria-hidden="true"></div>
 
   <header class="nv">
-    <a class="nv-loqo" href="#top" aria-label="RİMA ana səhifə"><img src="assets/brend/rima-loqo-aciq-yazi.svg" alt="" width="118" height="40" /></a>
+    <a class="nv-loqo" href="#top" aria-label="RİMA ana səhifə"><img src="assets/brend/rima-loqo-tund-yazi.svg" alt="" width="118" height="40" /></a>
     <nav class="nv-m" aria-label="Əsas menyu">
       <ul>
         <li class="nv-b" data-hub="biznes">
@@ -118,48 +119,35 @@
         <li class="nv-tek nv-mentor"><button class="nv-d" type="button" data-mentor><img src="assets/mentor/bas.webp" alt="" width="30" height="30" /><span>Mentor</span></button></li>
       </ul>
     </nav>
-    <a class="nv-gir" href="daxil-ol">Daxil ol</a><a class="nv-cta" href="#contact" data-lead="service" data-audit>Pulsuz audit<i aria-hidden="true">↗</i></a>
+    <button class="nv-ses" type="button" data-ses aria-pressed="false" aria-label="Səsi aç"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Səs</span></button><a class="nv-gir" href="daxil-ol">Daxil ol</a><a class="nv-cta" href="#contact" data-lead="service" data-audit>Pulsuz audit<i aria-hidden="true">↗</i></a>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="ip" aria-labelledby="hero-title" data-hub="biznes">
-      <canvas class="ip-c" aria-hidden="true"></canvas>
-      <div class="ip-bas">
-        <h1 id="hero-title"><span>Biznesini</span> <span><i>böyüdən</i></span> <span>ekosistem.</span></h1>
-        <p>Diaqnozla başlayırıq, nəticəni rəqəmlə ölçürük.</p>
+    <!-- GİRİŞ: düyün açılır, dörd sim qalır -->
+    <section class="sm-giris" aria-labelledby="hero-title">
+      <span class="sm-anc" id="edu"></span><span class="sm-anc" id="partner"></span><span class="sm-anc" id="gaming"></span>
+      <div class="sm-sehne">
+        <div class="sm-p sm-p1">
+          <h1 id="hero-title">SATIŞ <em>düyünə düşüb?</em></h1>
+          <div class="sm-m"><p class="sm-kim">Bakıda marketinq agentliyi və akademiyası.</p><p>Reklam var, nəticə yoxdur? Sürüşdür, açaq.</p></div>
+        </div>
+        <div class="sm-p sm-p2 sm-ust"><h2>BİZ <em>açırıq.</em></h2><p>Əvvəl diaqnoz, sonra büdcə. Nəticəni rəqəmlə ölçürük.</p></div>
+        <div class="sm-p sm-p3 sm-ust">
+          <h2>DÖRD SİM, <em>hansı sənindir?</em></h2>
+          <a class="sm-sim" data-hub="biznes" style="--y:42%;--r:#ff6500" href="#services"><strong>Biznesim var</strong><span>strategiya, kontent, reklam</span></a>
+          <a class="sm-sim" data-hub="edu" style="--y:58%;--r:#5845c7" href="akademiya-proqramlari"><strong>Təlim axtarıram</strong><span>onlayn və canlı dərslər</span></a>
+          <a class="sm-sim" data-hub="partner" style="--y:74%;--r:#f19ab0" href="platforma"><strong>Partnyor olmaq istəyirəm</strong><span>reklam yeri və influenser</span></a>
+          <a class="sm-sim" data-hub="gaming" style="--y:90%;--r:#b9e010" href="gaming/"><strong>Oyunçuyam</strong><span>arena və turnirlər</span></a>
+        </div>
+        <button class="sm-hb" type="button" data-hereket>Hərəkəti dayandır</button>
       </div>
-      <div class="ip-dg" aria-hidden="true"></div>
-      <button class="ip-dur" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="dur" d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/><path class="get" d="M4 2l10 6-10 6z"/></svg><span>Hərəkəti dayandır</span></button>
-      <ul class="ip-q" aria-label="Sənə hansı hub lazımdır?">
-        <li class="ip-k acik" data-hub="biznes">
-          <button type="button" aria-expanded="true" aria-controls="ip-biznes"><span>Biznesim var</span><i aria-hidden="true"></i></button>
-          <div class="ip-ic" id="ip-biznes"><div><p>Strategiya, kontent, reklam və ölçmə. Plan təxminlə yox, diaqnozla qurulur.</p><p class="ip-a"><a class="ip-cta" href="#contact" data-lead="service" data-audit>Pulsuz ilkin audit<i aria-hidden="true">→</i></a><a class="ip-l" href="#services">Xidmətlərə bax</a></p></div></div>
-          <img src="assets/hub/rima-biznes-hub-aciq-yazi.svg" data-tund="assets/hub/rima-biznes-hub-tund-yazi.svg" alt="RİMA Biznes Hub" width="200" height="42" />
-        </li>
-        <li class="ip-k" data-hub="edu">
-          <button type="button" aria-expanded="false" aria-controls="ip-edu"><span>Təlim axtarıram</span><i aria-hidden="true"></i></button>
-          <div class="ip-ic" id="ip-edu" inert><div><p>Öyrənən, universitet və şirkət üçün. Onlayn dərslər, real layihə ilə təlim, sonda hazır portfolio.</p><p class="ip-a"><a class="ip-cta" href="https://edu.rima.az/" target="_blank" rel="noopener">Modul 01-i pulsuz başla<i aria-hidden="true">↗</i></a><a class="ip-l" href="akademiya-proqramlari">Canlı proqramlar</a></p></div></div>
-          <img src="assets/hub/rima-edu-hub-aciq-yazi.svg" data-tund="assets/hub/rima-edu-hub-aciq-yazi.svg" alt="RİMA Edu Hub" width="200" height="42" />
-        </li>
-        <li class="ip-k" data-hub="partner">
-          <button type="button" aria-expanded="false" aria-controls="ip-partner"><span>Partnyor olmaq istəyirəm</span><i aria-hidden="true"></i></button>
-          <div class="ip-ic" id="ip-partner" inert><div><p>Bilbord, radio, TV və influenser. Reklam verəni reklam yeri ilə bir platformada görüşdürürük.</p><p class="ip-a"><a class="ip-cta" href="platforma">Platforma ilə tanış ol<i aria-hidden="true">→</i></a><a class="ip-l" href="https://partner.rima.az/reklam-yerlesdir" target="_blank" rel="noopener">Reklam yerləşdir</a></p></div></div>
-          <img src="assets/hub/rima-partner-hub-aciq-yazi.svg" data-tund="assets/hub/rima-partner-hub-tund-yazi.svg" alt="RİMA Partner Hub" width="200" height="42" />
-        </li>
-        <li class="ip-k" data-hub="gaming">
-          <button type="button" aria-expanded="false" aria-controls="ip-gaming"><span>Oyunçuyam</span><i aria-hidden="true"></i></button>
-          <div class="ip-ic" id="ip-gaming" inert><div><p>Oyunçuları bir yerə yığırıq. Komanda tap, ilk turnirin siyahısına pulsuz yazıl.</p><p class="ip-a"><a class="ip-cta" href="gaming/">Arenaya gir<i aria-hidden="true">→</i></a><a class="ip-l" href="gaming/#biznes">Klublar üçün</a></p></div></div>
-          <img src="assets/hub/rima-gaming-hub-aciq-yazi.svg" data-tund="assets/hub/rima-gaming-hub-aciq-yazi.svg" alt="RİMA Gaming Hub" width="200" height="42" />
-        </li>
-      </ul>
     </section>
 
     <!-- BİZNES HUB -->
     <section class="an bz" id="services" aria-labelledby="services-title">
       <span id="navigator"></span><span id="ecosystem"></span>
       <div class="ic">
-        <img class="an-loqo" src="assets/hub/rima-biznes-hub-aciq-yazi.svg" alt="RİMA Biznes Hub" width="330" height="64" loading="lazy" />
+        <img class="an-loqo" src="assets/hub/rima-biznes-hub-tund-yazi.svg" alt="RİMA Biznes Hub" width="330" height="64" loading="lazy" />
         <div class="bz-bas"><h2 class="b2" id="services-title">Strategiyadan <em>nəticəyə.</em></h2><p>Altı istiqamət, bir plan, bir hesabat. Dayanacağı seç, qiyməti dərhal gör.</p></div>
         <div class="bz-yol"><canvas class="an-ip" aria-hidden="true"></canvas><div class="bz-d" role="tablist" aria-label="Xidmət qrupları"><button type="button" role="tab" id="bz-t0" data-yol="strategiya" aria-selected="true" aria-controls="bz-p0"><i aria-hidden="true"></i><span>Strategiya</span></button><button type="button" role="tab" id="bz-t1" data-yol="kontent" aria-selected="false" aria-controls="bz-p1" tabindex="-1"><i aria-hidden="true"></i><span>Kontent</span></button><button type="button" role="tab" id="bz-t2" data-yol="reklam" aria-selected="false" aria-controls="bz-p2" tabindex="-1"><i aria-hidden="true"></i><span>Reklam</span></button><button type="button" role="tab" id="bz-t3" data-yol="olcme" aria-selected="false" aria-controls="bz-p3" tabindex="-1"><i aria-hidden="true"></i><span>Ölçmə və satış</span></button></div></div>
         <div class="bz-p">
@@ -169,61 +157,6 @@
           <div class="bz-k" id="bz-p3" role="tabpanel" aria-labelledby="bz-t3" hidden><div><h3>Hər manatın izi görünür.</h3><p>Müraciət haradan gəldi, kim cavab verdi, satış oldumu? Hamısı bir ekranda, təkrar işi isə sistem görür.</p></div><i class="fq" data-s="turqay" aria-hidden="true"></i><ul class="bz-q"><li><a href="ga4-qurulmasi"><strong>GA4 və ölçmə</strong><small>GA4, GTM və dashboard</small><b>200 AZN-dən</b><i aria-hidden="true">→</i></a></li><li><a href="crm-sistemi"><strong>CRM sistemi</strong><small>Müraciət itmir, müştəri təkrar qayıdır</small><b>750 AZN-dən</b><i aria-hidden="true">→</i></a></li><li><a href="ai-avtomatlasdirma"><strong>AI və avtomatlaşdırma</strong><small>Təkrar işi sistem görür, komanda qərar verir</small><b>500 AZN-dən</b><i aria-hidden="true">→</i></a></li></ul></div>
         </div>
         <div class="bz-son"><p>Hamısı birlikdə 360° Growth paketidir, ayda 1250 AZN-dən.</p><div><a class="duy ag" href="paketler">Paketlərə bax<i aria-hidden="true">→</i></a><a class="xet" href="qiymetler">Qiymət cədvəli</a><a class="xet" href="suallar">Suallar</a></div></div>
-      </div>
-    </section>
-
-    <!-- EDU HUB -->
-    <section class="an ed" id="edu" aria-labelledby="edu-title">
-      <div class="ic">
-        <img class="an-loqo" src="assets/hub/rima-edu-hub-tund-yazi.svg" alt="RİMA EDU HUB" width="290" height="64" loading="lazy" />
-        <h2 class="b2" id="edu-title">Bilikdən real <em>bacarığa.</em></h2>
-        <div class="ed-g">
-          <div>
-            <h3>Onlayn, öz sürətinlə</h3><p>Oyun kimi dərslər və tapşırıqlar. Özün üçün də, komandan üçün də. Bir sual, indi yoxla.</p>
-            <div class="ed-s">
-              <p class="su" style="margin:0" id="ed-su">Reklam 1000 dəfə göstərilib, 40 nəfər klik edib. CTR neçədir?</p>
-              <div class="ed-v" role="group" aria-labelledby="ed-su"><button type="button" data-d="0" data-c="Yaxındır. Klik sayını göstərilmə sayına böl, sonra yüzə vur.">0,4%</button><button type="button" data-d="1" data-c="Düzdür. 40 böl 1000, vur 100. İndi reklamların hansının daha maraqlı olduğunu müqayisə edə bilərsən.">4%</button><button type="button" data-d="0" data-c="40 klik sayıdır, faiz deyil. Onu göstərilmə sayına böl.">40%</button></div>
-              <p class="ed-c" role="status">CTR reklamı görənlərin neçə faizinin klik etdiyini göstərir.</p>
-              <a class="duy" href="https://edu.rima.az/" target="_blank" rel="noopener">EDU HUB-da davam et<i aria-hidden="true">↗</i></a>
-            </div>
-          </div>
-          <a class="ed-et" href="https://edu.rima.az/" target="_blank" rel="noopener" draggable="false"><b>Modul 01</b><span>pulsuzdur ↗</span></a>
-          <div class="ed-ip"><canvas aria-hidden="true"></canvas></div>
-          <div>
-            <h3>Canlı, qrupla</h3><p>Real layihə üzərində dərs və mentor rəyi. Sonda əlində hazır portfolio qalır.</p>
-            <ul class="ed-pr">
-              <li><button type="button" aria-expanded="false"><strong>Starter</strong><b>390 AZN</b><span class="ed-m" style="--n:16" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="ed-ic"><div><p>8 həftə, 16 dərs, 4 portfolio işi. Araşdırma, auditoriya, mövqeləndirmə və marketinq planı.</p><a class="duy ag choose-course" href="#contact" data-course="Marketinq strategiyası — 390 AZN">Bu proqramı seç<i aria-hidden="true">→</i></a></div></div></li>
-              <li class="acik"><button type="button" aria-expanded="true"><strong>Digital</strong><b>690 AZN</b><span class="ed-m" style="--n:24" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="ed-ic"><div><p>12 həftə, 24 dərs, 6 portfolio işi. Brend, müştəri təcrübəsi, satış və rəqəmsal marketinq.</p><a class="duy ag choose-course" href="#contact" data-course="Marketing Management &amp; Growth — 690 AZN">Bu proqramı seç<i aria-hidden="true">→</i></a></div></div></li>
-              <li><button type="button" aria-expanded="false"><strong>Full Academy</strong><b>990 AZN</b><span class="ed-m" style="--n:34" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="ed-ic"><div><p>4 ay, 34 dərs, 8+ portfolio işi. Strategiyadan analitikaya qədər, real biznes layihəsi ilə.</p><a class="duy ag choose-course" href="#contact" data-course="RİMA Full Academy — 990 AZN">Bu proqramı seç<i aria-hidden="true">→</i></a></div></div></li>
-            </ul>
-          </div>
-        </div>
-        <p class="ed-son"><a class="xet" href="akademiya-proqramlari">Bütün proqramlar və sillabus</a><a class="xet" href="marketinq-kursu">Marketinq kursu haqqında</a><a class="xet" href="smm-teqvimi">Pulsuz SMM təqvimi 2027</a></p>
-      </div>
-    </section>
-
-    <!-- PARTNER HUB -->
-    <section class="an pt" id="partner" data-uz="on" aria-labelledby="partner-title">
-      <div class="ic pt-g">
-        <div>
-          <img class="an-loqo" src="assets/hub/rima-partner-hub-qara-yazi.svg" alt="RİMA Partner Hub" width="360" height="64" loading="lazy" />
-          <h2 class="b2" id="partner-title">İki tərəf, <em>bir lövhə.</em></h2>
-          <div class="pt-sec" role="group" aria-label="Sən hansı tərəfsən?"><button type="button" aria-pressed="true">Reklam yeri axtarıram</button><button type="button" aria-pressed="false">Reklam yerim var</button></div>
-          <div class="pt-m">
-            <div><label for="pt-ad">Brendinin adını yaz, lövhədə gör<input id="pt-ad" type="text" maxlength="22" autocomplete="off" placeholder="Brendin" /></label><p>Bilbord, radio, TV, rəqəmsal və influenser. Bir müraciət göndər, uyğun kanalı və partnyoru biz tapaq.</p><p><a class="duy" href="https://partner.rima.az/reklam-yerlesdir" target="_blank" rel="noopener">Reklam yerləşdir<i aria-hidden="true">↗</i></a><a class="xet" href="https://partner.rima.az/influencers" target="_blank" rel="noopener">İnfluenser tap</a></p></div>
-            <div hidden><p>Lövhən, efirin və ya auditoriyan var? Qeydiyyat pulsuzdur. Sifarişi RİMA toplayır, icranı birlikdə edirik.</p><p><a class="duy" href="https://partner.rima.az/partner-apply" target="_blank" rel="noopener">Partnyor ol<i aria-hidden="true">↗</i></a><a class="xet" href="https://partner.rima.az/influencer-ol" target="_blank" rel="noopener">İnfluenser ol</a><a class="xet" href="platforma">Platforma necə işləyir</a></p></div>
-          </div>
-        </div>
-        <div class="pt-l" aria-hidden="true"><canvas class="an-ip" aria-hidden="true"></canvas><div class="pt-lv"><div class="pt-ic"><div class="pt-u"><strong>Brendin</strong><em>burada görünsün.</em></div><div class="pt-u arxa"><strong>Bu yer</strong><em>səni gözləyir.</em><i class="fq" data-s="rita" aria-hidden="true"></i></div></div></div></div>
-      </div>
-    </section>
-
-    <!-- GAMING HUB -->
-    <section class="gm" id="gaming" aria-labelledby="gaming-title">
-      <img class="gm-s" src="assets/gaming-lobbi.webp" alt="RİMA Gaming Hub lobbisi, dörd oyunçu beşincini gözləyir" width="1800" height="860" loading="lazy" />
-      <div class="ic gm-g">
-        <div><img class="an-loqo" src="assets/hub/rima-gaming-hub-aciq-yazi.svg" alt="RİMA Gaming Hub" width="340" height="64" loading="lazy" /><h2 class="b2" id="gaming-title">Tək gəl, <em>komanda ilə çıx.</em></h2></div>
-        <div><p>Oyunçuları, klubları və mağazaları bir icmada görüşdürürük. Otaqları gəz, ilk turnirin siyahısına pulsuz yazıl.</p><p class="gm-a"><a class="duy ag" href="gaming/">Arenaya gir<i aria-hidden="true">→</i></a><a class="xet" href="gaming/#biznes">Klub və mağazalar üçün</a></p></div>
       </div>
     </section>
 
@@ -257,6 +190,13 @@
           </div>
           <div class="km-s" aria-live="polite"><blockquote>Sualı düzgün qoy, cavab özü gələcək.</blockquote><i class="fq" data-s="mehemmedeli" aria-hidden="true"></i><p class="km-ad"><strong>Məhəmmədəli Alxaslı</strong><span>Təsisçi</span></p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- SON DÜYÜN: dörd sim RİMA naxışında birləşir -->
+    <section class="sm-son" aria-labelledby="son-title">
+      <div class="sm-sehne">
+        <div class="sm-p sm-p4 sm-ust"><h2 id="son-title">NÖVBƏTİ<br />DÜYÜNÜ <em>birlikdə açaq.</em></h2><p class="sm-d"><a class="duy" href="#contact" data-lead="service" data-audit>Pulsuz ilkin audit<i aria-hidden="true">→</i></a><a class="xet" href="https://wa.me/994552338404" target="_blank" rel="noopener">WhatsApp-da yaz</a></p></div>
       </div>
     </section>
 
@@ -402,14 +342,13 @@
         <nav aria-label="Sosial şəbəkələr"><b>Bizi izlə</b><ul class="ft-ss"><li><a href="https://www.instagram.com/rimaacademy.az/" data-config-link="instagramUrl" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@rimaacademy.az" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@rimaacademyaz" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/rimaacademy" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61597621567929" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.behance.net/rimaacademy" target="_blank" rel="noopener">Behance</a></li></ul></nav>
         <div class="ft-e"><b>Əlaqə</b><a href="https://wa.me/994552338404" data-config-link="whatsappUrl" target="_blank" rel="noopener">WhatsApp +994 55 233 84 04</a><a href="mailto:rimamarketingacademy@gmail.com">rimamarketingacademy@gmail.com</a><span>B.e. – Şənbə, 09.00–20.00</span><span>Bakı. Bütün Azərbaycana xidmət edirik.</span></div>
       </div>
-      <div class="ft-n"><span>© <span id="current-year"></span> RİMA</span><ul><li><a href="huquqi-melumat">Hüquqi məlumat</a></li><li><a href="mexfilik-siyaseti">Məxfilik</a></li><li><a href="xidmet-sertleri">Xidmət şərtləri</a></li><li><a href="akademiya-ofertasi">Akademiya şərtləri</a></li><li><a href="odenis-ve-qaytarma">Ödəniş və qaytarma</a></li></ul></div>
+      <div class="ft-n"><span>© <span id="current-year"></span> RİMA</span><ul><li><button class="ft-hb" type="button" data-hereket>Hərəkəti dayandır</button></li><li><a href="huquqi-melumat">Hüquqi məlumat</a></li><li><a href="mexfilik-siyaseti">Məxfilik</a></li><li><a href="xidmet-sertleri">Xidmət şərtləri</a></li><li><a href="akademiya-ofertasi">Akademiya şərtləri</a></li><li><a href="odenis-ve-qaytarma">Ödəniş və qaytarma</a></li></ul></div>
     </div>
   </footer>
 
   <script src="config.js"></script>
   <script src="script.js?v=5"></script>
-  <script src="nav.js?v=2" defer></script><script src="yeni-il.js?v=3" defer></script><script src="mentor.js?v=3" defer></script>
-  <script src="ip.js?v=3" defer></script>
+  <script src="nav.js?v=2" defer></script><script src="sim.js?v=1" defer></script><script src="mentor.js?v=3" defer></script>
   <script src="eco.js?v=7"></script>
   <script src="ana.js?v=2" defer></script>
   <script src="audit.js?v=3"></script>
