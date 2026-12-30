@@ -6,6 +6,7 @@
 .rm [hidden] { display: none !important; }
 .rm :focus-visible { outline: 3px solid #ff6500; outline-offset: 2px; }
 body.menu-open .rm { visibility: hidden; }
+body:has(.nv-b.acik) .rm-t { display: none; }
 
 .rm-ac { order: 9; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 2px 20px 2px 4px; border: 1px solid rgba(255,253,247,.24); border-radius: 99px; background: #5845c7; color: #fffdf7; box-shadow: 0 14px 34px rgba(0,0,0,.34); }
 .rm .rm-ac { font-weight: 700; }

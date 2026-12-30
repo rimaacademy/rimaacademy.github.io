@@ -253,8 +253,11 @@
     }
     var msg = document.querySelector('textarea[name="message"]');
     if (msg && text) msg.value = text;
-    var c = document.querySelector('#contact');
-    if (c) c.scrollIntoView({ behavior: 'smooth' });
+    window.rimaForma();
     setTimeout(function () { var n = document.querySelector('#registration-form input[name="name"]'); if (n) n.focus({ preventScroll: true }); }, 600);
   }
+
+  // ?audit=saytiniz.az pəncərəni ünvanla açır (RİMA tətbiqi və paylaşılan linklər). Yoxlama yalnız "Yoxla" basılanda başlayır
+  var gelen = normalize(new URLSearchParams(location.search).get('audit'));
+  if (gelen) { state.url = gelen; open(); }
 })();

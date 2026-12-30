@@ -108,6 +108,18 @@ document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
 
 setLeadType(currentLeadType());
 
+// Formaya keçid. Yaxındırsa yumşaq sürüşür, uzaqdırsa birbaşa açılır ki, onlarla ekran gözləmək lazım olmasın
+window.rimaForma = () => {
+  const c = document.querySelector('#contact');
+  c?.scrollIntoView({ behavior: Math.abs(c.getBoundingClientRect().top) > innerHeight * 2 ? 'instant' : 'smooth' });
+};
+document.querySelectorAll('a[href="#contact"]').forEach((link) => link.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  history.pushState(null, '', '#contact');
+  window.rimaForma();
+}));
+
 // Daxili səhifədən seçimlə gələndə (./?sec=...#contact) formanı əvvəlcədən doldur
 const secim = registrationForm && new URLSearchParams(location.search).get('sec');
 if (secim) {
