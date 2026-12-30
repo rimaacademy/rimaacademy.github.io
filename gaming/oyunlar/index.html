@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Brauzerdə 3D oyun oyna, xal qazan | RİMA Gaming Hub</title>
+<meta name="description" content="Beşinci Kreslo və Bir Raund: RİMA Gaming Hub-ın iki pulsuz 3D oyunu. Yükləmədən brauzerdə oyna, xal topla, silah və geyim aç, dostunu duelə çağır.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rima.az/gaming/oyunlar/"><link rel="icon" href="/gaming/rima-mark.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RİMA"><meta property="og:locale" content="az_AZ"><meta property="og:url" content="https://rima.az/gaming/oyunlar/"><meta property="og:title" content="Brauzerdə 3D oyun oyna, xal qazan | RİMA Gaming Hub"><meta property="og:description" content="Beşinci Kreslo və Bir Raund: RİMA Gaming Hub-ın iki pulsuz 3D oyunu. Yükləmədən brauzerdə oyna, xal topla, silah və geyim aç, dostunu duelə çağır."><meta property="og:image" content="https://rima.az/gaming/oyunlar/paylasim.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C7EF1E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#151515;--acid:#C7EF1E;--purple:#5845C7;--deep:#34258F;--orange:#FF6500;--white:#FFFDF7;--paper:#F3F0E7;--pink:#F19AB0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--deep);color:var(--ink);font:500 16px/1.5 Inter,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+i{font-family:Georgia,serif;font-weight:400}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{background:var(--ink);color:var(--white);font-weight:700;border-radius:5px;min-height:48px;padding:0 22px;box-shadow:6px 6px 0 var(--purple);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--purple)}
+.btn.alt{background:var(--white);color:var(--ink)}.btn.line{background:none;color:inherit;box-shadow:none;border:2px solid}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0 0 0 min(460px,42vw);touch-action:none;user-select:none;-webkit-user-select:none}
+#view>canvas{position:absolute;inset:0;display:block}
+.play #view{left:0}
+#side{position:fixed;inset:0 auto 0 0;width:min(460px,42vw);background:var(--acid);overflow-y:auto;display:flex;flex-direction:column;padding:20px 28px 28px;gap:18px}
+.play #side{display:none}
+.wide #side{width:100%;z-index:5;background:var(--paper)}
+#top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+#top b{font-weight:900;font-size:20px}#top b i{font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:0 16px}nav button{min-height:44px;font-weight:700;border-bottom:3px solid transparent}nav button[aria-current=true]{border-color:var(--ink)}
+.page{display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(38px,4.6vw,58px)}
+#crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#crew button{background:var(--white);border-radius:5px;overflow:hidden;border:3px solid transparent;font-size:13px;font-weight:700;padding-bottom:4px}
+#crew button[aria-pressed=true]{border-color:var(--ink);background:var(--pink)}
+#crew img{display:block;width:100%;aspect-ratio:1}
+#info{min-height:48px}#colors{display:flex;gap:8px}#colors button{width:44px;height:44px;border-radius:5px;border:3px solid var(--ink)}#colors button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--white)}
+.f{display:grid;gap:4px;font-weight:700;font-size:14px}.f input,.f select{font-size:16px;font-weight:500;min-height:46px;border:2px solid var(--ink);border-radius:5px;background:var(--white);padding:0 12px;width:100%}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.chk input{width:22px;height:22px;accent-color:var(--purple);flex:none}
+#go{font-size:20px;min-height:58px;width:100%}
+small{font-size:13px;line-height:1.45}
+@media(max-width:760px){#view{inset:0 0 auto 0;height:33dvh}.play #view{height:100dvh}#side{inset:33dvh 0 0 0;width:100%;padding:12px 16px 20px;gap:12px}.wide #side,.sheet #side{inset:0;z-index:5}h1{font-size:34px}.page{gap:12px}#top b{font-size:17px}nav{gap:0 13px}}
+.play #side{display:none}
+#hub{display:contents}
+.keep #side{z-index:4}
+@media(max-width:760px){.sheet.keep #side{inset:33dvh 0 0 0}}
+</style>
+<div id="view">
+  <style>
+  #hud{position:absolute;inset:0;pointer-events:none;color:var(--ink);font-weight:900}
+  #hud>*{position:absolute}#hud button{pointer-events:auto}
+  #lob{left:16px;top:14px;background:var(--acid);border-radius:5px;padding:8px 14px;display:flex;gap:12px;align-items:center}
+  #lob b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}#dots{display:flex;gap:5px}#dots span{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink)}#dots .on{background:var(--ink)}
+  #nums{left:50%;top:14px;transform:translateX(-50%);background:var(--white);border-radius:5px;padding:8px 14px;display:flex;gap:16px;font-variant-numeric:tabular-nums;font-size:18px;white-space:nowrap}
+  #nums span::before{content:'';display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--orange);clip-path:polygon(50% 0,100% 100%,0 100%)}#nums #kn::before{background:var(--purple);clip-path:none;border-radius:50%}#nums #tm::before{display:none}#bg{background:var(--acid);border-radius:4px;padding:0 8px}
+  #menu{right:16px;top:14px;display:flex;gap:8px}#menu button{background:var(--ink);color:var(--white);min-width:48px;height:48px;border-radius:5px;font-size:14px;font-weight:700;padding:0 12px}
+  #toast{left:50%;top:22%;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 20px;border-radius:5px;font-size:20px;box-shadow:6px 6px 0 var(--purple);opacity:0;transition:opacity .25s;text-align:center;max-width:88vw}#toast.on{opacity:1}
+  #help{left:16px;bottom:16px;background:var(--white);border-radius:5px;padding:8px 14px;font-weight:500;font-size:14px}
+  #stick{position:absolute;pointer-events:none;width:120px;height:120px;border-radius:50%;border:3px solid #fff9;background:#15151533;left:26px;bottom:34px}#stick i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:var(--white)}
+  #jump,#act{right:22px;bottom:38px;width:92px;height:92px;border-radius:50%;background:var(--acid);border:4px solid var(--ink);font-weight:900;font-size:16px;touch-action:none}#act{right:124px;bottom:26px;width:68px;height:68px;background:var(--orange);font-size:24px}
+  .touch #help{display:none}body:not(.touch) :is(#stick,#jump,#act),body:not(.play) #stick{display:none!important}
+  #over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#15151566;overflow:auto}
+  #over>div{background:var(--paper);border-radius:5px;padding:24px;width:min(460px,100%);display:grid;gap:14px;box-shadow:10px 10px 0 var(--purple)}
+  #rows div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #1515152e}#rows b{font-variant-numeric:tabular-nums}
+  #sum{font-size:58px;font-weight:900;line-height:1}#over .acts{display:flex;gap:16px;flex-wrap:wrap}
+  #adR{display:block}#adR canvas,#pv{width:100%;display:block;border-radius:5px}
+  @media(max-width:760px){#nums{top:74px;font-size:16px}#over>div{padding:16px;gap:10px}#sum{font-size:44px}}
+  @media(max-height:500px){#nums{top:14px}#over{place-items:start center}}
+  </style>
+  <div id="hud" hidden>
+    <div id="lob"><b id="cnt">0/5</b><div id="dots"></div></div>
+    <div id="nums"><span id="tm">0:00</span><span id="ch">0</span><span id="kn">0/6</span><b id="lf"></b><b id="bg"></b></div>
+    <div id="menu"><button id="snd">Səs açıq</button><button id="pause">Fasilə</button></div>
+    <div id="toast" role="status"></div>
+    <div id="help">WASD və ya oxlar: qaç. Boşluq: tullan. Siçanla çək: ətrafa bax.</div>
+    <button id="act" aria-label="Sıçrayış">⚡</button><button id="jump">Tullan</button>
+  </div>
+  <style>
+  #rh{position:absolute;inset:0;pointer-events:none;color:var(--white);font-weight:900;font-variant-numeric:tabular-nums}
+  #rh>*{position:absolute}#rh button{pointer-events:auto}#rh .pl{background:#151515c9;border-radius:5px;padding:7px 12px}
+  #rTop{left:50%;top:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:22px}#rTop .pl{min-width:52px;text-align:center}#rTop i{display:flex;gap:3px;justify-content:center;margin-top:3px}#rTop i u{width:7px;height:7px;border-radius:50%;background:var(--acid)}#rTop .foe i u{background:var(--orange)}#rTop i .x{opacity:.22}#rT.on{background:#b3200e}
+  #radar{left:14px;top:12px;width:150px;height:150px}
+  #rHp{left:14px;bottom:14px;font-size:26px;display:flex;gap:14px;align-items:baseline}#rHp small,#rAm small{font-size:13px;font-weight:500}
+  #rAm{right:14px;bottom:14px;font-size:30px;text-align:right;line-height:1.1}#rMid{right:14px;bottom:88px;font-size:15px;display:grid;gap:6px;justify-items:end}#rBag{color:var(--ink);background:var(--acid)!important}
+  #rFeed{right:14px;top:70px;display:grid;gap:4px;justify-items:end;font-size:13px}#rFeed .pl{padding:4px 9px}#rFeed .me{outline:2px solid var(--acid)}
+  #cx{left:50%;top:50%;width:0;height:0}#cx b{position:absolute;background:var(--cc,#C7EF1E);box-shadow:0 0 2px #000}#cx.hit::after{content:'';position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%)}
+  #scope{inset:0;background:radial-gradient(circle at center,transparent 0 37vmin,#000 37.4vmin)}#scope::before,#scope::after{content:'';position:absolute;background:#000}#scope::before{left:50%;top:0;bottom:0;width:1.5px}#scope::after{top:50%;left:0;right:0;height:1.5px}
+  #hurt{inset:0;box-shadow:inset 0 0 130px #c01b06;opacity:0;transition:opacity .35s}#hdir{left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .4s}#hdir::before{content:'';position:absolute;left:-34px;top:-128px;width:68px;height:14px;background:#e0290f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  #rMsg{left:50%;top:21%;transform:translateX(-50%);text-align:center;font-size:23px;max-width:92vw;opacity:0;transition:opacity .25s}#rMsg.on{opacity:1}#rMsg small{display:block;font-size:14px;font-weight:500}
+  #rHint{left:50%;bottom:27%;transform:translateX(-50%);font-size:16px;text-align:center}#rHint progress{display:block;width:220px;height:8px;margin-top:6px;accent-color:var(--acid)}
+  #rTab{left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,94vw);background:#151515ec;border-radius:5px;padding:14px 18px;font-size:14px}#rTab table{width:100%;border-collapse:collapse}#rTab td,#rTab th{padding:5px 6px;text-align:right}#rTab :is(td,th):first-child{text-align:left}#rTab .me{background:#5845C7}#rTab .d{opacity:.45}#rTab tr.g th{color:var(--acid);padding-top:10px}#rTab tr.g.f th{color:var(--orange)}
+  #buy{left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:86%;overflow:auto;background:#151515f2;border-radius:5px;padding:16px;pointer-events:auto}#buy div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px}#buy button{background:#2b2933;color:inherit;border-radius:5px;min-height:62px;padding:8px 12px;text-align:left;font-weight:700}#buy button small{display:block;font-weight:500;opacity:.85}#buy button:hover{background:var(--purple)}#buy .no{opacity:.45}#buy .sel{outline:3px solid var(--acid)}
+  .rb{width:62px;height:62px;border-radius:50%;background:#15151599!important;border:2px solid #fff9;color:var(--white);font-size:13px;touch-action:none}#rFire{right:20px;bottom:104px;width:88px;height:88px;background:#ff650099!important}#rAds{right:120px;bottom:92px}#rJump{right:104px;bottom:166px}#rRel{right:26px;bottom:204px}#rCr{right:186px;bottom:116px}#rUse{left:50%;bottom:20%;transform:translateX(-50%)}
+  body:not(.touch) :is(.rb,#rBuyB,#rPz){display:none!important}#rPz,#rBuyB{right:14px;top:14px;background:#151515c9;color:var(--white);border-radius:5px;min-height:44px;padding:0 14px;font-weight:700}#rBuyB{right:104px}.touch #rMid{bottom:auto;top:150px}.touch #rAm{bottom:auto;top:92px}.touch #rFeed{top:auto;bottom:300px}
+  @media(max-width:760px){#radar{width:104px;height:104px}#rTop{top:66px;left:auto;right:14px;transform:none;font-size:18px;gap:6px}.touch #rAm{top:124px;font-size:22px}.touch #rMid{top:172px}.touch #rHp{bottom:auto;top:128px;font-size:19px;gap:7px;padding:5px 9px}.touch #rHint{bottom:46%}#rMsg{top:34%!important}#rTop .pl{padding:5px 8px;min-width:44px}#rMsg{font-size:18px}}
+  #load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:var(--ink);color:var(--white);font-weight:700;text-align:center;padding:20px;z-index:3}#load h2{font-size:42px;color:var(--acid)}
+  .dlg h3{font-size:20px;margin-top:6px}
+  </style>
+<div id="stick"><i></i></div>
+  <div id="rh" hidden>
+    <div id="scope" hidden></div><div id="hurt"></div><div id="hdir"></div><canvas id="radar" width="300" height="300"></canvas>
+    <div id="rTop"><div class="pl"><span id="s0">0</span><i id="a0"></i></div><div class="pl" id="rT">1:40</div><div class="pl foe"><span id="s1">0</span><i id="a1"></i></div></div>
+    <div id="cx"><b></b><b></b><b></b><b></b></div><div id="rFeed"></div><div id="rMsg" class="pl" role="status"></div><div id="rHint" class="pl" hidden></div>
+    <div id="rHp" class="pl"><span id="hp">100</span><small>can</small><span id="ar">0</span><small>jilet</small></div>
+    <div id="rMid"><span class="pl" id="rBomb" hidden>Bomba səndədir</span><span class="pl" id="rMoney">800</span><span class="pl" id="rBag">0 xal</span></div>
+    <div id="rAm" class="pl"><span id="am">15</span><small id="gn"></small></div>
+    <div id="rTab" hidden></div><div id="buy" hidden></div>
+    <button id="rBuyB">Al</button><button id="rPz">Fasilə</button><button class="rb" id="rFire">Atəş</button><button class="rb" id="rAds">Nişan</button><button class="rb" id="rJump">Tullan</button><button class="rb" id="rRel">Doldur</button><button class="rb" id="rCr">Çömel</button><button class="rb" id="rUse" hidden>Saxla</button>
+  </div>
+  <div id="load" hidden><h2>Bir Raund</h2><p id="loadT"></p></div>
+  <div id="over" hidden></div>
+</div>
+<main id="side">
+  <div id="top"><a href="/gaming/" style="color:inherit;text-decoration:none"><b>← RİMA <i>Gaming Hub</i></b></a><b id="bal"></b></div>
+  <nav id="nav"><button data-p="play">Oyunlar</button><button data-p="ars">Arsenal</button><button data-p="fr">Dostlar<sup id="nf"></sup></button><button data-p="card">Kart</button><button data-p="rank">Reytinq</button><button data-p="rules">Qaydalar</button><button data-p="set">Ayarlar</button></nav>
+  <p id="say" role="status" hidden></p>
+  <style>
+  #top{align-items:baseline}#bal{font-size:16px!important;font-variant-numeric:tabular-nums}#say{background:var(--ink);color:var(--white);border-radius:5px;padding:10px 14px;font-weight:700}
+  nav{gap:0 14px!important;margin-top:-10px}nav button{font-size:15px;min-height:40px}sup{background:var(--orange);border-radius:9px;padding:0 6px;font-size:12px;margin-left:3px}sup:empty{display:none}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.seg button{min-height:46px;border:2px solid var(--ink);border-radius:5px;font-weight:700;padding:0 8px;line-height:1.15}.seg [aria-pressed=true]{background:var(--ink);color:var(--white)}
+  #maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#maps button{background:var(--white);border:3px solid transparent;border-radius:5px;overflow:hidden;text-align:left;font-weight:700;font-size:14px}#maps [aria-pressed=true]{border-color:var(--ink);background:var(--pink)}#maps img{width:100%;aspect-ratio:1.5;object-fit:cover;display:block}#maps span{display:block;padding:5px 8px}#maps .lock img{filter:grayscale(1) brightness(.6)}
+  .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}.go{font-size:19px;min-height:58px;width:100%}
+  .ms div{display:flex;gap:10px;padding:7px 0;border-top:1px solid #15151540;font-size:15px}.ms span{flex:1}.ms .ok{text-decoration:line-through;opacity:.6}
+  h2{font-size:32px}h3{font-size:19px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.tiles button{background:var(--white);border:3px solid transparent;border-radius:5px;padding:7px;text-align:left;font-size:13px;font-weight:700;line-height:1.25}.tiles i{display:block;height:34px;border-radius:3px;margin-bottom:5px;border:1px solid #15151533}.tiles small{display:block;font-weight:500}.tiles [aria-pressed=true]{border-color:var(--ink);background:var(--pink)}.tiles .lock{background:#fffdf77a}
+  .gun{display:grid;gap:3px;background:var(--white);border:3px solid transparent;border-radius:5px;padding:9px 12px;text-align:left;width:100%}.gun[aria-pressed=true]{border-color:var(--ink);background:var(--pink)}.gun.lock{background:#fffdf77a}.gun b{display:flex;justify-content:space-between;gap:8px}.gun .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px}.gun u{display:block;height:5px;background:#1515152b;text-decoration:none}.gun u::before{content:'';display:block;height:100%;width:var(--w);background:var(--purple)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1 1 130px;min-height:46px;font-size:16px;border:2px solid var(--ink);border-radius:5px;background:var(--white);padding:0 12px}.sm{min-height:44px;padding:0 14px;border-radius:5px;background:var(--ink);color:var(--white);font-weight:700}.sm.l{background:none;color:inherit;border:2px solid var(--ink)}
+  .box{background:var(--white);border-radius:5px;padding:14px;display:grid;gap:10px}.code{font-size:34px;font-weight:900;letter-spacing:.06em}.pr{height:10px;background:#1515152b;border-radius:5px;overflow:hidden}.pr::before{content:'';display:block;height:100%;width:var(--w);background:var(--orange)}
+  .txt{display:grid;gap:10px}.txt h3{margin-top:10px}.txt ul{margin:0;padding-left:20px}.txt li{margin:4px 0}.rg{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center;font-weight:700;font-size:15px}.rg input[type=range]{width:100%;accent-color:var(--purple);min-height:36px}.rg output{text-align:right;font-variant-numeric:tabular-nums}
+  </style>
+  <section class="page" id="p-play">
+    <div class="seg" id="gsel"><button data-g="kreslo">Beşinci Kreslo</button><button data-g="raund">Bir Raund</button></div>
+    <div class="page" id="g-kreslo">
+      <h1>Beşinci kreslo</h1>
+      <p>Beş mərhələni keç və yaşıl kresloda otur. Xal yalnız kresloya çatanda yazılır.</p>
+      <div id="crew" role="group" aria-label="Personaj seç"></div><p id="info"></p><div id="colors" role="group" aria-label="Rəng seç"></div>
+      <label class="chk"><input type="checkbox" id="easy"><span id="easyT"></span></label>
+    </div>
+    <div class="page" id="g-raund" hidden>
+      <h1>Bir raund</h1>
+      <p>Komandanla bombanı qur və ya zərərsizləşdir. 5v5, botlarla. Pul raundlarda qazanılır, silah açmaq üçün xal lazımdır.</p>
+      <div id="maps" role="group" aria-label="Xəritə seç"></div><p id="mapI"></p>
+      <div class="seg" id="diff" role="group" aria-label="Bot səviyyəsi"><button data-d="asan">Asan</button><button data-d="normal">Normal</button><button data-d="cetin">Çətin</button></div>
+    </div>
+    <label class="f">Oyunçu adın<input id="nick" maxlength="18" autocomplete="off" placeholder="Məsələn, Lag Ustası"></label>
+    <div class="two"><button class="btn go" id="go">Yüklənir</button><button class="btn alt go" id="train">Məşq</button></div>
+    <small id="today"></small>
+    <div class="ms" id="miss"></div>
+  </section>
+  <section class="page" id="p-ars" hidden><h2>Arsenal</h2><p id="arsT"></p><div id="arsB" class="page"></div></section>
+  <section class="page" id="p-fr" hidden><h2>Dostlar</h2><div id="frB" class="page"></div></section>
+  <section class="page txt" id="p-rules" hidden><h2>Qayda və şərtlər</h2><div id="ruB" class="txt"></div></section>
+  <section class="page" id="p-set" hidden><h2>Ayarlar</h2><div class="seg" id="ssel"><button data-s="kreslo">Beşinci Kreslo</button><button data-s="raund">Bir Raund</button></div><div id="seB" class="page"></div></section>
+  <style>
+  #kart{background:var(--ink);color:var(--white);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:4px 12px;box-shadow:8px 8px 0 var(--purple);aspect-ratio:1.55;align-content:space-between;overflow:hidden;position:relative}
+  #kart img{position:absolute;right:0;bottom:0;width:48%}#kart>*{grid-column:1}#kNick{font-size:24px;font-weight:900;overflow-wrap:anywhere;line-height:1.1}#kTot{font-size:50px;font-weight:900;color:var(--acid);line-height:1}
+  .list div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #15151540;align-items:center}.list span{flex:1;overflow:hidden;text-overflow:ellipsis}.list b{font-variant-numeric:tabular-nums}.list .me{background:var(--pink);margin:0 -10px;padding-inline:10px}.list img{width:38px;height:38px}
+  .tabs{display:flex;gap:8px}.tabs button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:5px;font-weight:700}.tabs [aria-pressed=true]{background:var(--ink);color:var(--white)}
+  </style>
+  <section class="page" id="p-card" hidden>
+    <h2>Virtual kartın</h2>
+    <div id="kart"><small>RİMA oyunçu kartı</small><div><div id="kNick"></div><small id="kLvl"></small></div><div><div id="kTot">0</div><small>xal</small></div><img id="kImg" alt=""></div>
+    <div id="cardB" class="page"></div>
+  </section>
+  <section class="page" id="p-rank" hidden>
+    <h2>Reytinq</h2>
+    <div class="tabs"><button id="rDay" aria-pressed="true">Bu gün</button><button id="rAll" aria-pressed="false">Ümumi</button></div>
+    <div class="list" id="rList"></div>
+  </section>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/SkeletonUtils.js"></script>
+<script>window.RIMA_OYUN = { url: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://awmbxktektjeaqlmfhzh.supabase.co', key: 'sb_publishable_o7Jwp5awZztFXMF0EbkH4A_c7yzgxEM' }</script>
+<script src="course.js?v=1"></script>
+<script src="core.js?v=1"></script>
+<script src="store.js?v=1"></script>
+<script src="game.js?v=1"></script>
+<script src="maps.js?v=1"></script>
+<script src="raund.js?v=1"></script>
+<script src="ui.js?v=1"></script>
+<noscript>Oyun üçün JavaScript lazımdır.</noscript>
+</body>
+</html>

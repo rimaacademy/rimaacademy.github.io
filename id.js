@@ -90,10 +90,10 @@ function profilForma(h, sonra) {
 }
 
 // ---------- çərçivə ----------
-const ANA = ['', 'Xidmətlər', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], BIZ_YOL = [['biznes', 'Sorğularım', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16']], YOL = [['klublar', 'Klublar', 'M5 8h14a3 3 0 0 1 3 4l-1 5a2 2 0 0 1-4 1l-2-3H9l-2 3a2 2 0 0 1-4-1l-1-5a3 3 0 0 1 3-4zM7 10v3M5.500 11.500h3M16 11h.01M18 13h.01'], ['ustunluk', 'Üstünlük', 'M4 7h16v4a2 2 0 0 0 0 3v4H4v-4a2 2 0 0 0 0-3zM14 8v9'], ['turnir', 'Turnir', 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'], ['profil', 'Oyunçu', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']], KLUBYOL = ['klub', 'Klubum', 'M4 20V9l8-5 8 5v11M9 20v-6h6v6'];
+const ANA = ['', 'Xidmətlər', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], BIZ_YOL = [['biznes', 'Sorğularım', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16']], YOL = [['klublar', 'Klublar', 'M5 8h14a3 3 0 0 1 3 4l-1 5a2 2 0 0 1-4 1l-2-3H9l-2 3a2 2 0 0 1-4-1l-1-5a3 3 0 0 1 3-4zM7 10v3M5.500 11.500h3M16 11h.01M18 13h.01'], ['ustunluk', 'Üstünlük', 'M4 7h16v4a2 2 0 0 0 0 3v4H4v-4a2 2 0 0 0 0-3zM14 8v9'], ['turnir', 'Turnir', 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'], ['profil', 'Oyunçu', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6'], ['/gaming/oyunlar/', 'Oyunlar', 'M7 4l13 8-13 8z']], KLUBYOL = ['klub', 'Klubum', 'M4 20V9l8-5 8 5v11M9 20v-6h6v6'];
 function kadr(yer, ...ic) {
   const n = MEN.bildiris.filter((b) => !b.oxundu).length, gm = ['klublar', 'ustunluk', 'turnir', 'klub', 'profil', 'komandam', 'mesqci'].includes(yer) || (yer !== 'biznes' && yad.al() !== 'biznes'), y = [ANA, ...(gm ? (MEN.klub || klubIsteyi() ? [...YOL, KLUBYOL] : YOL) : BIZ_YOL)]; document.title = (n ? `(${n}) ` : '') + 'RİMA ID';
-  app.replaceChildren(el('header.bas', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('nav', { 'aria-label': 'Kabinet' }, ...y.map(([h, a, d]) => el('a', { href: '#' + h, 'aria-current': yer === h || (h === 'profil' && GH_EKRAN.includes(yer)) ? 'page' : null }, ikon(d), a))), el('a.sxs', { href: '#hesab' }, MEN.hesab.ad), el('a.zng', { href: '#bildiris', 'aria-label': n ? `Bildirişlər, ${n} oxunmamış` : 'Bildirişlər' }, ikon('M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4'), n ? el('b', {}, n) : null)), el('main', {}, ...ic.flat().filter(Boolean)));
+  app.replaceChildren(el('header.bas', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('nav', { 'aria-label': 'Kabinet' }, ...y.map(([h, a, d]) => el('a', { href: h[0] === '/' ? h : '#' + h, 'aria-current': yer === h || (h === 'profil' && GH_EKRAN.includes(yer)) ? 'page' : null }, ikon(d), a))), el('a.sxs', { href: '#hesab' }, MEN.hesab.ad), el('a.zng', { href: '#bildiris', 'aria-label': n ? `Bildirişlər, ${n} oxunmamış` : 'Bildirişlər' }, ikon('M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4'), n ? el('b', {}, n) : null)), el('main', {}, ...ic.flat().filter(Boolean)));
 }
 const ust = (h, m, ...sag) => el('div.ust', {}, el('div', {}, el('h1', {}, ...[h].flat()), m ? el('p', {}, m) : null), sag.length ? el('div.dl', {}, ...sag) : null), bosdur = (m, ...k) => el('div.bos0', {}, el('p', {}, m), ...k), nis = ([a, s]) => el('span.ns' + s, {}, a);
 
@@ -295,7 +295,8 @@ async function ciz() {
 }
 // Girişdən sonra adam seçdiyi xidmətin kabinetinə düşür
 async function davam() {
-  if (istek) return istekCavab(); if (klubIsteyi() && !location.hash) { yad.yaz('gaming'); secHub = ''; location.hash = 'klub'; return ciz(); }
+  if (istek) return istekCavab(); { const o = Number(sessionStorage.getItem('rima-id-oyun')); sessionStorage.removeItem('rima-id-oyun'); if (Date.now() - o < 18e5) return location.replace('/gaming/oyunlar/'); } // oyundan girişə gələn geri qayıdır
+  if (klubIsteyi() && !location.hash) { yad.yaz('gaming'); secHub = ''; location.hash = 'klub'; return ciz(); }
   if (secHub && !location.hash) return hubAc(secHub); secHub = ''; await ciz();
 }
 async function basla() {
@@ -310,6 +311,7 @@ addEventListener('hashchange', () => { if (MEN?.hesab) { if (location.hash !== '
 setInterval(async () => { if (document.hidden || !ses || !MEN?.hesab || document.querySelector('dialog[open]')) return; try { const y = await rpc('rid_men'), k = new Set(MEN.bildiris.map((b) => b.id)), t = y.bildiris.filter((b) => !k.has(b.id)); if (!t.length) return; MEN = y; bildir(t[0].basliq); if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.querySelector('main form')) { KAB = KLB = BIZ = GHM = null; ciz(); } } catch { /* növbəti dəqiqədə yoxlanır */ } }, YERLI ? 3000 : 60000);
 { // Məktubdakı linkdən gələn açar ünvanda və tarixçədə qalmır
   const h = new URLSearchParams(location.hash.slice(1)), a = h.get('access_token'), q = new URLSearchParams(location.search); if (q.has('klub')) { sessionStorage.setItem('rima-id-klub', '1'); secHub = 'gaming'; } else if (q.has('h')) sessionStorage.removeItem('rima-id-klub');
+  if (q.has('oyun')) sessionStorage.setItem('rima-id-oyun', String(Date.now())); else if (q.has('h')) sessionStorage.removeItem('rima-id-oyun');
   if (HUB[q.get('h')]) { secHub = q.get('h'); yad.yaz(secHub); history.replaceState(null, '', location.pathname + (q.has('yeni') ? '?yeni' : '') + location.hash); }
   // Partner Hub-dan gələn istək. İz yalnız o brauzerdəki gizli sözlə uyğun gəlir, ona görə başqasının linki heç kimi hesaba salmır
   if (/^[0-9a-f]{64}$/.test(h.get('v') || '')) { istek = h.get('v'); secHub = h.get('h') === 'edu' ? 'edu' : 'partner'; sessionStorage.setItem('rima-id-istek', JSON.stringify([istek, Date.now()])); history.replaceState(null, '', location.pathname); }
