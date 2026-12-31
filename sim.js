@@ -33,7 +33,7 @@
   const nv = S('.nv');
   if (nv) {
     const hub = S('main[data-hub]')?.dataset.hub, RG = { biznes: ['#ff6500', '#151515', 'Biznes'], edu: ['#5845c7', '#fffdf7', 'Edu'], partner: ['#f19ab0', '#151515', 'Partner'], gaming: ['#c7ef1e', '#151515', 'Gaming'], rima: ['#151515', '#fffdf7', 'RİMA'] };
-    H('.nv-m > ul > li').forEach((li, i) => { if (li.dataset.hub ? li.dataset.hub === hub : /\/qiymetler(\.html)?$/.test(location.pathname) && li.querySelector('a.nv-d')) li.classList.add('nv-burada'); const p = li.querySelector('.nv-sol'); if (p) { const k = D.createElement('i'); k.className = 'nv-kim'; k.setAttribute('aria-hidden', 'true'); p.append(k); } li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && li.dataset.hub) ses(i, .22); }); });
+    H('.nv-m > ul > li').forEach((li, i) => { if (li.dataset.hub ? li.dataset.hub === hub : /\/qiymetler(\.html)?$/.test(location.pathname) && li.querySelector('a.nv-d')) li.classList.add('nv-burada'); const p = li.querySelector('.nv-sol'); if (p) { const k = li.querySelector('.nv-i').cloneNode(true); k.setAttribute('class', 'nv-xer'); k.setAttribute('viewBox', '3 2 18 20'); k.querySelector('path').setAttribute('pathLength', '1'); k.insertAdjacentHTML('afterbegin', '<path class="nv-tor" d="M12 3.8V20.2M19.1 7.9L4.9 16.1M19.1 16.1L4.9 7.9M12 3.8L19.1 7.9V16.1L12 20.2L4.9 16.1V7.9Z"/>'); p.append(k); } li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && li.dataset.hub) ses(i, .22); }); });
     const ac = S('.nv-ax');
     if (ac && window.HTMLDialogElement) {
       // siyahı menyu və footer linklərindən yığılır, yeni səhifə ora düşəndə axtarışda da çıxır
