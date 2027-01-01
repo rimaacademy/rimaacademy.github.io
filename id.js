@@ -63,7 +63,9 @@ const basqa = (h) => {
     yeni.length ? el('ul', {}, ...yeni.map(([k, x]) => el('li', { style: `--h:${x.r};--y:${x.y}` }, el('h3', {}, x.ad), el('p', {}, x.i[h]), el('button.d.ki', kec(k), siz ? 'Açın, pulsuzdur →' : 'Aç, pulsuzdur →')))) : null);
 };
 const LOQO = '/assets/brend/rima-loqo-aciq-yazi.svg', klubIsteyi = () => sessionStorage.getItem('rima-id-klub') === '1';
-const cerc = (...ic) => app.replaceChildren(el('div.gir', {}, el('section.gir-s', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('h1', {}, klubIsteyi() ? ['Klubun ', el('em', {}, 'dolsun.')] : secHub ? [HUB[secHub].ad, ' ', el('em', {}, secHub === 'biznes' ? 'sizi gözləyir.' : 'səni gözləyir.')] : ['Bir ID. ', el('em', {}, 'Bütün RİMA.')]), el('div', {}, el('p', {}, 'Bir giriş, dörd xidmət.'), el('ul', {}, ...Object.entries(HUB).map(([k, x]) => el('li' + (k === secHub ? '.sc' : ''), { style: '--r:' + x.r }, el('i'), el('div', {}, el('b', {}, x.ad), el('span', {}, x.m))))))), el('section.gir-f', {}, el('div', {}, ...ic))));
+// Sənəd imzalamaq üçün gələn adam girişdən sonra sənədə qayıdır. Təsdiq məktubu başqa vərəqdə açıla bilər, ona görə iz brauzerdə 24 saat qalır
+const imzaIzi = () => { try { const [t, v] = JSON.parse(localStorage.getItem('rima-id-imza') || '[]'); return /^[0-9a-f]{64}$/.test(t || '') && Date.now() - v < 864e5 ? t : ''; } catch { return ''; } };
+const cerc = (...ic) => app.replaceChildren(el('div.gir', {}, el('section.gir-s', {}, el('a', { href: '/' }, el('img', { src: LOQO, alt: 'RİMA ana səhifə' })), el('h1', {}, imzaIzi() ? ['Sənədiniz ', el('em', {}, 'sizi gözləyir.')] : klubIsteyi() ? ['Klubun ', el('em', {}, 'dolsun.')] : secHub ? [HUB[secHub].ad, ' ', el('em', {}, secHub === 'biznes' ? 'sizi gözləyir.' : 'səni gözləyir.')] : ['Bir ID. ', el('em', {}, 'Bütün RİMA.')]), el('div', {}, el('p', {}, 'Bir giriş, dörd xidmət.'), el('ul', {}, ...Object.entries(HUB).map(([k, x]) => el('li' + (k === secHub ? '.sc' : ''), { style: '--r:' + x.r }, el('i'), el('div', {}, el('b', {}, x.ad), el('span', {}, x.m))))))), el('section.gir-f', {}, el('div', {}, ...ic))));
 function giris(xeta = '', hal = 'gir') {
   document.title = 'RİMA ID | Bir hesab, bütün RİMA'; const ep = el('input', { type: 'email', required: true, autocomplete: 'email', maxLength: 160 }), pr = el('input', { type: 'password', required: true, minLength: 8, autocomplete: hal === 'gir' ? 'current-password' : 'new-password' }), x = el('p.xe', { role: 'alert' }, xeta), d = el('button.d.pu', {}, { gir: 'Daxil ol', yeni: 'RİMA ID aç', unut: 'Bərpa linki göndər', deyis: 'Yeni parolu saxla' }[hal]);
   const goz = el('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { const g = pr.type === 'password'; pr.type = g ? 'text' : 'password'; goz.textContent = g ? 'Gizlət' : 'Göstər'; goz.setAttribute('aria-pressed', String(g)); } }, 'Göstər'), geri = encodeURIComponent(location.origin + '/id');
@@ -295,6 +297,7 @@ async function ciz() {
 }
 // Girişdən sonra adam seçdiyi xidmətin kabinetinə düşür
 async function davam() {
+  { const t = imzaIzi(); if (t) { localStorage.removeItem('rima-id-imza'); sessionStorage.setItem('imza-ac', '1'); return location.replace('/imza#' + t); } }
   if (istek) return istekCavab(); { const o = Number(sessionStorage.getItem('rima-id-oyun')); sessionStorage.removeItem('rima-id-oyun'); if (Date.now() - o < 18e5) return location.replace('/gaming/oyunlar/'); } // oyundan girişə gələn geri qayıdır
   if (klubIsteyi() && !location.hash) { yad.yaz('gaming'); secHub = ''; location.hash = 'klub'; return ciz(); }
   if (secHub && !location.hash) return hubAc(secHub); secHub = ''; await ciz();
@@ -314,6 +317,7 @@ setInterval(async () => { if (document.hidden || !ses || !MEN?.hesab || document
   if (q.has('oyun')) sessionStorage.setItem('rima-id-oyun', String(Date.now())); else if (q.has('h')) sessionStorage.removeItem('rima-id-oyun');
   if (HUB[q.get('h')]) { secHub = q.get('h'); yad.yaz(secHub); history.replaceState(null, '', location.pathname + (q.has('yeni') ? '?yeni' : '') + location.hash); }
   // Partner Hub-dan gələn istək. İz yalnız o brauzerdəki gizli sözlə uyğun gəlir, ona görə başqasının linki heç kimi hesaba salmır
+  if (imzaIzi() && !secHub) secHub = 'biznes';
   if (/^[0-9a-f]{64}$/.test(h.get('v') || '')) { istek = h.get('v'); secHub = h.get('h') === 'edu' ? 'edu' : 'partner'; sessionStorage.setItem('rima-id-istek', JSON.stringify([istek, Date.now()])); history.replaceState(null, '', location.pathname); }
   else try { const [v, at] = JSON.parse(sessionStorage.getItem('rima-id-istek') || '[]'); if (v && !q.has('h') && Date.now() - at < 9e5) { istek = v; secHub ||= 'partner'; } else sessionStorage.removeItem('rima-id-istek'); } catch { /* boş */ }
   if (a || h.has('error_code')) history.replaceState(null, '', location.pathname);
