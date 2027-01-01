@@ -33,7 +33,9 @@
   };
   klikYoxla(); addEventListener('pagehide', klikYoxla);
 
-  const al = () => ({ menbe_ilk: yad.ilk, menbe_son: yad.son, klik_id: klikYoxla() });
+  // Google Analytics-in təsadüfi ziyarətçi nömrəsi. Satış olanda nəticə bu nömrə ilə Google-a qayıdır, ad və nömrə yox
+  const ga = () => { const c = document.cookie, i = c.match(/(?:^|; )_ga=GA\d\.\d\.(\d+\.\d+)/), s = c.match(/_ga_LTESNH97H2=GS\d\.\d\.s?(\d{10})/); return i ? { cid: i[1], ...(s ? { sid: s[1] } : {}) } : undefined; };
+  const al = () => ({ menbe_ilk: yad.ilk, menbe_son: yad.son, klik_id: klikYoxla(), ga: ga() });
 
   // ---------- WhatsApp kodu ----------
   const HERF = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // qarışan 0, O, 1, I yoxdur
