@@ -17,6 +17,9 @@
       '<div class="audit-body" id="audit-body"></div>' +
     '</div>';
   document.body.appendChild(modal);
+  var stil = document.createElement('style');
+  stil.textContent = '.a-sahe{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.a-sahe .audit-input{display:grid;gap:6px;font-size:15px;font-weight:700}.a-gizli{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}.a-razi{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}.a-razi input{flex:none;width:20px;height:20px;margin:0;accent-color:#151515}.a-razi a{text-decoration:underline}.a-discuss [disabled]{opacity:.6}';
+  document.head.appendChild(stil);
   var body = modal.querySelector('#audit-body');
   var lastFocus = null, state = { url: '', result: null };
 
@@ -210,18 +213,45 @@
         '<div><h3 id="audit-title">' + esc(verdict(r.total)) + '</h3><p class="audit-lead">Tapılan alətlər: <b>' + (r.tools.length ? esc(r.tools.join(', ')) : 'heç biri') + '</b></p></div></div>' +
       '<div class="a-cats">' + bar('Sürət (mobil)', r.s.perf) + bar('SEO', r.s.seo) + bar('Texniki', r.s.bp) + bar('Analitika', r.s.track) + '</div>' +
       (r.issues.length ? '<ul class="a-issues">' + r.issues.map(function (i) { return '<li class="' + i.lvl + '"><strong>' + esc(i.t) + '</strong>' + (i.d ? '<span>' + esc(i.d) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="audit-lead">Avtomatik yoxlamada ciddi problem tapılmadı.</p>') +
-      '<div class="a-discuss">' +
-        '<strong>Nəticəni ekspertlə müzakirə edin</strong>' +
-        '<span>Avtomatik yoxlama yalnız saytı görür. Reklam hesabları, CRM və satış prosesini pulsuz ilkin auditdə birlikdə yoxlayaq.</span>' +
+      '<form class="a-discuss" id="audit-lead" novalidate>' +
+        '<strong>Nəticəni ekspert izah etsin</strong>' +
+        '<span>Nömrənizi yazın. Ekspertimiz iş saatında WhatsApp-da yazıb nəyi birinci düzəltməyi göstərəcək. Pulsuzdur.</span>' +
+        '<div class="a-sahe">' +
+          '<label class="audit-input"><span>Adınız</span><input name="ad" type="text" autocomplete="name" maxlength="80" required /></label>' +
+          '<label class="audit-input"><span>WhatsApp nömrəniz</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="050 123 45 67" required /></label>' +
+          '<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="a-gizli" />' +
+        '</div>' +
+        '<label class="a-razi"><input name="razi" type="checkbox" required /><span>Məlumatlarımın müraciətimə cavab üçün işlənməsinə <a href="ferdi-melumat-raziligi" target="_blank" rel="noopener">razılıq mətninə</a> uyğun razıyam.</span></label>' +
+        '<p class="audit-err" role="alert" hidden></p>' +
         '<div class="path-actions">' +
-          '<button class="eco-btn" type="button" data-go="form">Nəticəni göndər →</button>' +
+          '<button class="eco-btn" type="submit">Nəticəni göndər →</button>' +
           '<a class="eco-btn ghost" target="_blank" rel="noopener" data-go="wa" href="' + WA + '?text=' + encodeURIComponent('Salam! Saytımın ani auditini etdim, nəticəni müzakirə etmək istəyirəm.\n\n' + summary(r)) + '">WhatsApp-da müzakirə ↗</a>' +
         '</div>' +
-      '</div>' +
-      '<p class="a-note">Nəticə Google Lighthouse-un mobil testinə əsaslanır və hər yoxlamada bir qədər dəyişə bilər. Cookie razılığı ilə bloklanan teqlər görünməyə bilər. <button type="button" class="a-link" data-again>Başqa sayt yoxla</button></p>';
+      '</form>' +
+      '<p class="a-note">Nəticə Google Lighthouse-un mobil testinə əsaslanır və hər yoxlamada bir qədər dəyişə bilər. Cookie razılığı ilə bloklanan teqlər görünməyə bilər. <button type="button" class="a-link" data-go="form">Ətraflı forma</button> <button type="button" class="a-link" data-again>Başqa sayt yoxla</button></p>';
+    body.querySelector('#audit-lead').addEventListener('input', function (e) { e.currentTarget.querySelector('.audit-err').hidden = true; });
+    body.querySelector('#audit-lead').addEventListener('submit', function (e) { e.preventDefault(); sendLead(e.target, r); });
     body.querySelector('[data-go="form"]').addEventListener('click', function () { toForm(summary(r)); push({ event: 'audit_discuss', channel: 'form', audit_score: r.total }); });
     body.querySelector('[data-go="wa"]').addEventListener('click', function () { push({ event: 'audit_discuss', channel: 'whatsapp', audit_score: r.total }); });
     body.querySelector('[data-again]').addEventListener('click', function () { state.url = ''; stepChoose(); });
+  }
+
+  // 4) Ad və nömrə panelə yazılır, xəbər komandaya gedir
+  function sendLead(f, r) {
+    var err = f.querySelector('.audit-err'), btn = f.querySelector('[type="submit"]'), ad = f.elements.ad.value.trim(), tel = f.elements.tel.value.trim();
+    var n = tel.replace(/\D/g, ''), fail = function (t, el) { err.textContent = t; err.hidden = false; btn.disabled = false; btn.textContent = 'Nəticəni göndər →'; if (el) el.focus(); };
+    if (ad.length < 2) return fail('Adınızı yazın.', f.elements.ad);
+    if (n.length < 9 || n.length > 15) return fail('Nömrəni tam yazın, məsələn: 050 123 45 67', f.elements.tel);
+    if (!f.elements.razi.checked) return fail('Göndərmək üçün razılığı işarələyin.', f.elements.razi);
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Göndərilir…';
+    var ok = window.rimaCrm ? window.rimaCrm({ menbe: 'sayt', forma: 'audit', istiqamet: 'biznes', website: f.elements.website.value, ad: ad, telefon: tel, maraq: 'Ani audit, ' + r.total + '/100', metn: summary(r) }) : Promise.resolve(false);
+    ok.then(function (v) {
+      if (!v) return fail('Göndərilmədi. Bir az sonra yenidən yoxlayın və ya WhatsApp-da yazın.');
+      push({ event: 'audit_discuss', channel: 'phone', audit_score: r.total });
+      push({ event: 'generate_lead', lead_type: 'audit', interest: 'Ani audit' });
+      f.innerHTML = '<strong tabindex="-1">Nəticəniz bizdədir.</strong><span>Ekspertimiz ' + esc(tel) + ' nömrəsinə WhatsApp-da yazacaq. İş saatı B.e.–Şənbə 09.00–20.00.</span>';
+      f.querySelector('strong').focus();
+    });
   }
 
   function showError(e) {
