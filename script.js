@@ -1,7 +1,10 @@
 // Müraciətin surəti RİMA panelinə (Supabase) yazılır. Açar açıqdır, yalnız crm_giris funksiyasını çağıra bilir.
 window.rimaCrm = async (d) => {
   const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k)));
-  const govde = { sehife: location.href.split(/[?#]/)[0], utm, ...d };
+  const menbe = window.rimaMenbe?.al() || {};
+  // Ünvanda UTM yoxdursa yadda saxlanan son mənbədən götürülür
+  const sonUtm = Object.fromEntries(Object.entries(menbe.menbe_son || {}).filter(([k]) => k.startsWith('utm_')));
+  const govde = { sehife: location.href.split(/[?#]/)[0], utm: Object.keys(utm).length ? utm : sonUtm, ...menbe, ...d };
   if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) { (window.__crmSinaq = window.__crmSinaq || []).push(govde); return true; }
   try {
     const r = await fetch('https://awmbxktektjeaqlmfhzh.supabase.co/rest/v1/rpc/crm_giris', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_o7Jwp5awZztFXMF0EbkH4A_c7yzgxEM', 'content-type': 'application/json' }, body: JSON.stringify({ d: govde }) });
