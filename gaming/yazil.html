@@ -62,7 +62,7 @@ footer{max-width:1180px;padding:18px 32px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<script defer src="olcme.js?v=1"></script></head>
 <body>
 <p class="sinaq" id="sinaq" hidden>Nümunə baxış. Buradan heç bir məlumat göndərilmir.</p>
 <main>
@@ -153,6 +153,7 @@ $('f').addEventListener('submit', async (e) => {
     const a = document.createElement('a'); a.href = 'https://wa.me/994552338404?text=' + encodeURIComponent('Salam, turnirə yazılmaq istəyirəm.'); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'WhatsApp-a yaz';
     $('xeta').append(a, '.'); return;
   }
+  window.rimaOlcme?.muraciet('gaming', d.maraq);
   const ilk = d.ad.split(/\s+/)[0];
   $('bb').textContent = `${ilk}, siyahıdasan!`;
   $('rol').href = 'https://wa.me/994552338404?text=' + encodeURIComponent(`Salam, mən ${d.ad}. ${d.maraq} siyahısına yazıldım. Oyunum və rolum: `);
